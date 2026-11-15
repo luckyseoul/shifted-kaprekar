@@ -1,6 +1,12 @@
 # Changes made to the paper and release (15 Nov 2026)
 
-## v7 (this version)
+## v8 (this version)
+
+- **Reference [12] typo corrected.** The Dolan 2011 title is restored to the
+  published form "A classification of Kaprekar constants" (plural). No other
+  text was changed. SHA256SUMS, the release zip and the package were rebuilt.
+
+## v7
 
 - **Dolan [12] wording softened.** The paper now says that Dolan classifies all
   base-10 Kaprekar fixed points, without "into five infinite families". The

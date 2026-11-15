@@ -325,7 +325,7 @@ implementation, and preparation.
 9. OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, https://oeis.org: A099009 (fixed points of the Kaprekar mapping), A164731 (number of cycles of n-digit numbers under the Kaprekar map), A164733 (number of n-digit fixed points under the Kaprekar map).
 10. N. Savić, A modified Kaprekar process with uniquely determined accumulation points, Zenodo preprint, 10 May 2026. doi:10.5281/zenodo.20101403, https://zenodo.org/records/20101403
 11. A. L. Young, A variation on the two-digit Kaprekar routine, *Fibonacci Quart.* 31 (1993), no. 2, 138–144. doi:10.1080/00150517.1993.12429303
-12. S. Dolan, A classification of Kaprekar constant, *Math. Gaz.* 95 (2011), no. 534, 437–443. doi:10.1017/S0025557200003533
+12. S. Dolan, A classification of Kaprekar constants, *Math. Gaz.* 95 (2011), no. 534, 437–443. doi:10.1017/S0025557200003533
 13. J. F. Lapenta and A. L. Ludington, An algorithm to determine self-producing r-digit g-adic integers, *J. Reine Angew. Math.* 310 (1979), 100–110. doi:10.1515/crll.1979.310.100
 14. A. L. Ludington, A bound on Kaprekar constants, *J. Reine Angew. Math.* 310 (1979), 196–203. doi:10.1515/crll.1979.310.196
 15. K. E. Eldridge and S. Sagong, The determination of Kaprekar convergence and loop convergence of all three-digit numbers, *Amer. Math. Monthly* 95 (1988), no. 2, 105–112. doi:10.1080/00029890.1988.11971976
