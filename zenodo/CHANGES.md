@@ -1,19 +1,143 @@
 # Changes made to the paper and release (15 Nov 2026)
 
+## v6 (this version)
+
+- **Small-width image count fixed.** `verify_small_widths.py` now computes the
+  image of every start for every (n,c), including n=1, before any early
+  return, and counts what it actually computed. It then checks that the count
+  equals 111,100, so the reported `images_computed: 111100` is true. Logs and
+  JSON were regenerated, the standalone verifier was rebuilt, and the release
+  README states the count. The classification is unchanged.
+- **Reference [20]** now cites the published version: J. Integer Seq. 29
+  (2026), Article 26.4.7,
+  https://cs.uwaterloo.ca/journals/JIS/VOL29/Ono/ono3.html, with
+  arXiv:2606.20439 kept as the preprint. Author name as on JIS
+  ("Dinesh Thakur").
+- **Zenodo references [10], [18], [19]** were rechecked. Each DOI resolves
+  (HTTP 200) and the Zenodo API confirms its title, author and date. The
+  record URLs were added to the reference entries.
+- **Galochkin [19] sentence made precise:** it proves that cycle lengths are
+  unbounded in base 12, using one explicit parametric family certified with
+  digit-multiplicity indices and exact affine arithmetic.
+- `.zenodo.json`: added the JIS URL as a `cites` identifier.
+- Highlighted copy: v6 changes are in underlined orange.
+- SHA256SUMS, the release zip and the package were rebuilt.
+
+## v5
+
+- **Related work added, each cited in context** (refs [10]–[20]; existing
+  numbering [1]–[9] unchanged). All details checked against Crossref, arXiv,
+  Zenodo or the journal page.
+  - Additive constants: Savić 2026 [10], Young 1993 [11].
+  - Classical classifications and methods: Dolan 2011 [12],
+    Lapenta–Ludington 1979 [13], Ludington 1979 [14], Eldridge–Sagong 1988 [15].
+  - Step-count results: Devlin–Zeng 2021 [16], Yamagami 2018 [17].
+  - Related methods: Kahramanlar 2026 [18] (gap reduction), Galochkin 2026 [19]
+    (affine checker), Chen–Ono–Schwartz–Thakur 2026 [20] (Lean formalization).
+- **Scope note after the theorem:** the classification covers only repdigit
+  shifts c·Rₙ mod 10ⁿ; other added constants (Savić's 48, 88, 488, …) are
+  outside it and can behave differently. Young's n=2 table agrees with our
+  enumeration (adding 11 gives the fixed point 11 and a five-cycle).
+- Same additions in STRUCTURAL_RESULTS.md and the release README. The summary
+  gains a scope paragraph and a related-work sentence.
+- `.zenodo.json`: scope sentence in the description, plus 11 new `cites`
+  identifiers. `zenodo_metadata.md` updated to match. Paper is now 9 pages.
+- Highlighted copy: v5 additions in magenta (v4 still bold green, v2/v3 blue).
+- No math, code or proof data changed. SHA256SUMS, the release zip and the
+  package were rebuilt.
+
+## v4
+
+- **Repdigit wording fixed (page 2).** Repdigits have count vector
+  z=(m,0,…,0), which is not the zero vector. "z is nonzero" is replaced by
+  ∑_{j=1}^{9} z_j > 0 ("non-repdigit state") in the quotient section, the
+  lifting argument (now "two distinct fixed non-repdigit states"; the
+  repdigit state is always fixed and never counted), and the positive-graph
+  section ("non-repdigit quotient states", "escape to the repdigit state").
+  Same changes in STRUCTURAL_RESULTS.md, the 2-page summary and the
+  highlighted copy. The code already used this condition:
+  `positivity_threshold(sum(z[1:]))` in every tail check, the zero difference
+  tuple (= repdigit state) excluded in `verify_three_universal_cases.py`, and
+  `(<= z_1+...+z_9 0)` in every SMT query.
+- **Small widths now in the shipped checker.** New `verify_small_widths.py`
+  computes every start for n=1,…,4 and every c, and requires the universal
+  pairs to be exactly (3,0)→495 and (4,0)→6174 (n=1 has no non-repdigit
+  starts). It is called by `verify_complete_classification.py` (report field
+  `components.small_widths`) and embedded in `standalone_results_verifier.py`,
+  which was rebuilt. The paper, summary and README say so.
+- **Report field renamed.** `independent_smt_queries` → `expected_smt_queries`
+  in the ordinary verifier output, the JSON report and both logs, because
+  that run does not execute Z3. The top-level theorem string now covers n ≥ 2.
+- **Layout.** The first fixed-family statement (shift 1, odd widths) is kept
+  together on one page.
+- SHA256SUMS (now 236 entries), the release zip and this package were
+  regenerated.
+
+## v3
+
+- **Math is typeset properly.**
+  - The full paper is now built with LaTeX from `shifted_kaprekar_paper.tex`,
+    with all fonts embedded. It is 8 pages instead of 11, because of
+    typesetting only.
+  - Subscripts, superscripts, ≥, Φ, ⌊ ⌋ and binomials are rendered as real
+    math throughout: abstract, body, tables and appendices. No raw markup
+    remains; I checked by rendering every page and scanning the PDF text.
+  - Word-level adjustments made during conversion: "c4/c7" → "c=4 and c=7";
+    "a-1,b+7" → "(a−1, b+7)"; "a+5,b+1" → "(a+5, b+1)"; "219,5004,167959" →
+    "219, 5004, 167959".
+- **Removed the last sentence of Appendix B**, about the appendices being
+  "rechecked independently … 40 consecutive parameter values".
+- **Fixed the missing space** "witnesses.Shift 1". It came from how the
+  markers were stripped, which had also merged two other paragraphs in the
+  Markdown. Both are fixed, and the PDF text was scanned for any other
+  missing spaces.
+- **Math content unchanged.** Every number in the v2 and v3 paper text
+  matches, except the removed "40". The formulas were cross-checked against
+  the Markdown source, and the appendix tables are generated from the same
+  certificate JSON.
+- **2-page summary.**
+  - The theorem is now stated for all n ≥ 2: (3,0)→495, (4,0)→6174, plus the
+    three pairs.
+  - The scope line now reads "for all n ≥ 2".
+  - The formula lines are typeset with subscripts, superscripts, ≥ and −
+    instead of raw `F[n,c]`, `10^n` and `>=`.
+- **`verify_three_universal_cases.py`.**
+  - The bare `assert`s are replaced by an explicit `check()` that raises
+    `RuntimeError`, so `python -O` can no longer skip them.
+  - Tested with and without `-O`, both PASS. A deliberately broken value
+    exits nonzero under `-O`.
+  - Because this module is embedded in the standalone checker,
+    `standalone_results_verifier.py` was rebuilt. Its embedded files match
+    the readable files byte for byte, and it still passes.
+- **`CITATION.cff`.**
+  - The top-level type is `software`, since CFF allows only
+    software/dataset, and it describes the code archive.
+  - The paper is under `preferred-citation` as `type: article`,
+    `status: preprint`, publisher Zenodo.
+  - The DOI lines are commented TODO placeholders.
+  - It validates against CFF 1.2.0.
+- **Metadata.** `.zenodo.json` and `zenodo_metadata.md` now use Unicode or
+  HTML math (n ≥ 5, 10ⁿ, Dₙ) and include the n ≤ 4 cases.
+- **Release.** `build_paper.py` (Chrome-based) was replaced by
+  `shifted_kaprekar_paper.tex`. README updated. SHA256SUMS regenerated
+  (235 entries).
+- **Package README and CHANGES** no longer refer to files outside the package.
+
+## v2
+
+
 Every change is listed below. The mathematical content and claims are the
 author's and are unchanged; additions only explain or list what the
 certificates already contain. Every new sentence or table was checked by
-independent code (`review_materials/`).
+independent code.
 
-The yellow-highlighted copy is
-`review_materials/paper_REVIEW_COPY_additions_highlighted.pdf`. The full
-line-by-line diff is `review_materials/STRUCTURAL_RESULTS.diff`.
+In `paper_REVIEW_COPY_additions_highlighted.pdf` (in
+`metadata_do_not_upload/`), all text added in revision is shown in blue.
 
-## Main paper (`STRUCTURAL_RESULTS.md` → `shifted_kaprekar_structural_results.pdf`, 11 pages)
+### Main paper (`STRUCTURAL_RESULTS.md` → `shifted_kaprekar_structural_results.pdf`)
 
-The main PDF used to be the 2-page summary. It is now typeset from the full
-proof text by the new `build_paper.py`, which uses Markdown and Chrome, with
-all fonts embedded.
+The main PDF used to be the 2-page summary. It now contains the full proof
+text (typeset with LaTeX as of v3).
 
 **Added (all marked in the review copy):**
 
@@ -89,7 +213,7 @@ all fonts embedded.
 - "For c4/c7 the new cutoffs are" → "For c4/c7 the cutoffs are".
 - "The boundary A=10" → "The boundary κ=10", because A already denotes the ascending sort.
 
-## Two-page summary (now `shifted_kaprekar_summary.pdf`, built by `build_report.py`)
+### Two-page summary (now `shifted_kaprekar_summary.pdf`, built by `build_report.py`)
 
 - **Title** now matches the paper: "Complete classification of decimal repdigit-shifted Kaprekar maps".
 - **ORCID** added to the author line.
@@ -107,7 +231,7 @@ all fonts embedded.
 - **Output file** renamed from `shifted_kaprekar_structural_results.pdf` to
   `shifted_kaprekar_summary.pdf`.
 
-## Release folder (`kaprekar_structural_results_v1.zip`, 236 files)
+### Release folder (`kaprekar_structural_results_v1.zip`, 236 files)
 
 - **Removed** `history/` (both zips). Not needed for reproduction.
 - **README.md**:
@@ -118,14 +242,14 @@ all fonts embedded.
   - Added the Z3 `LD_LIBRARY_PATH` note for pip installs, and a warning that
     the audit rewrites `smt-checks/` and its JSON.
   - Listed both PDFs and how to build them.
-- **New files**: `build_paper.py`, `shifted_kaprekar_summary.pdf`, `CITATION.cff`, `LICENSE.md` (CC BY 4.0).
+- **New files**: `shifted_kaprekar_summary.pdf`, `CITATION.cff`, `LICENSE.md` (CC BY 4.0). In v3, `shifted_kaprekar_paper.tex` was added and `build_paper.py` removed.
 - **SHA256SUMS** regenerated (235 entries).
 - **Unchanged**:
-  - All verifiers, certificates and `smt-checks/`.
-  - `standalone_results_verifier.py`, which is byte-identical.
+  - All certificates and `smt-checks/`, and all verifiers except `verify_three_universal_cases.py` (changed in v3).
+  - `standalone_results_verifier.py`, which is byte-identical in v2. In v3 it was rebuilt; see above.
   - `ROUTE_LOG.md`, a provenance log whose "previous version" wording was left as is.
 
-## Not done (from REVIEW.md)
+### Not done
 
 - **Standalone report label.** The report still prints
   `"independent_smt_queries": 199` without calling it a recorded count.

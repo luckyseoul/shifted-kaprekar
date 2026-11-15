@@ -30,11 +30,23 @@ The sharp maximum is the largest, over non-repdigit starts x, of the least
 k>=0 with F^k(x) equal to the attractor.
 
 *Small widths.* We state the theorem for n>=5. The widths n<=4 are settled by
-direct enumeration. For n=1 there are no non-repdigit starts, and n=2 has no
+direct enumeration of all 10^n starts for every c, which the shipped verifiers
+repeat (verify_small_widths.py). For n=1 there are no non-repdigit starts, and n=2 has no
 universal pair. The only universal pairs are (3,0), with attractor 495, and
 (4,0), with attractor 6174. These are the classical Kaprekar constants
 [1,2,4,5]. Including them, the universal pairs with n>=2 are exactly (3,0),
-(4,0), (7,4), (13,7), and (22,7).
+(4,0), (7,4), (13,7), and (22,7). Eldridge and Sagong determined three-digit
+convergence in every base [15], and Hasse and Prichett the four-digit case [5].
+For n=2, Young's complete base-10 table for the two-digit routine with an added
+number [11] agrees with our enumeration: adding 11=R_2 gives the fixed point 11
+and the five-cycle (20,29,38,56,74), so (2,1) is not universal.
+
+*Scope.* The classification concerns only the repdigit shifts cR_n,
+c in {0,...,9}, with reduction modulo 10^n. Other added constants lie outside it
+and can behave differently. Savić [10] adds the non-repdigit constants
+k_n = 48, 88, 488, 888, ... (without modular reduction) and reports a single
+attractor at every width n<=7 by direct verification; nothing here applies to
+such constants.
 
 The proof below is
 unbounded: infinite fixed-point and cycle families exclude every sufficiently
@@ -50,13 +62,17 @@ The paired differences d_i=a_i-a_{n-1-i} satisfy
     K_n(x) = sum(d_i*(10^(n-1-i)-10^i), i=0,...,m-1).
 
 In particular, F_{n,c}(x) depends on x only through its paired differences.
+This reduction is classical [3,4,5,13]; Kahramanlar [18] gives a related
+width-uniform reduction of the unshifted map to the floor(n/2) opposite-position
+digit gaps.
 
 Every such tuple is realized by the digits d_0,...,d_{m-1} followed by n-m
 zeros. Indeed, sorted, this string has a_i=d_i for i<m and a_{n-1-i}=0, so its paired differences are exactly d_0,...,d_{m-1}. Thus this quotient is onto; it is deliberately many to one.
-The nonzero tuples correspond exactly to non-repdigit starts. There are
-C(m+9,9)-1 nonzero tuples. Let z_j count the occurrences of difference j;
+The nonzero difference tuples correspond exactly to non-repdigit starts;
+there are C(m+9,9)-1 of them. Let z_j count the occurrences of difference j;
 then z=(z_0,...,z_9) is equivalent to the sorted difference tuple.
-Its entries are nonnegative integers with z_0+...+z_9=m. We call any such vector admissible, and every admissible vector is realized as above.
+Its entries are nonnegative integers with z_0+...+z_9=m. We call any such vector admissible, and every admissible vector is realized as above. In these coordinates all repdigits give the single state z=(m,0,...,0), which is not the zero vector. A start is a non-repdigit exactly when its state satisfies z_1+...+z_9>0 (sum of z_j over j=1,...,9 is positive); we call such z non-repdigit states.
+
 Compute F directly by column arithmetic. From the units column upwards the
 signed coefficients are
 
@@ -76,11 +92,11 @@ three-element set {-1,0,1}, so it changes at most twice and is then constant.
 For κ=10 the sequence -1, 0, 1, 1, ... uses both changes.
 
 If Q is the difference-count quotient and U(z) the numeric output from a
-realizer, then F=U composed with Q and Q(F(x))=Phi(Q(x)). A fixed z lifts to
-the numeric fixed point U(z), and distinct fixed z lift to distinct numeric
-fixed points. Indeed, if Phi(z)=z then x=U(z) satisfies F(x)=U(Q(x))=U(Phi(z))=U(z)=x. If z and z' are distinct fixed states, then Q(U(z))=z and Q(U(z'))=z', so U(z) differs from U(z'). Since Q(U(z))=z is nonzero, U(z) is not a repdigit. A nontrivial quotient cycle lifts to a numeric cycle of the
-same length, by the same argument applied to Q(U(z))=Phi(z). Consequently two fixed states or one nontrivial cycle exclude
-a universal fixed attractor.
+realizer, then F=U composed with Q and Q(F(x))=Phi(Q(x)). A fixed non-repdigit state z lifts to
+the numeric fixed point U(z), and distinct fixed non-repdigit states lift to distinct numeric
+fixed points. Indeed, if Phi(z)=z then x=U(z) satisfies F(x)=U(Q(x))=U(Phi(z))=U(z)=x. If z and z' are distinct fixed states, then Q(U(z))=z and Q(U(z'))=z', so U(z) differs from U(z'). Since Q(U(z))=z satisfies z_1+...+z_9>0, U(z) is not a repdigit. A nontrivial quotient cycle lifts to a numeric cycle of the
+same length, by the same argument applied to Q(U(z))=Phi(z). Consequently two distinct fixed non-repdigit states or one nontrivial cycle exclude
+a universal fixed attractor. (The repdigit state (m,0,...,0) is always fixed, since every repdigit maps to the repdigit cR; it is never counted.)
 
 *Terminology.* An affine state is a count vector whose entries are a*t+b in an
 integer parameter t, with mass m=Lt+r. L is the period in m and r the residue.
@@ -133,6 +149,7 @@ two-fixed-point statement to every odd n>=19. Nontrivial cycles at the seven
 odd widths 5,...,17 close the other cases. Even c=1 is excluded by
 a persistent seven-cycle at n=2m,m>=4, and the fixed pair 081932,742875 at n=6.
 Hence shift 1 is never universal for n>=5. All of these data are listed in Appendix B.
+
 ### Shift 4, both parities
 
 For e in {0,1}, a>=1 and 1<=b<=2a+e, put d=2a-b+1+e. Then
@@ -149,6 +166,7 @@ Pairing extremes successively gives multiplicities
 z_9=2, z_8=2a-1+e, z_7=0, z_6=b, z_5=d, z_4=b, z_3=d, z_2=b, z_1=2, z_0=a.
 All selected counts are nonnegative under the stated bounds.
 The bound b<=2a+e (so d>=1) is needed: with d=0 the vector is not fixed.
+
 Write B=5+3e. At each mass m, choose
 
     a=floor((m-B-1)/7), b=m-7a-B,
@@ -200,8 +218,9 @@ widths n>=5. Their two-fixed-point tail cutoffs are:
 | 9 | 10 | 5 |
 
 All smaller n>=5 in these seven classes have 73 explicit negative witnesses.
-Consequently, for every n>=5 a universal shift satisfies c in {1,4,7}, that is, c≡1 (mod 3). We do not have a conceptual explanation of this congruence; it follows from the families and witnesses.Shift 1 adds ten finite odd-width cases and one even boundary case.
-For c4/c7 the cutoffs are:
+Consequently, for every n>=5 a universal shift satisfies c in {1,4,7}, that is, c≡1 (mod 3). We do not have a conceptual explanation of this congruence; it follows from the families and witnesses.
+Shift 1 adds ten finite odd-width cases and one even boundary case.
+For c=4 and c=7 the cutoffs are:
 
 | c | Even n at least | Odd n at least | Period in m |
 |---:|---:|---:|---:|
@@ -230,12 +249,15 @@ remaining-finite-witnesses.json.
 
 ## Positive graphs and sharp bounds
 
-The three positive cases have 219,5004,167959 nonzero quotient states.
+The three positive cases have 219,5004,167959 non-repdigit quotient states
+(those with z_1+...+z_9>0).
 The verifier constructs every state, computes every edge, checks the stated
 fixed point, and assigns hitting depth h(root)=0, h(z)=1+h(Phi(z)). It rejects
-an escape to the zero tuple or any competing cycle. The maximum depths are
+an escape to the repdigit state z=(m,0,...,0) or any competing cycle. The maximum depths are
 21,26,48, yielding numeric bounds of 22,27,49 by the quotient factorization.
-The explicit starts in the theorem table attain these bounds.
+The explicit starts in the theorem table attain these bounds. For the unshifted
+map, exact maximum step counts were determined for four digits in every base by
+Devlin and Zeng [16] and for two digits by Yamagami [17].
 
 The n=22 case also passed an independent full graph implementation using
 weak compositions, column-count transitions checked against ordinary
@@ -252,7 +274,9 @@ packages. Run with assertions enabled:
     python3 standalone_results_verifier.py
 
 It rechecks 114 unbounded fixed identities, seven unbounded cycle edges,
-375 finite negative cases, and all three positive graphs. It passed from an
+375 finite negative cases, and all three positive graphs, and it enumerates
+every start for n<=4 and every c, confirming that the only small-width
+universal pairs are (3,0) and (4,0). It passed from an
 unrelated working directory. The modular version is
 verify_complete_classification.py; build_standalone.py rebuilds the embedded
 file from the human-readable sources and JSON.
@@ -270,6 +294,11 @@ are regenerated from the certificates by audit_complete_smt.py. Any small
 parameters preceding a settled-carry tail are checked with ordinary decimal
 integers. The primary checker and the independent symbolic audit agree.
 These are reproducible computational checks, not external peer review.
+Galochkin [19] proves that Kaprekar cycle lengths are unbounded in base 12,
+using an explicit parametric family of cycles certified with digit-multiplicity
+indices and exact affine arithmetic, a similar style of computer-assisted proof. Chen, Ono, Schwartz, and Thakur [20] describe
+four-digit Kaprekar dynamics in odd bases and report Lean/mathlib
+formalizations of their results.
 
 ## Scope and remaining questions
 
@@ -278,7 +307,7 @@ repdigit shifts. A short conceptual account of why the finite exceptions
 are exactly the three listed pairs remains desirable. Arbitrary additive
 shifts, different bases, and altered overflow conventions are outside the
 statement. The paired-difference reduction is standard in Kaprekar theory [3,4,5];
-we do not claim that technique as new. For c=0 the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related c=0 counts and fixed points are in OEIS A164733, A164731, and A099009 [9]. Targeted exact-number and operator
+we do not claim that technique as new. For c=0 the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related c=0 counts and fixed points are in OEIS A164733, A164731, and A099009 [9]. Dolan [12] classifies all base-10 Kaprekar fixed points into five infinite families; Lapenta and Ludington [13] give an algorithm for fixed points at every width and base, and Ludington [14] bounds Kaprekar constants. Additive constants were studied by Young [11] for two digits and by Savić [10] for non-repdigit constants; see the scope note after the theorem. Targeted exact-number and operator
 searches have not established prior publication or its absence. Novelty
 and priority remain unconfirmed. AI assistance was used in the research,
 implementation, and preparation.
@@ -294,6 +323,17 @@ implementation, and preparation.
 7. A. Kay and K. Downes-Ward, Fixed points and cycles of the Kaprekar transformation: 1. Odd bases, *J. Integer Seq.* 25 (2022), Article 22.6.7.
 8. B. Bajorska-Harapińska, M. Pleszczyński, M. Różański, M. Szweda, and R. Wituła, Generalizations of Kaprekar's transformations and Kaprekar-style transformations, in *Selected Problems on Experimental Mathematics*, Wydawnictwo Politechniki Śląskiej, Gliwice, 2017, 233–258.
 9. OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, https://oeis.org: A099009 (fixed points of the Kaprekar mapping), A164731 (number of cycles of n-digit numbers under the Kaprekar map), A164733 (number of n-digit fixed points under the Kaprekar map).
+10. N. Savić, A modified Kaprekar process with uniquely determined accumulation points, Zenodo preprint, 10 May 2026. doi:10.5281/zenodo.20101403, https://zenodo.org/records/20101403
+11. A. L. Young, A variation on the two-digit Kaprekar routine, *Fibonacci Quart.* 31 (1993), no. 2, 138–144. doi:10.1080/00150517.1993.12429303
+12. S. Dolan, A classification of Kaprekar constants, *Math. Gaz.* 95 (2011), no. 534, 437–443. doi:10.1017/S0025557200003533
+13. J. F. Lapenta and A. L. Ludington, An algorithm to determine self-producing r-digit g-adic integers, *J. Reine Angew. Math.* 310 (1979), 100–110. doi:10.1515/crll.1979.310.100
+14. A. L. Ludington, A bound on Kaprekar constants, *J. Reine Angew. Math.* 310 (1979), 196–203. doi:10.1515/crll.1979.310.196
+15. K. E. Eldridge and S. Sagong, The determination of Kaprekar convergence and loop convergence of all three-digit numbers, *Amer. Math. Monthly* 95 (1988), no. 2, 105–112. doi:10.1080/00029890.1988.11971976
+16. P. Devlin and T. Zeng, Maximum distances in the four-digit Kaprekar process, *Integers* 21 (2021), Paper A97. arXiv:2010.11756
+17. A. Yamagami, On 2-adic Kaprekar constants and 2-digit Kaprekar distances, *J. Number Theory* 185 (2018), 257–280. doi:10.1016/j.jnt.2017.09.004
+18. M. Kahramanlar, An ordered-gap simplex reduction for Kaprekar dynamics in arbitrary digit length and base, Zenodo preprint, 21 July 2026. doi:10.5281/zenodo.21472305, https://zenodo.org/records/21472305
+19. D. A. Galochkin, Unbounded periods for the Kaprekar transformation in base twelve, Zenodo preprint, 16 October 2026. doi:10.5281/zenodo.23410427, https://zenodo.org/records/23410427
+20. E. Chen, K. Ono, R. E. Schwartz, and D. Thakur, Four-digit Kaprekar dynamics in odd bases, *J. Integer Seq.* 29 (2026), Article 26.4.7. https://cs.uwaterloo.ca/journals/JIS/VOL29/Ono/ono3.html (preprint: arXiv:2606.20439).
 
 ## Appendix A. Families and witnesses for c=0,2,3,5,6,8,9
 
@@ -450,7 +490,3 @@ Even widths: the seven-cycle, with mass m=t for every t>=4 (n=2t>=8), is
 7. (0,1,0,t-3,0,0,1,0,1,0)
 
 At n=6, 081932 and 742875 are both fixed.
-
-All rows and witnesses in Appendices A and B were rechecked independently
-of the author's checker: affine states for 40 consecutive parameter values
-each, and witnesses by direct iteration of F_{n,c}.

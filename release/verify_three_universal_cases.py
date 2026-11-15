@@ -3,6 +3,11 @@
 from itertools import combinations_with_replacement
 from math import comb
 
+def check(condition, message):
+    """Explicit check that still runs under python -O."""
+    if not condition:
+        raise RuntimeError('Verification failed: ' + message)
+
 def verify(n, c, fixed, witness):
     m = n // 2
     modulus = 10 ** n
@@ -17,19 +22,19 @@ def verify(n, c, fixed, witness):
         return int(''.join(map(str, d)) + '0' * (n-m))
     states = [s[::-1] for s in
               combinations_with_replacement(range(10), m)]
-    assert len(states) == comb(m+9, 9)
-    assert states[0] == (0,) * m
+    check(len(states) == comb(m+9, 9), 'state count')
+    check(states[0] == (0,) * m, 'zero state first')
     image = {d: step(realize(d)) for d in states[1:]}
     edge = {d: shape(y) for d, y in image.items()}
     root = shape(fixed)
-    assert step(fixed) == image[root] == fixed
-    assert edge[root] == root
+    check(step(fixed) == image[root] == fixed, 'stated fixed point')
+    check(edge[root] == root, 'fixed quotient root')
     depth = {root: 0}
     for start in states[1:]:
         current, path, seen = start, [], set()
         while current not in depth:
-            assert current in edge, 'Escape to repdigits'
-            assert current not in seen, 'Competing cycle'
+            check(current in edge, 'Escape to repdigits')
+            check(current not in seen, 'Competing cycle')
             seen.add(current)
             path.append(current)
             current = edge[current]
@@ -40,11 +45,11 @@ def verify(n, c, fixed, witness):
     current, steps = witness, 0
     while current != fixed and steps <= bound:
         current, steps = step(current), steps + 1
-    assert current == fixed and steps == bound
+    check(current == fixed and steps == bound, 'sharp witness')
     print(n, c, len(image), maximum_depth, bound, steps)
     return len(image), maximum_depth, bound
 
 if __name__ == '__main__':
-    assert verify(7, 4, 3974085, 1000000) == (219, 21, 22)
-    assert verify(13, 7, 7642097543088, 1111110000000) == (5004, 26, 27)
-    assert verify(22, 7, 7654332108776443220988, 7777777775000000000000) == (167959, 48, 49)
+    check(verify(7, 4, 3974085, 1000000) == (219, 21, 22), 'n=7, c=4')
+    check(verify(13, 7, 7642097543088, 1111110000000) == (5004, 26, 27), 'n=13, c=7')
+    check(verify(22, 7, 7654332108776443220988, 7777777775000000000000) == (167959, 48, 49), 'n=22, c=7')

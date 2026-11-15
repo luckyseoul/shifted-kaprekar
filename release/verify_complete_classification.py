@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the complete n>=5, c=0,...,9 classification, with stdlib only."""
+"""Verify the complete n>=2, c=0,...,9 classification (n<=4 by exhaustive enumeration), with stdlib only."""
 import json,time
 from pathlib import Path
 from multiplicity_map import (Affine,ZERO,symbolic_transition,ordinary_transition,
@@ -8,6 +8,7 @@ from verify_global_obstruction import verify as verify_old,require,distinguish,s
 from verify_even_c1 import verify as verify_even
 from verify_odd_c1 import verify as verify_odd
 from verify_three_universal_cases import verify as verify_positive
+from verify_small_widths import verify as verify_small
 
 def verify_remaining(tails=None,finite=None):
     if tails is None:tails=json.loads(Path('compact-remaining-tail-cover.json').read_text())
@@ -64,7 +65,7 @@ def verify_remaining(tails=None,finite=None):
 
 def verify_all(run_positive=True):
     start=time.monotonic()
-    reports=dict(excluded_seven_shifts=verify_old(),c1_even=verify_even(),c1_odd=verify_odd(),remaining=verify_remaining())
+    reports=dict(small_widths=verify_small(),excluded_seven_shifts=verify_old(),c1_even=verify_even(),c1_odd=verify_odd(),remaining=verify_remaining())
     if run_positive:
         cases=[(7,4,3974085,1000000,(219,21,22)),
                (13,7,7642097543088,1111110000000,(5004,26,27)),
@@ -73,9 +74,10 @@ def verify_all(run_positive=True):
     negative=reports['excluded_seven_shifts']['finite_exceptions']+reports['c1_odd']['finite_odd_widths']+1+reports['remaining']['finite_parameter_cases']
     identities=reports['excluded_seven_shifts']['affine_fixed_state_identities']+reports['c1_odd']['affine_fixed_identities']+reports['remaining']['affine_fixed_identities']
     pairs=reports['excluded_seven_shifts']['distinct_fixed_pairs']+reports['c1_odd']['distinct_pairs']+reports['remaining']['distinct_pairs']
-    return dict(theorem='For all n>=5 and c in {0,...,9}, universality holds exactly at (7,4), (13,7), (22,7).',
+    return dict(theorem='For all n>=2 and c in {0,...,9}, universality holds exactly at (3,0), (4,0), (7,4), (13,7), (22,7); for n>=5 exactly at (7,4), (13,7), (22,7).',
+                small_width_pairs_enumerated=reports['small_widths']['parameter_pairs'],
                 finite_negative_parameter_cases=negative,unbounded_fixed_identities=identities,
-                unbounded_cycle_edges=7,independent_smt_queries=identities+pairs+7+21,
+                unbounded_cycle_edges=7,expected_smt_queries=identities+pairs+7+21,
                 positive_cases_reverified=run_positive,verification='PASS',
                 seconds=time.monotonic()-start,components=reports)
 

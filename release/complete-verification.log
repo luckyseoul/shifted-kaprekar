@@ -2,15 +2,44 @@
 13 7 5004 26 27 27
 22 7 167959 48 49 49
 {
-  "theorem": "For all n>=5 and c in {0,...,9}, universality holds exactly at (7,4), (13,7), (22,7).",
+  "theorem": "For all n>=2 and c in {0,...,9}, universality holds exactly at (3,0), (4,0), (7,4), (13,7), (22,7); for n>=5 exactly at (7,4), (13,7), (22,7).",
+  "small_width_pairs_enumerated": 40,
   "finite_negative_parameter_cases": 375,
   "unbounded_fixed_identities": 114,
   "unbounded_cycle_edges": 7,
-  "independent_smt_queries": 199,
+  "expected_smt_queries": 199,
   "positive_cases_reverified": true,
   "verification": "PASS",
-  "seconds": 1.9659347879999132,
+  "seconds": 1.349447890999727,
   "components": {
+    "small_widths": {
+      "theorem": "For n<=4 and c in {0,...,9}, universality holds exactly at (3,0) and (4,0).",
+      "widths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shifts_per_width": 10,
+      "parameter_pairs": 40,
+      "images_computed": 111100,
+      "universal_pairs": [
+        {
+          "n": 3,
+          "c": 0,
+          "attractor": "495",
+          "sharp_maximum_steps": 6
+        },
+        {
+          "n": 4,
+          "c": 0,
+          "attractor": "6174",
+          "sharp_maximum_steps": 7
+        }
+      ],
+      "n1_note": "n=1 has no non-repdigit starts, so no pair is universal.",
+      "verification": "PASS"
+    },
     "excluded_seven_shifts": {
       "theorem": "For every n>=5, universality implies c=1 mod 3.",
       "affine_fixed_state_identities": 60,

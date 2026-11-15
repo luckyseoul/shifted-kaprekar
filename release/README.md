@@ -19,11 +19,21 @@ fixed point. A unique attracting longer cycle does not meet this definition.
 | 13 | 7 | 7642097543088 | 27 |
 | 22 | 7 | 7654332108776443220988 | 49 |
 
+**Small widths.** For n<=4 the only universal pairs are (3,0) with attractor
+495 and (4,0) with attractor 6174 (n=1 has no non-repdigit starts). Hence for
+every n>=2 the universal pairs are exactly (3,0), (4,0), (7,4), (13,7) and
+(22,7). The shipped verifiers check this by exhaustive enumeration of all 10^n
+starts for n=1,...,4 and every c (`verify_small_widths.py`, also embedded in
+the standalone checker). It computes all 111,100 images (10^n for each
+n=1,...,4 and each of the 10 shifts) and reports this count as `images_computed`.
+
 This is an all-width classification, proved by exact infinite families and
 finite witnesses. The theorem
 concerns this specified decimal operator, repdigit shifts, modular overflow,
 and non-repdigit starts. Arbitrary shifts, other bases, and other variants
-are outside its scope.
+are outside its scope. In particular, other added constants (for example
+the non-repdigit constants 48, 88, 488, ... of Savić 2026,
+doi:10.5281/zenodo.20101403) are not covered and can behave differently.
 
 ## Reproduce with one file
 
@@ -48,13 +58,17 @@ The positive output is:
 22 7 167959 48 49 49
 ```
 
-Columns: width, shift, nonzero quotient states, maximum quotient depth,
-sharp numeric bound, witness steps. A JSON report follows with the complete
-classification and PASS. To run the readable modules or rebuild the embedded
-checker:
+Columns: width, shift, non-repdigit quotient states (count vectors z with
+z_1+...+z_9>0), maximum quotient depth, sharp numeric bound, witness steps.
+A JSON report follows with the complete classification (including the
+small-width enumeration under `components.small_widths`) and PASS. The field
+`expected_smt_queries` (199) is only the number of unbounded queries the
+optional Z3 audit below must discharge; this run does not execute Z3. To run
+the readable modules or rebuild the embedded checker:
 
 ```bash
-python3 verify_complete_classification.py
+python3 verify_small_widths.py            # n=1..4, all c, exhaustive
+python3 verify_complete_classification.py # everything, n>=2
 python3 build_standalone.py
 ```
 
@@ -100,9 +114,10 @@ run it in a copy of this folder if you want SHA256SUMS to keep matching.
 
 ## Proof data and provenance
 
-- shifted_kaprekar_structural_results.pdf is the full paper, typeset from
-  STRUCTURAL_RESULTS.md by build_paper.py (needs the Python markdown package
-  and Chrome/Chromium).
+- shifted_kaprekar_structural_results.pdf is the full paper, typeset with
+  LaTeX from shifted_kaprekar_paper.tex (for example `tectonic
+  shifted_kaprekar_paper.tex` or `pdflatex`). STRUCTURAL_RESULTS.md is the
+  same text in plain Markdown.
 - shifted_kaprekar_summary.pdf is a two-page summary, built by build_report.py
   (needs ReportLab).
 - compact-remaining-tail-cover.json supplies 24 fixed pairs for c4/c7 tails.
@@ -110,6 +125,7 @@ run it in a copy of this folder if you want SHA256SUMS to keep matching.
 - odd-c1-obstruction-certificate.json supplies six identities and ten boundary cases.
 - global-mod3-obstruction-certificate.json handles the seven other shifts.
 - even-c1-obstruction-certificate.json supplies the seven-cycle and n=6 pair.
+- verify_small_widths.py enumerates all starts for n=1,...,4 and every c.
 - complete-classification-verification.json records the primary proof.
 - complete-independent-smt-audit.json records the 199-query audit.
 - verify_n22_independent.py is a separate complete n=22 graph check.

@@ -9,7 +9,7 @@
       "orcid": "0009-0006-4412-4445"
     }
   ],
-  "description": "<p>For n-digit decimal strings (leading zeros retained) and a digit c in {0,...,9}, consider the shifted Kaprekar map F<sub>n,c</sub>(x) = (D<sub>n</sub>(x) - A<sub>n</sub>(x) + c R<sub>n</sub>) mod 10<sup>n</sup>, where D<sub>n</sub> and A<sub>n</sub> sort the digits in descending and ascending order and R<sub>n</sub> = (10<sup>n</sup>-1)/9. Call (n,c) universal if every non-repdigit start reaches the same non-repdigit fixed point.</p><p>We prove, with computer assistance, that for every n &ge; 5 the universal pairs are exactly (7,4), (13,7) and (22,7), with fixed attractors 3974085, 7642097543088 and 7654332108776443220988 and sharp maximum iteration counts 22, 27 and 49.</p><p>The proof works on the multiplicities of paired digit differences, on which the map acts uniformly in the width. Explicit infinite fixed-point families and a persistent seven-cycle exclude every sufficiently large width. 375 explicit finite witnesses close the remaining negative cases. Complete quotient graphs (219, 5,004 and 167,959 states) settle the three positive cases. For n &le; 4 the only universal pairs are the classical (3,0) and (4,0), with attractors 495 and 6174. For n &ge; 5 a universal shift must be 1, 4 or 7.</p><p>The release includes a standard-library-only Python verifier that rechecks 114 unbounded fixed-state identities, seven unbounded cycle edges, 375 finite cases and all three positive graphs. It also includes an optional independent Z3 audit (199 queries, all UNSAT). These are reproducible computational checks, not peer review. Novelty and priority have not been established. AI assistance was used in the research, implementation and preparation.</p>",
+  "description": "<p>For n-digit decimal strings (leading zeros retained) and a digit c ∈ {0,…,9}, consider the shifted Kaprekar map F<sub>n,c</sub>(x) = (D<sub>n</sub>(x) − A<sub>n</sub>(x) + c·R<sub>n</sub>) mod 10ⁿ, where D<sub>n</sub> and A<sub>n</sub> sort the digits in descending and ascending order and R<sub>n</sub> = (10ⁿ − 1)/9. Call (n,c) universal if every non-repdigit start reaches the same non-repdigit fixed point.</p><p>We prove, with computer assistance, that for every n ≥ 5 the universal pairs are exactly (7,4), (13,7) and (22,7), with fixed attractors 3974085, 7642097543088 and 7654332108776443220988 and sharp maximum iteration counts 22, 27 and 49. For n ≤ 4 the only universal pairs are the classical (3,0) and (4,0), with attractors 495 and 6174. For n ≥ 5 a universal shift must be 1, 4 or 7. The classification concerns only repdigit shifts c·R<sub>n</sub>; other added constants (for example the non-repdigit constants of Savić 2026) are outside it and can behave differently.</p><p>The proof works on the multiplicities of paired digit differences, on which the map acts uniformly in the width. Explicit infinite fixed-point families and a persistent seven-cycle exclude every sufficiently large width, 375 explicit finite witnesses close the remaining negative cases, and complete quotient graphs (219, 5,004 and 167,959 states) settle the three positive cases.</p><p>The release includes a standard-library-only Python verifier that rechecks 114 unbounded fixed-state identities, seven unbounded cycle edges, 375 finite cases, all three positive graphs and every start for n ≤ 4, and an optional independent Z3 audit (199 queries, all UNSAT). These are reproducible computational checks, not peer review. Novelty and priority have not been established. AI assistance was used in the research, implementation and preparation.</p>",
   "keywords": [
     "Kaprekar map",
     "Kaprekar routine",
@@ -33,6 +33,78 @@
       "identifier": "10.1080/00150517.1981.12430124",
       "relation": "cites",
       "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.20101403",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1080/00150517.1993.12429303",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/S0025557200003533",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/crll.1979.310.100",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/crll.1979.310.196",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00029890.1988.11971976",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2010.11756",
+      "relation": "cites",
+      "scheme": "arxiv",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.jnt.2017.09.004",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.21472305",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.23410427",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2606.20439",
+      "relation": "cites",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://cs.uwaterloo.ca/journals/JIS/VOL29/Ono/ono3.html",
+      "relation": "cites",
+      "scheme": "url",
       "resource_type": "publication-article"
     }
   ]

@@ -1,8 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-type: dataset
-# Single Zenodo record: Publication / Preprint, with the paper PDFs and this code archive.
-title: "Complete classification of decimal repdigit-shifted Kaprekar maps"
+message: "If you use this work, please cite the preprint given under preferred-citation."
+# CFF allows only 'software' or 'dataset' as the top-level type. This file
+# describes the code-and-data archive (software); the paper itself, published
+# on Zenodo as a Publication / Preprint, is given under preferred-citation.
+type: software
+title: "Complete classification of decimal repdigit-shifted Kaprekar maps: verifier and proof data"
 version: "1.0"
 date-released: 2026-11-15
 authors:
@@ -11,7 +13,7 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-4412-4445"
 license: CC-BY-4.0
-# doi: 10.5281/zenodo.XXXXXXX   # PLACEHOLDER: fill in after Zenodo assigns the DOI
+# doi: 10.5281/zenodo.XXXXXXX   # TODO: fill in the DOI after Zenodo assigns it (or use "Reserve DOI")
 keywords:
   - Kaprekar map
   - Kaprekar routine
@@ -20,9 +22,25 @@ keywords:
   - computer-assisted proof
 abstract: >-
   Computer-assisted classification of the decimal maps
-  F_{n,c}(x) = (D_n(x) - A_n(x) + c(10^n-1)/9) mod 10^n, c in {0,...,9}.
-  For every n >= 5, every non-repdigit start reaches one common non-repdigit
+  F_{n,c}(x) = (D_n(x) − A_n(x) + c(10^n − 1)/9) mod 10^n, c ∈ {0,…,9}.
+  For every n ≥ 5, every non-repdigit start reaches one common non-repdigit
   fixed point exactly when (n,c) is (7,4), (13,7) or (22,7), with sharp
-  maximum iteration counts 22, 27 and 49. Includes a standard-library Python
+  maximum iteration counts 22, 27 and 49; for n ≤ 4 only the classical
+  (3,0) → 495 and (4,0) → 6174 occur. Includes a standard-library Python
   verifier and an optional Z3 audit. AI assistance was used in the research,
   implementation and preparation.
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Complete classification of decimal repdigit-shifted Kaprekar maps"
+  authors:
+    - family-names: Perry
+      given-names: Nicholas
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0006-4412-4445"
+  year: 2026
+  month: 11
+  publisher:
+    name: Zenodo
+  # doi: 10.5281/zenodo.XXXXXXX   # TODO: fill in after Zenodo assigns the DOI
+  license: CC-BY-4.0

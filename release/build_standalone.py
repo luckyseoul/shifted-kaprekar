@@ -3,7 +3,7 @@ import base64,hashlib,io,textwrap,zipfile
 from pathlib import Path
 
 FILES=['multiplicity_map.py','verify_global_obstruction.py','verify_even_c1.py',
-       'verify_odd_c1.py','verify_three_universal_cases.py','verify_complete_classification.py',
+       'verify_odd_c1.py','verify_three_universal_cases.py','verify_small_widths.py','verify_complete_classification.py',
        'global-mod3-obstruction-certificate.json','even-c1-obstruction-certificate.json',
        'odd-c1-obstruction-certificate.json','compact-remaining-tail-cover.json',
        'remaining-finite-witnesses.json']
@@ -14,12 +14,15 @@ def main():
         for file in FILES:z.writestr(file,Path(file).read_bytes())
     raw=b.getvalue();payload='\n'.join(textwrap.wrap(base64.b85encode(raw).decode(),100))
     script='''#!/usr/bin/env python3
-"""Complete classification of decimal repdigit-shifted Kaprekar maps, n>=5.
+"""Complete classification of decimal repdigit-shifted Kaprekar maps, n>=2.
 
 Run: python3 standalone_results_verifier.py
 No third-party packages or external input files. The embedded ZIP contains
 the same readable modules and JSON certificates distributed beside this file.
-All claims are rechecked, including the three complete positive graphs.
+All claims are rechecked, including the three complete positive graphs and
+the exhaustive enumeration of the small widths n=1,...,4 for every shift.
+The field expected_smt_queries is a count only; Z3 is not run here
+(see audit_complete_smt.py).
 """
 import base64,hashlib,io,json,os,sys,tempfile,zipfile
 
