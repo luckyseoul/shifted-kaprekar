@@ -1,0 +1,39 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Complete classification of decimal repdigit-shifted Kaprekar maps",
+  "creators": [
+    {
+      "name": "Perry, Nicholas",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-4412-4445"
+    }
+  ],
+  "description": "<p>For n-digit decimal strings (leading zeros retained) and a digit c in {0,...,9}, consider the shifted Kaprekar map F<sub>n,c</sub>(x) = (D<sub>n</sub>(x) - A<sub>n</sub>(x) + c R<sub>n</sub>) mod 10<sup>n</sup>, where D<sub>n</sub> and A<sub>n</sub> sort the digits in descending and ascending order and R<sub>n</sub> = (10<sup>n</sup>-1)/9. Call (n,c) universal if every non-repdigit start reaches the same non-repdigit fixed point.</p><p>We prove, with computer assistance, that for every n &ge; 5 the universal pairs are exactly (7,4), (13,7) and (22,7), with fixed attractors 3974085, 7642097543088 and 7654332108776443220988 and sharp maximum iteration counts 22, 27 and 49.</p><p>The proof works on the multiplicities of paired digit differences, on which the map acts uniformly in the width. Explicit infinite fixed-point families and a persistent seven-cycle exclude every sufficiently large width. 375 explicit finite witnesses close the remaining negative cases. Complete quotient graphs (219, 5,004 and 167,959 states) settle the three positive cases. For n &le; 4 the only universal pairs are the classical (3,0) and (4,0), with attractors 495 and 6174. For n &ge; 5 a universal shift must be 1, 4 or 7.</p><p>The release includes a standard-library-only Python verifier that rechecks 114 unbounded fixed-state identities, seven unbounded cycle edges, 375 finite cases and all three positive graphs. It also includes an optional independent Z3 audit (199 queries, all UNSAT). These are reproducible computational checks, not peer review. Novelty and priority have not been established. AI assistance was used in the research, implementation and preparation.</p>",
+  "keywords": [
+    "Kaprekar map",
+    "Kaprekar routine",
+    "Kaprekar constant",
+    "digit sorting",
+    "repdigit",
+    "fixed points",
+    "discrete dynamical systems",
+    "computer-assisted proof",
+    "recreational mathematics",
+    "number theory"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "publication_date": "2026-11-15",
+  "version": "1.0",
+  "language": "eng",
+  "notes": "Computer-assisted theorem. Reproduce with: python3 standalone_results_verifier.py (Python 3, standard library only). AI assistance was used in the research, implementation and preparation; the author is responsible for all content. The checks are reproducible verification, not external peer review.",
+  "related_identifiers": [
+    {
+      "identifier": "10.1080/00150517.1981.12430124",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 # Complete classification of decimal repdigit-shifted Kaprekar maps
 
-Nicholas Perry, Independent Researcher. 15 November 2026.
+Nicholas Perry, Independent Researcher. ORCID [0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445). 15 November 2026.
 Computer-assisted theorem. Novelty and priority remain unconfirmed.
+
+**Abstract.** For n-digit decimal strings with leading zeros retained and a digit c, let F_{n,c}(x) = (D_n(x) - A_n(x) + cR_n) mod 10^n, where R_n = (10^n-1)/9. We prove, with computer assistance, that for n>=5 every non-repdigit start reaches one common non-repdigit fixed point exactly when (n,c) is (7,4), (13,7), or (22,7). The sharp maximum iteration counts are 22, 27, and 49. A width-uniform map on paired-difference multiplicities, explicit infinite fixed-point and cycle families, 375 finite witnesses, and three complete quotient graphs give the proof. A standard-library Python verifier rechecks every step.
 
 ## The exact result
 
@@ -24,7 +26,17 @@ F_{n,c} is universal if and only if (n,c) is (7,4), (13,7), or (22,7).**
 | 13 | 7 | 7642097543088 | 27 | 1111110000000 |
 | 22 | 7 | 7654332108776443220988 | 49 | 7777777775000000000000 |
 
-The previous n<=32 restriction has been removed. The proof below is
+The sharp maximum is the largest, over non-repdigit starts x, of the least
+k>=0 with F^k(x) equal to the attractor.
+
+*Small widths.* We state the theorem for n>=5. The widths n<=4 are settled by
+direct enumeration. For n=1 there are no non-repdigit starts, and n=2 has no
+universal pair. The only universal pairs are (3,0), with attractor 495, and
+(4,0), with attractor 6174. These are the classical Kaprekar constants
+[1,2,4,5]. Including them, the universal pairs with n>=2 are exactly (3,0),
+(4,0), (7,4), (13,7), and (22,7).
+
+The proof below is
 unbounded: infinite fixed-point and cycle families exclude every sufficiently
 large width, and explicit witnesses close every remaining negative case.
 The three positive cases are proved by complete exact quotient graphs.
@@ -37,12 +49,14 @@ The paired differences d_i=a_i-a_{n-1-i} satisfy
 
     K_n(x) = sum(d_i*(10^(n-1-i)-10^i), i=0,...,m-1).
 
+In particular, F_{n,c}(x) depends on x only through its paired differences.
+
 Every such tuple is realized by the digits d_0,...,d_{m-1} followed by n-m
-zeros. Thus this quotient is onto; it is deliberately many to one.
+zeros. Indeed, sorted, this string has a_i=d_i for i<m and a_{n-1-i}=0, so its paired differences are exactly d_0,...,d_{m-1}. Thus this quotient is onto; it is deliberately many to one.
 The nonzero tuples correspond exactly to non-repdigit starts. There are
 C(m+9,9)-1 nonzero tuples. Let z_j count the occurrences of difference j;
 then z=(z_0,...,z_9) is equivalent to the sorted difference tuple.
-
+Its entries are nonnegative integers with z_0+...+z_9=m. We call any such vector admissible, and every admissible vector is realized as above.
 Compute F directly by column arithmetic. From the units column upwards the
 signed coefficients are
 
@@ -53,14 +67,30 @@ by floor((coefficient+carry)/10). Discard the last carry. The resulting digit
 histogram h is converted to the next difference counts by pairing its
 smallest and largest remaining digits. This defines the width-uniform map
 Phi_{c,e}(z). A constant-coefficient run settles after at most two carry
-changes. The boundary A=10, incoming carry=-1 needs both changes.
+changes. The boundary κ=10, incoming carry=-1 needs both changes.
+Here κ denotes the constant column coefficient. The reason: every
+coefficient lies in [-9,18], so the carry stays in {-1,0,1}. On a run with
+constant coefficient κ, the update g(k)=floor((κ+k)/10) is nondecreasing.
+The carry sequence k, g(k), g(g(k)), ... is therefore monotone in the
+three-element set {-1,0,1}, so it changes at most twice and is then constant.
+For κ=10 the sequence -1, 0, 1, 1, ... uses both changes.
 
 If Q is the difference-count quotient and U(z) the numeric output from a
 realizer, then F=U composed with Q and Q(F(x))=Phi(Q(x)). A fixed z lifts to
 the numeric fixed point U(z), and distinct fixed z lift to distinct numeric
-fixed points. A nontrivial quotient cycle lifts to a numeric cycle of the
-same length. Consequently two fixed states or one nontrivial cycle exclude
+fixed points. Indeed, if Phi(z)=z then x=U(z) satisfies F(x)=U(Q(x))=U(Phi(z))=U(z)=x. If z and z' are distinct fixed states, then Q(U(z))=z and Q(U(z'))=z', so U(z) differs from U(z'). Since Q(U(z))=z is nonzero, U(z) is not a repdigit. A nontrivial quotient cycle lifts to a numeric cycle of the
+same length, by the same argument applied to Q(U(z))=Phi(z). Consequently two fixed states or one nontrivial cycle exclude
 a universal fixed attractor.
+
+*Terminology.* An affine state is a count vector whose entries are a*t+b in an
+integer parameter t, with mass m=Lt+r. L is the period in m and r the residue.
+A ray is such a family for t>=T. A cone is a multi-parameter family of fixed
+vectors, such as those below. An affine identity is the statement
+Phi(z(t))=z(t), or Phi(z_i(t))=z_{i+1}(t) for a cycle, for every t on a tail
+where each varying column run is long enough for its carry to have settled.
+The finitely many smaller parameter values (branch boundaries) are checked
+with ordinary integers. A tail cutoff is the least width from which every
+larger width of the given parity is covered.
 
 ## Three explicit fixed cones
 
@@ -100,10 +130,9 @@ For every t>=4 each is fixed and differs from the first family. Exact affine
 identities certify the tails; any initial branch-boundary value is checked
 by ordinary integer arithmetic. Literal fixed pairs at n=19,21,23 extend the
 two-fixed-point statement to every odd n>=19. Nontrivial cycles at the seven
-odd widths 5,...,17 close the other cases. Even c=1 is excluded by the
-previous seven-cycle at n=2m,m>=4, and the fixed pair 081932,742875 at n=6.
-Hence shift 1 is never universal for n>=5.
-
+odd widths 5,...,17 close the other cases. Even c=1 is excluded by
+a persistent seven-cycle at n=2m,m>=4, and the fixed pair 081932,742875 at n=6.
+Hence shift 1 is never universal for n>=5. All of these data are listed in Appendix B.
 ### Shift 4, both parities
 
 For e in {0,1}, a>=1 and 1<=b<=2a+e, put d=2a-b+1+e. Then
@@ -117,9 +146,9 @@ is fixed. Its output digit histogram is
          2a+2+e,b,2a+1+e,2a+1+e,2a+1+e).
 
 Pairing extremes successively gives multiplicities
-z_9=2, z_8=2a-1+e, z_6=b, z_5=d, z_4=b, z_3=d, z_2=b, z_1=2, z_0=a.
+z_9=2, z_8=2a-1+e, z_7=0, z_6=b, z_5=d, z_4=b, z_3=d, z_2=b, z_1=2, z_0=a.
 All selected counts are nonnegative under the stated bounds.
-
+The bound b<=2a+e (so d>=1) is needed: with d=0 the vector is not fixed.
 Write B=5+3e. At each mass m, choose
 
     a=floor((m-B-1)/7), b=m-7a-B,
@@ -157,7 +186,7 @@ The discovery's completeness is not required.
 
 ## Exhausting every negative case
 
-Previously certified competing fixed families exclude c=0,2,3,5,6,8,9 at all
+Competing fixed families (Appendix A) exclude c=0,2,3,5,6,8,9 at all
 widths n>=5. Their two-fixed-point tail cutoffs are:
 
 | c | Even n at least | Odd n at least |
@@ -171,8 +200,8 @@ widths n>=5. Their two-fixed-point tail cutoffs are:
 | 9 | 10 | 5 |
 
 All smaller n>=5 in these seven classes have 73 explicit negative witnesses.
-Shift 1 adds ten finite odd-width cases and one even boundary case.
-For c4/c7 the new cutoffs are:
+Consequently, for every n>=5 a universal shift satisfies c in {1,4,7}, that is, c≡1 (mod 3). We do not have a conceptual explanation of this congruence; it follows from the families and witnesses.Shift 1 adds ten finite odd-width cases and one even boundary case.
+For c4/c7 the cutoffs are:
 
 | c | Even n at least | Odd n at least | Period in m |
 |---:|---:|---:|---:|
@@ -185,6 +214,19 @@ sorting its decimal digits and applying the exact original map. Completeness
 is checked against the tail cutoffs, excluding exactly the three claimed
 positive pairs. The full negative proof contains 375 finite parameter
 witnesses. No assumption is made that a failed random search is a proof.
+Each finite witness is either a non-repdigit cycle of length at least two
+or two distinct non-repdigit fixed points, given as literal n-digit strings.
+The counts are as follows.
+
+- **Seven shifts c=0,2,3,5,6,8,9:** 73 witnesses, one for each width
+  5<=n<cutoff.
+- **Shift 1:** 11 cases, namely the odd widths 5,...,23 and n=6.
+- **Shifts 4 and 7:** 291 cases. There are 122 widths below the c=4 cutoffs
+  and 172 below the c=7 cutoffs. Removing the three positives leaves
+  121+170=291.
+
+In total 73+11+291=375. The 291 c4/c7 witnesses are in
+remaining-finite-witnesses.json.
 
 ## Positive graphs and sharp bounds
 
@@ -223,7 +265,7 @@ It computes the next difference multiplicity using index-interval intersections:
       - max(H_a, n-H_{a+d+1}, 0)).
 
 This avoids the primary greedy pairing algorithm. All 199 unbounded
-counterexample queries are UNSAT under Z3 4.13.3.0. The exact integer models
+counterexample queries are UNSAT under Z3 4.13.3.0. They comprise 114 fixed-state queries, seven cycle-edge queries, and 78 distinctness queries. The exact integer models
 are regenerated from the certificates by audit_complete_smt.py. Any small
 parameters preceding a settled-carry tail are checked with ordinary decimal
 integers. The primary checker and the independent symbolic audit agree.
@@ -235,8 +277,180 @@ The all-width classification is complete for this exact decimal map and
 repdigit shifts. A short conceptual account of why the finite exceptions
 are exactly the three listed pairs remains desirable. Arbitrary additive
 shifts, different bases, and altered overflow conventions are outside the
-statement. The paired-difference reduction is standard in Kaprekar theory;
-we do not claim that technique as new. Targeted exact-number and operator
+statement. The paired-difference reduction is standard in Kaprekar theory [3,4,5];
+we do not claim that technique as new. For c=0 the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related c=0 counts and fixed points are in OEIS A164733, A164731, and A099009 [9]. Targeted exact-number and operator
 searches have not established prior publication or its absence. Novelty
 and priority remain unconfirmed. AI assistance was used in the research,
 implementation, and preparation.
+
+## References
+
+1. D. R. Kaprekar, Another solitaire game, *Scripta Mathematica* 15 (1949), 244–245.
+2. D. R. Kaprekar, An interesting property of the number 6174, *Scripta Mathematica* 21 (1955), 304.
+3. G. D. Prichett, Terminating cycles for iterated difference values of five digit integers, *J. Reine Angew. Math.* 303/304 (1978), 379–388. doi:10.1515/crll.1978.303-304.379
+4. G. D. Prichett, A. L. Ludington, and J. F. Lapenta, The determination of all decadic Kaprekar constants, *Fibonacci Quart.* 19 (1981), no. 1, 45–52. doi:10.1080/00150517.1981.12430124
+5. H. Hasse and G. D. Prichett, The determination of all four-digit Kaprekar constants, *J. Reine Angew. Math.* 299/300 (1978), 113–124. doi:10.1515/crll.1978.299-300.113
+6. A. Yamagami and Y. Matsui, On some formulas for Kaprekar constants, *Symmetry* 11 (2019), no. 7, 885. doi:10.3390/sym11070885
+7. A. Kay and K. Downes-Ward, Fixed points and cycles of the Kaprekar transformation: 1. Odd bases, *J. Integer Seq.* 25 (2022), Article 22.6.7.
+8. B. Bajorska-Harapińska, M. Pleszczyński, M. Różański, M. Szweda, and R. Wituła, Generalizations of Kaprekar's transformations and Kaprekar-style transformations, in *Selected Problems on Experimental Mathematics*, Wydawnictwo Politechniki Śląskiej, Gliwice, 2017, 233–258.
+9. OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, https://oeis.org: A099009 (fixed points of the Kaprekar mapping), A164731 (number of cycles of n-digit numbers under the Kaprekar map), A164733 (number of n-digit fixed points under the Kaprekar map).
+
+## Appendix A. Families and witnesses for c=0,2,3,5,6,8,9
+
+Each row gives two distinct affine fixed states of Phi_{c,e} with mass
+m=Lt+r, valid for every t from the stated value. Together, for each (c,e),
+the rows cover every m from the tail cutoff onward. Data from
+global-mod3-obstruction-certificate.json.
+
+| c | parity e | m = | from t ≥ | fixed vector 1 | fixed vector 2 |
+|---:|---:|---|---:|---|---|
+| 0 | 0 | 3t | 1 | (t,0,0,0,0,2t,0,0,0,0) | (0,0,1,3t-2,0,0,1,0,0,0) |
+| 0 | 0 | 3t+1 | 2 | (0,1,0,3t-3,0,1,0,1,0,1) | (0,0,1,3t-1,0,0,1,0,0,0) |
+| 0 | 0 | 3t+2 | 1 | (0,1,0,3t-2,0,1,0,1,0,1) | (0,0,1,3t,0,0,1,0,0,0) |
+| 0 | 1 | 3t | 3 | (0,1,1,3t-8,1,1,1,1,1,1) | (0,0,1,3t-4,1,0,1,0,1,0) |
+| 0 | 1 | 3t+1 | 2 | (0,0,1,3t-3,1,0,1,0,1,0) | (t,0,0,0,0,2t+1,0,0,0,0) |
+| 0 | 1 | 3t+2 | 3 | (0,1,1,3t-6,1,1,1,1,1,1) | (0,0,1,3t-2,1,0,1,0,1,0) |
+| 2 | 0 | 3t | 4 | (t-2,0,2,0,2,2t-4,0,0,1,1) | (0,0,1,3t-2,0,0,1,0,0,0) |
+| 2 | 0 | 3t+1 | 3 | (t-2,1,1,1,1,0,2t-3,0,1,1) | (0,0,1,3t-1,0,0,1,0,0,0) |
+| 2 | 0 | 3t+2 | 2 | (t-1,1,0,1,1,0,2t-2,1,0,1) | (0,0,1,3t,0,0,1,0,0,0) |
+| 2 | 1 | 3t | 4 | (t-3,1,1,1,2,2t-4,0,0,1,1) | (t-2,1,0,1,1,0,2t-3,1,0,1) |
+| 2 | 1 | 3t+1 | 3 | (0,0,t,0,t,0,1,0,t-1,1) | (0,0,t,0,t,1,0,0,t-1,1) |
+| 2 | 1 | 3t+2 | 3 | (0,0,t,1,t-1,1,0,1,t-1,1) | (t-2,1,1,1,1,0,2t-2,0,1,1) |
+| 3 | 0 | 3t | 4 | (t-2,0,1,2,0,3,2t-6,0,1,1) | (0,t,0,0,0,t,0,t-1,1,0) |
+| 3 | 0 | 3t+1 | 5 | (2,t-3,0,0,4,t-3,0,t,1,0) | (1,t-2,2,1,0,t-1,0,t-2,1,1) |
+| 3 | 0 | 3t+2 | 4 | (t-2,1,0,3,0,3,2t-6,1,1,1) | (1,t-1,0,0,2,t-1,0,t,1,0) |
+| 3 | 1 | 3t | 4 | (t-3,1,0,3,0,3,2t-7,1,1,1) | (0,t-2,2,2,0,t-2,0,t-2,0,2) |
+| 3 | 1 | 3t+1 | 4 | (t-2,0,1,2,0,3,2t-5,0,1,1) | (1,t-2,0,0,3,t-2,0,t,1,0) |
+| 3 | 1 | 3t+2 | 2 | (0,t,0,1,1,t-1,0,t,0,1) | (0,t,0,0,1,t,0,t,1,0) |
+| 5 | 0 | t | 5 | (t-4,1,1,0,0,1,0,0,0,1) | (t-3,0,1,0,1,0,0,0,0,1) |
+| 5 | 1 | t | 5 | (t-4,1,1,0,0,1,0,0,0,1) | (t-3,0,1,0,1,0,0,0,0,1) |
+| 6 | 0 | t | 6 | (t-5,1,0,1,1,0,0,1,0,1) | (t-4,1,0,0,1,0,1,0,0,1) |
+| 6 | 1 | t | 6 | (t-5,1,0,1,1,0,0,1,0,1) | (t-4,1,0,0,1,0,1,0,0,1) |
+| 8 | 0 | 3t | 4 | (t-3,1,2,0,1,1,2t-5,1,0,2) | (t-2,1,2,0,0,0,0,2t-3,0,2) |
+| 8 | 0 | 3t+1 | 4 | (t-3,2,1,1,0,1,2t-4,1,0,2) | (t-2,1,0,2,0,2,2t-5,1,1,1) |
+| 8 | 0 | 3t+2 | 3 | (t-1,0,1,1,0,2,2t-3,0,1,1) | (t,0,0,1,0,0,0,2t,0,1) |
+| 8 | 1 | 3t | 2 | (t-1,0,0,1,0,0,0,2t-1,0,1) | (0,0,0,3t-2,0,0,1,0,1,0) |
+| 8 | 1 | 3t+1 | 3 | (t-2,1,2,0,0,0,0,2t-2,0,2) | (0,0,0,3t-1,0,0,1,0,1,0) |
+| 8 | 1 | 3t+2 | 3 | (t-2,1,0,2,0,2,2t-4,1,1,1) | (0,0,0,3t,0,0,1,0,1,0) |
+| 9 | 0 | t | 5 | (0,1,0,0,0,1,0,1,1,t-4) | (0,1,0,t-4,0,1,0,1,1,0) |
+| 9 | 1 | t | 2 | (0,0,0,0,0,0,1,0,0,t-1) | (0,0,0,0,0,1,0,0,0,t-1) |
+
+Finite witnesses below the cutoffs (73):
+
+| n | c | Witness |
+|---:|---:|---|
+| 5 | 0 | cycle of length 4 through 74943 |
+| 6 | 0 | fixed points 549945 and 631764 |
+| 7 | 0 | cycle of length 8 through 8649432 |
+| 8 | 0 | fixed points 63317664 and 97508421 |
+| 9 | 0 | fixed points 554999445 and 864197532 |
+| 11 | 0 | cycle of length 5 through 96641975331 |
+| 13 | 0 | cycle of length 5 through 9766419753321 |
+| 15 | 0 | fixed points 555549999944445 and 864333197666532 |
+| 17 | 0 | fixed points 86433331976666532 and 98765420987543211 |
+| 5 | 2 | cycle of length 3 through 04194 |
+| 6 | 2 | cycle of length 3 through 062174 |
+| 7 | 2 | cycle of length 3 through 0851854 |
+| 8 | 2 | cycle of length 4 through 07421964 |
+| 9 | 2 | cycle of length 9 through 055419884 |
+| 10 | 2 | fixed points 1965308743 and 2044219933 |
+| 11 | 2 | cycle of length 2 through 09543209844 |
+| 12 | 2 | fixed points 205432209833 and 207543098633 |
+| 13 | 2 | fixed points 1986532087543 and 2085432098533 |
+| 14 | 2 | fixed points 20865430987533 and 20884421995533 |
+| 15 | 2 | fixed points 207664419977633 and 208664419977533 |
+| 16 | 2 | fixed points 1988653220875543 and 2076654309877633 |
+| 17 | 2 | fixed points 20886543209875533 and 20976544199876433 |
+| 18 | 2 | fixed points 207766442199776633 and 208866442199775533 |
+| 19 | 2 | fixed points 1988865322208755543 and 2077665432098776633 |
+| 5 | 3 | cycle of length 2 through 08276 |
+| 6 | 3 | cycle of length 2 through 175085 |
+| 7 | 3 | cycle of length 3 through 1853075 |
+| 8 | 3 | cycle of length 3 through 19750865 |
+| 9 | 3 | cycle of length 5 through 054432206 |
+| 10 | 3 | cycle of length 8 through 1086329756 |
+| 11 | 3 | fixed points 20874318755 and 30764319854 |
+| 12 | 3 | fixed points 208844217755 and 316653309944 |
+| 13 | 3 | cycle of length 2 through 2088543207755 |
+| 14 | 3 | cycle of length 2 through 20985433207655 |
+| 15 | 3 | cycle of length 2 through 309775432088654 |
+| 16 | 3 | fixed points 2108774331887555 and 3206664331999544 |
+| 17 | 3 | fixed points 21088744321877555 and 31087644321987554 |
+| 18 | 3 | fixed points 210888444221777555 and 318886653309977744 |
+| 19 | 3 | fixed points 3308665543210997534 and 3309666543209996534 |
+| 20 | 3 | fixed points 32088655433210977544 and 33097665442209986534 |
+| 21 | 3 | fixed points 211087774333188875555 and 319888665333099777644 |
+| 22 | 3 | fixed points 2110887744332188775555 and 3208886664331999777544 |
+| 24 | 3 | fixed points 211088884444222177775555 and 319988866533330997776644 |
+| 26 | 3 | fixed points 21110877774333318888755555 and 32108886554433221097775544 |
+| 5 | 5 | cycle of length 3 through 19509 |
+| 6 | 5 | cycle of length 3 through 195509 |
+| 7 | 5 | cycle of length 3 through 1955509 |
+| 8 | 5 | fixed points 49755306 and 50764296 |
+| 9 | 5 | fixed points 497555306 and 507654296 |
+| 5 | 6 | cycle of length 2 through 41609 |
+| 6 | 6 | cycle of length 2 through 330200 |
+| 7 | 6 | cycle of length 2 through 4176509 |
+| 8 | 6 | cycle of length 2 through 33302000 |
+| 9 | 6 | fixed points 540864188 and 630765197 |
+| 10 | 6 | fixed points 6307665197 and 6409753187 |
+| 11 | 6 | fixed points 63076665197 and 64097653187 |
+| 5 | 8 | cycle of length 2 through 61851 |
+| 6 | 8 | cycle of length 2 through 539732 |
+| 7 | 8 | fixed points 7518520 and 8618509 |
+| 8 | 8 | cycle of length 4 through 31997754 |
+| 9 | 8 | cycle of length 2 through 753987320 |
+| 10 | 8 | fixed points 7742884300 and 8661885109 |
+| 11 | 8 | fixed points 75221855520 and 87520865199 |
+| 12 | 8 | fixed points 875309764199 and 886109766089 |
+| 13 | 8 | fixed points 7522218555520 and 8666188851109 |
+| 14 | 8 | cycle of length 2 through 77552088652200 |
+| 15 | 8 | fixed points 752222185555520 and 777432888443000 |
+| 16 | 8 | fixed points 8666618888511109 and 8754420886533199 |
+| 17 | 8 | fixed points 75222221855555520 and 87644219875533099 |
+| 18 | 8 | fixed points 877552108866521999 and 886543109766432089 |
+| 20 | 8 | fixed points 77774332888844430000 and 87654421988755332099 |
+| 6 | 9 | cycle of length 2 through 991700 |
+| 8 | 9 | cycle of length 2 through 99917000 |
+
+## Appendix B. Shift 1 data
+
+Odd widths, m=3t+r, valid for t>=4 (n>=25). The first column is the second
+set of states above; the second is the two-parameter family with a=t-3, b=r.
+
+| m = | from t ≥ | fixed vector 1 | fixed vector 2 |
+|---|---:|---|---|
+| 3t | 4 | (t-2,2,0,0,0,0,0,2,2t-4,2) | (t-3,2,0,0,3,2t-6,2,0,0,2) |
+| 3t+1 | 4 | (t-1,2,0,0,0,0,0,0,2t-2,2) | (t-3,2,0,0,4,2t-7,2,0,1,2) |
+| 3t+2 | 4 | (t-1,0,1,0,2,2t-2,0,0,1,1) | (t-3,2,0,0,5,2t-8,2,0,2,2) |
+
+Finite odd widths:
+
+| n | c | Witness |
+|---:|---:|---|
+| 5 | 1 | cycle of length 6 through 06052 |
+| 7 | 1 | cycle of length 2 through 0880332 |
+| 9 | 1 | cycle of length 2 through 065308652 |
+| 11 | 1 | cycle of length 2 through 08653086532 |
+| 13 | 1 | cycle of length 3 through 1022211099912 |
+| 15 | 1 | cycle of length 3 through 087654209765432 |
+| 17 | 1 | cycle of length 2 through 09775532098664422 |
+| 19 | 1 | fixed points 1077555220996664412 and 1099882211099332212 |
+| 21 | 1 | fixed points 108765542209976654312 and 109999221111099222212 |
+| 23 | 1 | fixed points 09666655311110866555522 and 10886654422099776553312 |
+
+Even widths: the seven-cycle, with mass m=t for every t>=4 (n=2t>=8), is
+
+1. (0,0,0,t-2,0,0,1,0,1,0)
+2. (0,0,0,t-2,1,0,1,0,0,0)
+3. (0,1,1,t-3,1,0,0,0,0,0)
+4. (0,0,1,t-3,0,1,0,0,1,0)
+5. (0,1,0,t-3,0,1,0,1,0,0)
+6. (0,1,0,t-3,1,0,0,0,1,0)
+7. (0,1,0,t-3,0,0,1,0,1,0)
+
+At n=6, 081932 and 742875 are both fixed.
+
+All rows and witnesses in Appendices A and B were rechecked independently
+of the author's checker: affine states for 40 consecutive parameter values
+each, and witnesses by direct iteration of F_{n,c}.

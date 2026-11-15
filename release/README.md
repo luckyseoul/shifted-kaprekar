@@ -1,6 +1,6 @@
 # Complete classification of decimal repdigit-shifted Kaprekar maps
 
-Nicholas Perry, Independent Researcher. 15 November 2026.
+Nicholas Perry, Independent Researcher. ORCID 0009-0006-4412-4445. 15 November 2026.
 Computer-assisted theorem; novelty and priority remain unconfirmed.
 
 Retain leading zeros, put R_n=(10^n-1)/9, and iterate
@@ -19,8 +19,8 @@ fixed point. A unique attracting longer cycle does not meet this definition.
 | 13 | 7 | 7642097543088 | 27 |
 | 22 | 7 | 7654332108776443220988 | 49 |
 
-This is now an all-width classification. The earlier n<=32 restriction has
-been removed by exact infinite families and finite witnesses. The theorem
+This is an all-width classification, proved by exact infinite families and
+finite witnesses. The theorem
 concerns this specified decimal operator, repdigit shifts, modular overflow,
 and non-repdigit starts. Arbitrary shifts, other bases, and other variants
 are outside its scope.
@@ -60,7 +60,7 @@ python3 build_standalone.py
 
 ## How the all-width proof closes
 
-The new tail families give two distinct fixed points at every larger width:
+The tail families give two distinct fixed points at every larger width:
 
 | c | Even n at least | Odd n at least | Period in m=floor(n/2) |
 |---:|---:|---:|---:|
@@ -68,7 +68,7 @@ The new tail families give two distinct fixed points at every larger width:
 | 7 | 182 | 173 | 5 |
 
 All 291 smaller negative cases for these shifts have explicit competing
-cycles or fixed pairs. Earlier families exclude c=0,2,3,5,6,8,9. A new
+cycles or fixed pairs. Competing fixed families exclude c=0,2,3,5,6,8,9. A
 two-parameter fixed family closes odd c=1; a persistent seven-cycle closes
 even c=1. The full proof checks 114 unbounded fixed-state identities, seven
 unbounded cycle edges, and 375 finite negative parameter cases. Completeness
@@ -88,9 +88,23 @@ pairing. Small parameter values before the settled-carry tail are checked
 with ordinary integers. Saved models are in smt-checks/. The optional solver
 is not required for the primary standalone proof.
 
+If Z3 comes from `pip install z3-solver`, point the loader at its bundled
+library first:
+
+```bash
+export LD_LIBRARY_PATH="$(python3 -c 'import z3,os;print(os.path.dirname(z3.__file__))')/lib"
+```
+
+The audit rewrites smt-checks/ and complete-independent-smt-audit.json, so
+run it in a copy of this folder if you want SHA256SUMS to keep matching.
+
 ## Proof data and provenance
 
-- STRUCTURAL_RESULTS.md and the PDF give the current theorem and argument.
+- shifted_kaprekar_structural_results.pdf is the full paper, typeset from
+  STRUCTURAL_RESULTS.md by build_paper.py (needs the Python markdown package
+  and Chrome/Chromium).
+- shifted_kaprekar_summary.pdf is a two-page summary, built by build_report.py
+  (needs ReportLab).
 - compact-remaining-tail-cover.json supplies 24 fixed pairs for c4/c7 tails.
 - remaining-finite-witnesses.json supplies 291 finite c4/c7 counterwitnesses.
 - odd-c1-obstruction-certificate.json supplies six identities and ten boundary cases.
@@ -101,12 +115,11 @@ is not required for the primary standalone proof.
 - verify_n22_independent.py is a separate complete n=22 graph check.
 - ROUTE_LOG.md records the research routes and remaining questions.
 
-Older finite-box data and discovery scripts are retained for provenance.
-Discovery completeness is not an assumption of the proof. Some discovery
-scripts use SymPy; the proof checker uses only the Python standard library.
+Older finite-box data and discovery scripts are not part of this release.
+Discovery completeness is not an assumption of the proof. The proof checker
+uses only the Python standard library.
 AI assistance was used in research and preparation. These checks are
 reproducible verification, not external peer review.
 
-Historical releases and intermediate discovery files are preserved under history/.
-The current proof is the root verifier and its named certificates; intermediate
-reports in the historical archives are not the current proof report.
+Historical releases and intermediate discovery files are not included in this
+release. The current proof is the root verifier and its named certificates.
