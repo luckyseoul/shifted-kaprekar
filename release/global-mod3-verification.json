@@ -1,0 +1,17 @@
+{
+  "theorem": "For every n>=5, universality implies c=1 mod 3.",
+  "affine_fixed_state_identities": 60,
+  "distinct_fixed_pairs": 30,
+  "finite_exceptions": 73,
+  "ordinary_arithmetic_cross_checks": 180,
+  "excluded_shifts": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9
+  ],
+  "verification": "PASS"
+}

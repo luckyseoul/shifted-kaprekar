@@ -1,0 +1,7 @@
+{
+  "theorem": "For every even n>=6, shift c=1 is not universal.",
+  "unbounded_cycle_period": 7,
+  "minimum_even_width": 8,
+  "boundary_width": 6,
+  "verification": "PASS"
+}

@@ -1,0 +1,81 @@
+7 4 219 21 22 22
+13 7 5004 26 27 27
+22 7 167959 48 49 49
+{
+  "theorem": "For all n>=5 and c in {0,...,9}, universality holds exactly at (7,4), (13,7), (22,7).",
+  "finite_negative_parameter_cases": 375,
+  "unbounded_fixed_identities": 114,
+  "unbounded_cycle_edges": 7,
+  "independent_smt_queries": 199,
+  "positive_cases_reverified": true,
+  "verification": "PASS",
+  "seconds": 1.9659347879999132,
+  "components": {
+    "excluded_seven_shifts": {
+      "theorem": "For every n>=5, universality implies c=1 mod 3.",
+      "affine_fixed_state_identities": 60,
+      "distinct_fixed_pairs": 30,
+      "finite_exceptions": 73,
+      "ordinary_arithmetic_cross_checks": 180,
+      "excluded_shifts": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "verification": "PASS"
+    },
+    "c1_even": {
+      "theorem": "For every even n>=6, shift c=1 is not universal.",
+      "unbounded_cycle_period": 7,
+      "minimum_even_width": 8,
+      "boundary_width": 6,
+      "verification": "PASS"
+    },
+    "c1_odd": {
+      "theorem": "No odd n>=5 has a universal c=1 attractor.",
+      "affine_fixed_identities": 6,
+      "distinct_pairs": 3,
+      "finite_affine_boundaries": 3,
+      "finite_odd_widths": 10,
+      "two_fixed_points_every_odd_n_at_least": 19,
+      "verification": "PASS"
+    },
+    "remaining": {
+      "affine_fixed_identities": 48,
+      "distinct_pairs": 24,
+      "finite_parameter_cases": 291,
+      "literal_edges": 14924,
+      "tail_cutoffs": [
+        {
+          "c": 4,
+          "parity": 0,
+          "minimum_width": 124,
+          "modulus_m": 7
+        },
+        {
+          "c": 4,
+          "parity": 1,
+          "minimum_width": 131,
+          "modulus_m": 7
+        },
+        {
+          "c": 7,
+          "parity": 0,
+          "minimum_width": 182,
+          "modulus_m": 5
+        },
+        {
+          "c": 7,
+          "parity": 1,
+          "minimum_width": 173,
+          "modulus_m": 5
+        }
+      ],
+      "verification": "PASS"
+    }
+  }
+}

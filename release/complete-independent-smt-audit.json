@@ -1,0 +1,805 @@
+{
+  "solver": "Z3 4.13.3.0",
+  "queries": 199,
+  "all_unsat": true,
+  "method": "Column runs plus sorted-digit interval intersections; finite carry boundaries checked by ordinary integers.",
+  "seconds": 2.475531761999946,
+  "results": [
+    {
+      "file": "c0-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c0-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c2-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c3-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c5-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c6-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c8-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c9-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge2.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-2.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-1-2.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge3.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-3.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-1-3.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-2-3.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge4.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-4.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-1-4.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-2-4.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-3-4.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-1-5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-2-5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-3-5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-4-5.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-edge6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-0-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-1-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-2-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-3-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-4-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "c1-even-cycle-distinct-5-6.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "odd-c1-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r3-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r3-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r3-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r4-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r4-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r4-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r5-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r5-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r5-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r6-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r6-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p0-r6-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r3-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r3-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r3-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r4-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r4-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r4-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r5-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r5-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r5-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r6-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r6-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c4-p1-r6-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r3-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r3-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r3-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r4-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r4-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p0-r4-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r0-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r0-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r0-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r1-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r1-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r1-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r2-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r2-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r2-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r3-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r3-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r3-distinct.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r4-fixed0.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r4-fixed1.smt2",
+      "result": "unsat"
+    },
+    {
+      "file": "remaining-c7-p1-r4-distinct.smt2",
+      "result": "unsat"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "digits": 22,
+  "c": 7,
+  "constant": "7654332108776443220988",
+  "nonzero_states": 167959,
+  "all_edges_checked_against_ordinary_arithmetic": true,
+  "maximum_quotient_depth": 48,
+  "sharp_numeric_bound": 49,
+  "witness": "7777777775000000000000",
+  "nonrepdigit_starts_covered": 9999999999999999999990,
+  "verification": "PASS"
+}

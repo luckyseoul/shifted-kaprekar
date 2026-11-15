@@ -1,0 +1,112 @@
+# Complete classification of decimal repdigit-shifted Kaprekar maps
+
+Nicholas Perry, Independent Researcher. 15 November 2026.
+Computer-assisted theorem; novelty and priority remain unconfirmed.
+
+Retain leading zeros, put R_n=(10^n-1)/9, and iterate
+
+    F_{n,c}(x) = (D_n(x)-A_n(x)+c R_n) mod 10^n.
+
+D and A sort the n digits descending and ascending; c is in 0,...,9.
+Universal means every non-repdigit start reaches the same non-repdigit
+fixed point. A unique attracting longer cycle does not meet this definition.
+
+**Theorem. For every n>=5, the universal pairs are exactly:**
+
+| n | c | Fixed attractor | Sharp maximum steps |
+|---:|---:|---:|---:|
+| 7 | 4 | 3974085 | 22 |
+| 13 | 7 | 7642097543088 | 27 |
+| 22 | 7 | 7654332108776443220988 | 49 |
+
+This is now an all-width classification. The earlier n<=32 restriction has
+been removed by exact infinite families and finite witnesses. The theorem
+concerns this specified decimal operator, repdigit shifts, modular overflow,
+and non-repdigit starts. Arbitrary shifts, other bases, and other variants
+are outside its scope.
+
+## Reproduce with one file
+
+Python 3.9+, standard library only, with assertions enabled:
+
+```bash
+python3 standalone_results_verifier.py
+```
+
+This file embeds all required source and proof data, works from any directory,
+and requires no network or external input files. It checks all infinite
+identities with exact affine arithmetic, all finite negative witnesses with
+ordinary decimal arithmetic, and every quotient state in each positive case.
+It passed from /tmp; a recorded run took approximately two seconds on the
+execution host. Memory is dominated by the 167,959-state positive graph.
+
+The positive output is:
+
+```text
+7 4 219 21 22 22
+13 7 5004 26 27 27
+22 7 167959 48 49 49
+```
+
+Columns: width, shift, nonzero quotient states, maximum quotient depth,
+sharp numeric bound, witness steps. A JSON report follows with the complete
+classification and PASS. To run the readable modules or rebuild the embedded
+checker:
+
+```bash
+python3 verify_complete_classification.py
+python3 build_standalone.py
+```
+
+## How the all-width proof closes
+
+The new tail families give two distinct fixed points at every larger width:
+
+| c | Even n at least | Odd n at least | Period in m=floor(n/2) |
+|---:|---:|---:|---:|
+| 4 | 124 | 131 | 7 |
+| 7 | 182 | 173 | 5 |
+
+All 291 smaller negative cases for these shifts have explicit competing
+cycles or fixed pairs. Earlier families exclude c=0,2,3,5,6,8,9. A new
+two-parameter fixed family closes odd c=1; a persistent seven-cycle closes
+even c=1. The full proof checks 114 unbounded fixed-state identities, seven
+unbounded cycle edges, and 375 finite negative parameter cases. Completeness
+is checked against the tail cutoffs, not assumed from a discovery scan.
+
+## Optional independent audit
+
+```bash
+python3 audit_complete_smt.py
+```
+
+Requires the Z3 shared library, accessed via ctypes; no Python Z3 package is
+needed. It regenerates all queries from the certificates. All 199 unbounded
+counterexample queries returned UNSAT on Z3 4.13.3.0. This encoding uses
+sorted-digit interval intersections independently of the primary greedy
+pairing. Small parameter values before the settled-carry tail are checked
+with ordinary integers. Saved models are in smt-checks/. The optional solver
+is not required for the primary standalone proof.
+
+## Proof data and provenance
+
+- STRUCTURAL_RESULTS.md and the PDF give the current theorem and argument.
+- compact-remaining-tail-cover.json supplies 24 fixed pairs for c4/c7 tails.
+- remaining-finite-witnesses.json supplies 291 finite c4/c7 counterwitnesses.
+- odd-c1-obstruction-certificate.json supplies six identities and ten boundary cases.
+- global-mod3-obstruction-certificate.json handles the seven other shifts.
+- even-c1-obstruction-certificate.json supplies the seven-cycle and n=6 pair.
+- complete-classification-verification.json records the primary proof.
+- complete-independent-smt-audit.json records the 199-query audit.
+- verify_n22_independent.py is a separate complete n=22 graph check.
+- ROUTE_LOG.md records the research routes and remaining questions.
+
+Older finite-box data and discovery scripts are retained for provenance.
+Discovery completeness is not an assumption of the proof. Some discovery
+scripts use SymPy; the proof checker uses only the Python standard library.
+AI assistance was used in research and preparation. These checks are
+reproducible verification, not external peer review.
+
+Historical releases and intermediate discovery files are preserved under history/.
+The current proof is the root verifier and its named certificates; intermediate
+reports in the historical archives are not the current proof report.

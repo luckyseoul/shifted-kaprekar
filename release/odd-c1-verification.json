@@ -1,0 +1,9 @@
+{
+  "theorem": "No odd n>=5 has a universal c=1 attractor.",
+  "affine_fixed_identities": 6,
+  "distinct_pairs": 3,
+  "finite_affine_boundaries": 3,
+  "finite_odd_widths": 10,
+  "two_fixed_points_every_odd_n_at_least": 19,
+  "verification": "PASS"
+}
