@@ -1,6 +1,28 @@
 # Changes made to the paper and release (15 Nov 2026)
 
-## v6 (this version)
+## v7 (this version)
+
+- **Dolan [12] wording softened.** The paper now says that Dolan classifies all
+  base-10 Kaprekar fixed points, without "into five infinite families". The
+  Dolan 2011 *Mathematical Gazette* article is closed-access (no OA copy on
+  Unpaywall, OpenAlex or Semantic Scholar), so that five-family claim could not
+  be confirmed from the source. The five-set classification is Iwasaki,
+  *Fibonacci Quart.* 62 (2024), no. 4, 275–281; that reference was not added.
+- **Dolan title corrected** to the published form "A classification of Kaprekar
+  constant" (singular), as given by Crossref, Cambridge/the Gazette, and
+  Devlin–Zeng's bibliography.
+- **`verify_three_universal_cases.py`** now has the same `python -O` guard as
+  the standalone verifier: `if not __debug__: raise SystemExit('Run without -O')`.
+  The existing `check()` helper is unchanged.
+- Zenodo references [10], [18], [19] and Devlin–Zeng [16] were rechecked
+  against the sources; no wording changes were needed. The Zenodo draft was
+  not modified.
+- Highlighted copy: v7 changes are in wavy-underlined purple (v6 still
+  underlined orange, v5 magenta, v4 bold green, v2/v3 blue).
+- SHA256SUMS, the standalone verifier, the release zip and the package were
+  rebuilt. The classification and proof data are unchanged.
+
+## v6
 
 - **Small-width image count fixed.** `verify_small_widths.py` now computes the
   image of every start for every (n,c), including n=1, before any early

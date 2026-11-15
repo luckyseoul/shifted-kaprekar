@@ -307,7 +307,7 @@ repdigit shifts. A short conceptual account of why the finite exceptions
 are exactly the three listed pairs remains desirable. Arbitrary additive
 shifts, different bases, and altered overflow conventions are outside the
 statement. The paired-difference reduction is standard in Kaprekar theory [3,4,5];
-we do not claim that technique as new. For c=0 the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related c=0 counts and fixed points are in OEIS A164733, A164731, and A099009 [9]. Dolan [12] classifies all base-10 Kaprekar fixed points into five infinite families; Lapenta and Ludington [13] give an algorithm for fixed points at every width and base, and Ludington [14] bounds Kaprekar constants. Additive constants were studied by Young [11] for two digits and by Savić [10] for non-repdigit constants; see the scope note after the theorem. Targeted exact-number and operator
+we do not claim that technique as new. For c=0 the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related c=0 counts and fixed points are in OEIS A164733, A164731, and A099009 [9]. Dolan [12] classifies all base-10 Kaprekar fixed points; Lapenta and Ludington [13] give an algorithm for fixed points at every width and base, and Ludington [14] bounds Kaprekar constants. Additive constants were studied by Young [11] for two digits and by Savić [10] for non-repdigit constants; see the scope note after the theorem. Targeted exact-number and operator
 searches have not established prior publication or its absence. Novelty
 and priority remain unconfirmed. AI assistance was used in the research,
 implementation, and preparation.
@@ -325,7 +325,7 @@ implementation, and preparation.
 9. OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, https://oeis.org: A099009 (fixed points of the Kaprekar mapping), A164731 (number of cycles of n-digit numbers under the Kaprekar map), A164733 (number of n-digit fixed points under the Kaprekar map).
 10. N. Savić, A modified Kaprekar process with uniquely determined accumulation points, Zenodo preprint, 10 May 2026. doi:10.5281/zenodo.20101403, https://zenodo.org/records/20101403
 11. A. L. Young, A variation on the two-digit Kaprekar routine, *Fibonacci Quart.* 31 (1993), no. 2, 138–144. doi:10.1080/00150517.1993.12429303
-12. S. Dolan, A classification of Kaprekar constants, *Math. Gaz.* 95 (2011), no. 534, 437–443. doi:10.1017/S0025557200003533
+12. S. Dolan, A classification of Kaprekar constant, *Math. Gaz.* 95 (2011), no. 534, 437–443. doi:10.1017/S0025557200003533
 13. J. F. Lapenta and A. L. Ludington, An algorithm to determine self-producing r-digit g-adic integers, *J. Reine Angew. Math.* 310 (1979), 100–110. doi:10.1515/crll.1979.310.100
 14. A. L. Ludington, A bound on Kaprekar constants, *J. Reine Angew. Math.* 310 (1979), 196–203. doi:10.1515/crll.1979.310.196
 15. K. E. Eldridge and S. Sagong, The determination of Kaprekar convergence and loop convergence of all three-digit numbers, *Amer. Math. Monthly* 95 (1988), no. 2, 105–112. doi:10.1080/00029890.1988.11971976

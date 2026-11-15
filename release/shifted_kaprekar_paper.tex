@@ -14,6 +14,7 @@
 \newcommand{\changed}[1]{#1}
 \newcommand{\newv}[1]{#1}
 \newcommand{\newvi}[1]{#1}
+\newcommand{\newvii}[1]{#1}
 \newenvironment{addedblock}{}{}
 \newcommand{\Phiop}{\Phi}
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
@@ -170,7 +171,7 @@ This avoids the primary greedy pairing algorithm. All 199 unbounded counterexamp
 
 \section*{Scope and remaining questions}
 
-The all-width classification is complete for this exact decimal map and repdigit shifts. A short conceptual account of why the finite exceptions are exactly the three listed pairs remains desirable. Arbitrary additive shifts, different bases, and altered overflow conventions are outside the statement. The paired-difference reduction is standard in Kaprekar theory \added{[3,4,5]}; we do not claim that technique as new. \added{For $c=0$ the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related $c=0$ counts and fixed points are in OEIS A164733, A164731, and A099009 [9].} \newv{Dolan [12] classifies all base-10 Kaprekar fixed points into five infinite families; Lapenta and Ludington [13] give an algorithm for fixed points at every width and base, and Ludington [14] bounds Kaprekar constants. Additive constants were studied by Young [11] for two digits and by Savi\'c [10] for non-repdigit constants; see the scope note after the theorem.} Targeted exact-number and operator searches have not established prior publication or its absence. Novelty and priority remain unconfirmed. AI assistance was used in the research, implementation, and preparation.
+The all-width classification is complete for this exact decimal map and repdigit shifts. A short conceptual account of why the finite exceptions are exactly the three listed pairs remains desirable. Arbitrary additive shifts, different bases, and altered overflow conventions are outside the statement. The paired-difference reduction is standard in Kaprekar theory \added{[3,4,5]}; we do not claim that technique as new. \added{For $c=0$ the result is consistent with the classical determination of all decadic Kaprekar constants [4]. For other bases and variants of the routine see [6,7,8]. Related $c=0$ counts and fixed points are in OEIS A164733, A164731, and A099009 [9].} \newvii{Dolan [12] classifies all base-10 Kaprekar fixed points;} \newv{Lapenta and Ludington [13] give an algorithm for fixed points at every width and base, and Ludington [14] bounds Kaprekar constants. Additive constants were studied by Young [11] for two digits and by Savi\'c [10] for non-repdigit constants; see the scope note after the theorem.} Targeted exact-number and operator searches have not established prior publication or its absence. Novelty and priority remain unconfirmed. AI assistance was used in the research, implementation, and preparation.
 
 \begin{addedblock}
 \section*{References}
@@ -186,7 +187,7 @@ The all-width classification is complete for this exact decimal map and repdigit
 \item OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}: A099009 (fixed points of the Kaprekar mapping), A164731 (number of cycles of $n$-digit numbers under the Kaprekar map), A164733 (number of $n$-digit fixed points under the Kaprekar map).
 \newv{\item N. Savi\'c, A modified Kaprekar process with uniquely determined accumulation points, Zenodo preprint, 10 May 2026. doi:10.5281/zenodo.20101403\newvi{, \url{https://zenodo.org/records/20101403}}
 \item A. L. Young, A variation on the two-digit Kaprekar routine, \emph{Fibonacci Quart.} 31 (1993), no.~2, 138--144. doi:10.1080/00150517.1993.12429303
-\item S. Dolan, A classification of Kaprekar constants, \emph{Math. Gaz.} 95 (2011), no.~534, 437--443. doi:10.1017/S0025557200003533
+\item S. Dolan, \newvii{A classification of Kaprekar constant}, \emph{Math. Gaz.} 95 (2011), no.~534, 437--443. doi:10.1017/S0025557200003533
 \item J. F. Lapenta and A. L. Ludington, An algorithm to determine self-producing $r$-digit $g$-adic integers, \emph{J. Reine Angew. Math.} 310 (1979), 100--110. doi:10.1515/crll.1979.310.100
 \item A. L. Ludington, A bound on Kaprekar constants, \emph{J. Reine Angew. Math.} 310 (1979), 196--203. doi:10.1515/crll.1979.310.196
 \item K. E. Eldridge and S. Sagong, The determination of Kaprekar convergence and loop convergence of all three-digit numbers, \emph{Amer. Math. Monthly} 95 (1988), no.~2, 105--112. doi:10.1080/00029890.1988.11971976

@@ -50,6 +50,7 @@ def verify(n, c, fixed, witness):
     return len(image), maximum_depth, bound
 
 if __name__ == '__main__':
+    if not __debug__: raise SystemExit('Run without -O')
     check(verify(7, 4, 3974085, 1000000) == (219, 21, 22), 'n=7, c=4')
     check(verify(13, 7, 7642097543088, 1111110000000) == (5004, 26, 27), 'n=13, c=7')
     check(verify(22, 7, 7654332108776443220988, 7777777775000000000000) == (167959, 48, 49), 'n=22, c=7')
