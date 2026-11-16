@@ -13,7 +13,16 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-4412-4445"
 license: CC-BY-4.0
-# doi: 10.5281/zenodo.XXXXXXX   # TODO: fill in the DOI after Zenodo assigns it (or use "Reserve DOI")
+doi: 10.5281/zenodo.24251809
+url: "https://doi.org/10.5281/zenodo.24251809"
+repository-code: "https://github.com/luckyseoul/shifted-kaprekar"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24251809
+    description: "Zenodo record, Version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.24251808
+    description: "Zenodo concept DOI (all versions)"
 keywords:
   - Kaprekar map
   - Kaprekar routine
@@ -42,5 +51,5 @@ preferred-citation:
   month: 11
   publisher:
     name: Zenodo
-  # doi: 10.5281/zenodo.XXXXXXX   # TODO: fill in after Zenodo assigns the DOI
+  doi: 10.5281/zenodo.24251809
   license: CC-BY-4.0

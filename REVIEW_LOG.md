@@ -72,7 +72,7 @@ The mathematics was unchanged and correct.
 
 | Finding | Status |
 |---|---|
-| Zenodo references Savić [10], Kahramanlar [18] and Galochkin [19] could not be confirmed (Zenodo is blocked from the review environment, and title searches returned nothing) | `zenodo/CHANGES.md` (v6) records that the author rechecked all three DOIs. Still not confirmed independently |
+| Zenodo references Savić [10], Kahramanlar [18] and Galochkin [19] could not be confirmed (Zenodo is blocked from the review environment, and title searches returned nothing) | Confirmed on 15 November 2026 through the desktop browser. Records 20101403, 21472305 and 23410427 resolve, and their titles, authors and dates match the paper |
 | Dolan [12]: "five infinite families" could not be confirmed | Softened in v7 |
 | Devlin–Zeng [16]: the arXiv paper is real, but the journal details (Integers 21, A97) could not be confirmed | Unchanged |
 
@@ -91,4 +91,9 @@ the one in the package byte for byte.
 Two minor references are not cited: Iwasaki (2024), which gives a complete
 classification of base-10 Kaprekar fixed points, and Walden (2005).
 
-The release is ready apart from personally confirming the three Zenodo DOIs.
+## Publication check
+
+Zenodo record 10.5281/zenodo.24251809 (Version 1.0, 15 November 2026) holds
+the v7 files, commit `f744c7d`, verified by md5 for all three files. The
+published PDF therefore still has the singular "Kaprekar constant" in the title
+of reference [12]. v8 corrects it, and is not on Zenodo.

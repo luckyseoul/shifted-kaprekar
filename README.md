@@ -1,5 +1,7 @@
 # Complete classification of decimal repdigit-shifted Kaprekar maps
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24251809.svg)](https://doi.org/10.5281/zenodo.24251809)
+
 Nicholas Perry · Independent Researcher · ORCID 0009-0006-4412-4445
 
 For n-digit decimal strings with leading zeros kept and a digit c, define
@@ -27,11 +29,25 @@ enumeration.
 
 ## Status
 
-- **v8**, 15 November 2026, is the release candidate for Zenodo. The Zenodo DOI
-  has not been assigned yet.
-- The proof has passed five adversarial review rounds, including a from-scratch
-  independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
-- What the theorem leaves open is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
+- **Published** on Zenodo on 15 November 2026 as Version 1.0, with DOI
+  [10.5281/zenodo.24251809](https://doi.org/10.5281/zenodo.24251809). The DOI
+  covering all versions is 10.5281/zenodo.24251808.
+- **The published files are the v7 package**, commit `f744c7d`. Their md5
+  checksums match the record exactly:
+
+| File on Zenodo | md5 |
+|---|---|
+| `shifted_kaprekar_structural_results.pdf` | `3a777fab5c0c59a5802af63ff2aadb53` |
+| `kaprekar_structural_results_v1.zip` | `93827889021e3fe3fdd8eb41ba837afd` |
+| `shifted_kaprekar_summary.pdf` | `88330e98959f8247a7fd204e97fca290` |
+
+- **v8 is not on Zenodo.** It is the current state of this repo, commit
+  `2b0111e`. Its only change from v7 restores the plural in the title of
+  reference [12], "A classification of Kaprekar constants". Publishing it would
+  need a new Zenodo version.
+- **Review.** The proof passed five adversarial review rounds, including a
+  from-scratch independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
+- **What the theorem leaves open** is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
   1. a conceptual reason for the three exceptional pairs
   2. the c ≡ 1 (mod 3) restriction
   3. a proof with fewer computed cases
@@ -78,8 +94,8 @@ Each commit is the package as it stood at that review round:
 | v1 | `5d470c7` | Original upload: 2-page summary, code, certificates and history zips |
 | v2 | `7705b0f` | First Zenodo package: 11-page paper with appendices and references |
 | v6 | `0b29e2e` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
-| v7 | `f744c7d` | Dolan wording softened; `-O` guard added |
-| v8 | `2b0111e` | Dolan title restored; release candidate |
+| v7 | `f744c7d` | Dolan wording softened; `-O` guard added. **Published on Zenodo as Version 1.0** |
+| v8 | `2b0111e` | Dolan title restored (not yet on Zenodo) |
 
 To inspect an earlier version: `git checkout 7705b0f` (for example).
 
