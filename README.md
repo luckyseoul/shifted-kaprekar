@@ -30,8 +30,7 @@ enumeration.
 ## Status
 
 - **Published** on Zenodo on 15 November 2026 as Version 1.0, with DOI
-  [10.5281/zenodo.24251809](https://doi.org/10.5281/zenodo.24251809). The DOI
-  covering all versions is 10.5281/zenodo.24251808.
+  [10.5281/zenodo.24251809](https://doi.org/10.5281/zenodo.24251809).
 - **The published files are the v7 package**, commit `f744c7d`. Their md5
   checksums match the record exactly:
 

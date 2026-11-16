@@ -16,13 +16,6 @@ license: CC-BY-4.0
 doi: 10.5281/zenodo.24251809
 url: "https://doi.org/10.5281/zenodo.24251809"
 repository-code: "https://github.com/luckyseoul/shifted-kaprekar"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.24251809
-    description: "Zenodo record, Version 1.0"
-  - type: doi
-    value: 10.5281/zenodo.24251808
-    description: "Zenodo concept DOI (all versions)"
 keywords:
   - Kaprekar map
   - Kaprekar routine
