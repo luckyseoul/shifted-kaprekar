@@ -71,15 +71,17 @@ Exhaustive enumeration:
 
 ## History
 
-Each tag is the package as it stood at that review round:
+Each commit is the package as it stood at that review round:
 
-| Tag | Contents |
-|---|---|
-| `v1` | Original upload: 2-page summary, code, certificates and history zips |
-| `v2` | First Zenodo package: 11-page paper with appendices and references |
-| `v6` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
-| `v7` | Dolan wording softened; `-O` guard added |
-| `v8` | Dolan title restored; release candidate |
+| Version | Commit | Contents |
+|---|---|---|
+| v1 | `5d470c7` | Original upload: 2-page summary, code, certificates and history zips |
+| v2 | `7705b0f` | First Zenodo package: 11-page paper with appendices and references |
+| v6 | `0b29e2e` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
+| v7 | `f744c7d` | Dolan wording softened; `-O` guard added |
+| v8 | `2b0111e` | Dolan title restored; release candidate |
+
+To inspect an earlier version: `git checkout 7705b0f` (for example).
 
 ## License
 

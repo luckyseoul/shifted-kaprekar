@@ -1,9 +1,9 @@
 # Review log
 
 There were five adversarial review rounds on 15 November 2026, one for each
-version in this repo's history (tags `v1`, `v2`, `v6`, `v7`, `v8`). The v3–v5
+version in this repo's history (commits `5d470c7` v1, `7705b0f` v2, `0b29e2e` v6, `f744c7d` v7, `2b0111e` v8). The v3–v5
 packages were not kept. Their changes are recorded in `zenodo/CHANGES.md` and
-are rolled into the `v6` commit.
+are rolled into the v6 commit.
 
 ## What was checked, cumulatively
 
