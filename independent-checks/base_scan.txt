@@ -1,0 +1,499 @@
+b=2 n=2 c=0 UNIVERSAL fixed=01 sharp=1
+b=2 n=3 c=0 UNIVERSAL fixed=011 sharp=1
+b=2 n=3 c=1 UNIVERSAL fixed=010 sharp=1
+b=2 n=4 c=1 unanimous-cycle len=2
+b=2 n=5 c=1 UNIVERSAL fixed=10100 sharp=2
+b=2 n=6 c=1 unanimous-cycle len=2
+b=2 n=7 c=1 UNIVERSAL fixed=1101000 sharp=3
+b=2 n=8 c=1 unanimous-cycle len=2
+b=2 n=9 c=1 UNIVERSAL fixed=111010000 sharp=4
+b=2 n=10 c=1 unanimous-cycle len=2
+b=2 n=11 c=1 UNIVERSAL fixed=11110100000 sharp=5
+b=2 n=12 c=1 unanimous-cycle len=2
+b=2 n=13 c=1 UNIVERSAL fixed=1111101000000 sharp=6
+b=2 n=14 c=1 unanimous-cycle len=2
+b=2 n=15 c=1 UNIVERSAL fixed=111111010000000 sharp=7
+b=2 n=16 c=1 unanimous-cycle len=2
+b=2 n=17 c=1 UNIVERSAL fixed=11111110100000000 sharp=8
+b=2 n=18 c=1 unanimous-cycle len=2
+b=2 n=19 c=1 UNIVERSAL fixed=1111111101000000000 sharp=9
+b=2 n=20 c=1 unanimous-cycle len=2
+b=2 n=21 c=1 UNIVERSAL fixed=111111111010000000000 sharp=10
+b=2 n=22 c=1 unanimous-cycle len=2
+b=2 n=23 c=1 UNIVERSAL fixed=11111111110100000000000 sharp=11
+b=2 n=24 c=1 unanimous-cycle len=2
+b=2 n=25 c=1 UNIVERSAL fixed=1111111111101000000000000 sharp=12
+b=2 n=26 c=1 unanimous-cycle len=2
+b=2 n=27 c=1 UNIVERSAL fixed=111111111111010000000000000 sharp=13
+b=2 n=28 c=1 unanimous-cycle len=2
+b=2 n=29 c=1 UNIVERSAL fixed=11111111111110100000000000000 sharp=14
+b=2 n=30 c=1 unanimous-cycle len=2
+b=2 n=31 c=1 UNIVERSAL fixed=1111111111111101000000000000000 sharp=15
+b=2 n=32 c=1 unanimous-cycle len=2
+b=2 n=33 c=1 UNIVERSAL fixed=111111111111111010000000000000000 sharp=16
+b=2 n=34 c=1 unanimous-cycle len=2
+b=2 n=35 c=1 UNIVERSAL fixed=11111111111111110100000000000000000 sharp=17
+b=2 n=36 c=1 unanimous-cycle len=2
+b=2 n=37 c=1 UNIVERSAL fixed=1111111111111111101000000000000000000 sharp=18
+b=2 n=38 c=1 unanimous-cycle len=2
+b=2 n=39 c=1 UNIVERSAL fixed=111111111111111111010000000000000000000 sharp=19
+b=2 n=40 c=1 unanimous-cycle len=2
+b=2 n=41 c=1 UNIVERSAL fixed=11111111111111111110100000000000000000000 sharp=20
+b=2 n=42 c=1 unanimous-cycle len=2
+b=2 n=43 c=1 UNIVERSAL fixed=1111111111111111111101000000000000000000000 sharp=21
+b=2 n=44 c=1 unanimous-cycle len=2
+b=2 n=45 c=1 UNIVERSAL fixed=111111111111111111111010000000000000000000000 sharp=22
+b=2 n=46 c=1 unanimous-cycle len=2
+b=2 n=47 c=1 UNIVERSAL fixed=11111111111111111111110100000000000000000000000 sharp=23
+b=2 n=48 c=1 unanimous-cycle len=2
+b=2 n=49 c=1 UNIVERSAL fixed=1111111111111111111111101000000000000000000000000 sharp=24
+b=2 n=50 c=1 unanimous-cycle len=2
+b=2 n=51 c=1 UNIVERSAL fixed=111111111111111111111111010000000000000000000000000 sharp=25
+b=2 n=52 c=1 unanimous-cycle len=2
+b=2 n=53 c=1 UNIVERSAL fixed=11111111111111111111111110100000000000000000000000000 sharp=26
+b=2 n=54 c=1 unanimous-cycle len=2
+b=2 n=55 c=1 UNIVERSAL fixed=1111111111111111111111111101000000000000000000000000000 sharp=27
+b=2 n=56 c=1 unanimous-cycle len=2
+b=2 n=57 c=1 UNIVERSAL fixed=111111111111111111111111111010000000000000000000000000000 sharp=28
+b=2 n=58 c=1 unanimous-cycle len=2
+b=2 n=59 c=1 UNIVERSAL fixed=11111111111111111111111111110100000000000000000000000000000 sharp=29
+b=2 n=60 c=1 unanimous-cycle len=2
+b=2 scanned n=2..60 all c
+b=3 n=2 c=2 UNIVERSAL fixed=01 sharp=2
+b=3 n=3 c=0 unanimous-cycle len=2
+b=3 n=3 c=1 UNIVERSAL fixed=002 sharp=2
+b=3 n=3 c=2 UNIVERSAL fixed=120 sharp=2
+b=3 n=4 c=0 unanimous-cycle len=2
+b=3 n=4 c=1 UNIVERSAL fixed=0122 sharp=3
+b=3 n=4 c=2 UNIVERSAL fixed=2010 sharp=3
+b=3 n=5 c=0 UNIVERSAL fixed=20211 sharp=4
+b=3 n=5 c=1 unanimous-cycle len=2
+b=3 n=5 c=2 UNIVERSAL fixed=21200 sharp=4
+b=3 n=6 c=0 unanimous-cycle len=3
+b=3 n=6 c=1 unanimous-cycle len=2
+b=3 n=6 c=2 UNIVERSAL fixed=220100 sharp=4
+b=3 n=7 c=1 UNIVERSAL fixed=1020212 sharp=4
+b=3 n=7 c=2 UNIVERSAL fixed=2212000 sharp=5
+b=3 n=8 c=0 UNIVERSAL fixed=21022111 sharp=5
+b=3 n=8 c=1 UNIVERSAL fixed=10210212 sharp=4
+b=3 n=8 c=2 UNIVERSAL fixed=22201000 sharp=5
+b=3 n=9 c=2 UNIVERSAL fixed=222120000 sharp=6
+b=3 n=10 c=1 UNIVERSAL fixed=1021110212 sharp=4
+b=3 n=10 c=2 UNIVERSAL fixed=2222010000 sharp=6
+b=3 n=11 c=2 UNIVERSAL fixed=22221200000 sharp=7
+b=3 n=12 c=2 UNIVERSAL fixed=222220100000 sharp=7
+b=3 n=13 c=2 UNIVERSAL fixed=2222212000000 sharp=8
+b=3 n=14 c=2 UNIVERSAL fixed=22222201000000 sharp=8
+b=3 n=15 c=2 UNIVERSAL fixed=222222120000000 sharp=9
+b=3 n=16 c=2 UNIVERSAL fixed=2222222010000000 sharp=9
+b=3 n=17 c=2 UNIVERSAL fixed=22222221200000000 sharp=10
+b=3 n=18 c=2 UNIVERSAL fixed=222222220100000000 sharp=10
+b=3 n=19 c=2 UNIVERSAL fixed=2222222212000000000 sharp=11
+b=3 n=20 c=2 UNIVERSAL fixed=22222222201000000000 sharp=11
+b=3 n=21 c=2 UNIVERSAL fixed=222222222120000000000 sharp=12
+b=3 n=22 c=2 UNIVERSAL fixed=2222222222010000000000 sharp=12
+b=3 n=23 c=2 UNIVERSAL fixed=22222222221200000000000 sharp=13
+b=3 n=24 c=2 UNIVERSAL fixed=222222222220100000000000 sharp=13
+b=3 n=25 c=2 UNIVERSAL fixed=2222222222212000000000000 sharp=14
+b=3 n=26 c=2 UNIVERSAL fixed=22222222222201000000000000 sharp=14
+b=3 n=27 c=2 UNIVERSAL fixed=222222222222120000000000000 sharp=15
+b=3 n=28 c=2 UNIVERSAL fixed=2222222222222010000000000000 sharp=15
+b=3 n=29 c=2 UNIVERSAL fixed=22222222222221200000000000000 sharp=16
+b=3 n=30 c=2 UNIVERSAL fixed=222222222222220100000000000000 sharp=16
+b=3 n=31 c=2 UNIVERSAL fixed=2222222222222212000000000000000 sharp=17
+b=3 n=32 c=2 UNIVERSAL fixed=22222222222222201000000000000000 sharp=17
+b=3 n=33 c=2 UNIVERSAL fixed=222222222222222120000000000000000 sharp=18
+b=3 n=34 c=2 UNIVERSAL fixed=2222222222222222010000000000000000 sharp=18
+b=3 n=35 c=2 UNIVERSAL fixed=22222222222222221200000000000000000 sharp=19
+b=3 n=36 c=2 UNIVERSAL fixed=222222222222222220100000000000000000 sharp=19
+b=3 n=37 c=2 UNIVERSAL fixed=2222222222222222212000000000000000000 sharp=20
+b=3 n=38 c=2 UNIVERSAL fixed=22222222222222222201000000000000000000 sharp=20
+b=3 n=39 c=2 UNIVERSAL fixed=222222222222222222120000000000000000000 sharp=21
+b=3 n=40 c=2 UNIVERSAL fixed=2222222222222222222010000000000000000000 sharp=21
+b=3 n=41 c=2 UNIVERSAL fixed=22222222222222222221200000000000000000000 sharp=22
+b=3 n=42 c=2 UNIVERSAL fixed=222222222222222222220100000000000000000000 sharp=22
+b=3 n=43 c=2 UNIVERSAL fixed=2222222222222222222212000000000000000000000 sharp=23
+b=3 n=44 c=2 UNIVERSAL fixed=22222222222222222222201000000000000000000000 sharp=23
+b=3 n=45 c=2 UNIVERSAL fixed=222222222222222222222120000000000000000000000 sharp=24
+b=3 n=46 c=2 UNIVERSAL fixed=2222222222222222222222010000000000000000000000 sharp=24
+b=3 n=47 c=2 UNIVERSAL fixed=22222222222222222222221200000000000000000000000 sharp=25
+b=3 n=48 c=2 UNIVERSAL fixed=222222222222222222222220100000000000000000000000 sharp=25
+b=3 n=49 c=2 UNIVERSAL fixed=2222222222222222222222212000000000000000000000000 sharp=26
+b=3 n=50 c=2 UNIVERSAL fixed=22222222222222222222222201000000000000000000000000 sharp=26
+b=3 n=51 c=2 UNIVERSAL fixed=222222222222222222222222120000000000000000000000000 sharp=27
+b=3 n=52 c=2 UNIVERSAL fixed=2222222222222222222222222010000000000000000000000000 sharp=27
+b=3 n=53 c=2 UNIVERSAL fixed=22222222222222222222222221200000000000000000000000000 sharp=28
+b=3 n=54 c=2 UNIVERSAL fixed=222222222222222222222222220100000000000000000000000000 sharp=28
+b=3 n=55 c=2 UNIVERSAL fixed=2222222222222222222222222212000000000000000000000000000 sharp=29
+b=3 n=56 c=2 UNIVERSAL fixed=22222222222222222222222222201000000000000000000000000000 sharp=29
+b=3 n=57 c=2 UNIVERSAL fixed=222222222222222222222222222120000000000000000000000000000 sharp=30
+b=3 n=58 c=2 UNIVERSAL fixed=2222222222222222222222222222010000000000000000000000000000 sharp=30
+b=3 n=59 c=2 UNIVERSAL fixed=22222222222222222222222222221200000000000000000000000000000 sharp=31
+b=3 n=60 c=2 UNIVERSAL fixed=222222222222222222222222222220100000000000000000000000000000 sharp=31
+b=3 scanned n=2..60 all c
+b=4 n=2 c=0 unanimous-cycle len=2
+b=4 n=2 c=1 unanimous-cycle len=2
+b=4 n=3 c=0 UNIVERSAL fixed=132 sharp=3
+b=4 n=3 c=1 unanimous-cycle len=2
+b=4 n=3 c=2 UNIVERSAL fixed=020 sharp=2
+b=4 n=4 c=2 unanimous-cycle len=3
+b=4 n=5 c=0 unanimous-cycle len=2
+b=4 n=5 c=1 UNIVERSAL fixed=03022 sharp=4
+b=4 n=5 c=2 UNIVERSAL fixed=20133 sharp=5
+b=4 n=6 c=2 UNIVERSAL fixed=202133 sharp=9
+b=4 n=7 c=0 UNIVERSAL fixed=3203211 sharp=6
+b=4 n=7 c=1 unanimous-cycle len=3
+b=4 n=9 c=1 UNIVERSAL fixed=102203312 sharp=6
+b=4 n=11 c=1 unanimous-cycle len=2
+b=4 n=13 c=1 unanimous-cycle len=3
+b=4 n=17 c=1 unanimous-cycle len=2
+b=4 n=19 c=1 unanimous-cycle len=4
+b=4 n=21 c=1 UNIVERSAL fixed=103333221111033222212 sharp=9
+b=4 n=23 c=1 unanimous-cycle len=2
+b=4 n=25 c=1 unanimous-cycle len=3
+b=4 n=27 c=1 UNIVERSAL fixed=103333332211111103322222212 sharp=11
+b=4 n=29 c=1 unanimous-cycle len=2
+b=4 n=31 c=1 unanimous-cycle len=3
+b=4 n=33 c=1 UNIVERSAL fixed=103333333322111111110332222222212 sharp=10
+b=4 n=35 c=1 unanimous-cycle len=2
+b=4 n=37 c=1 unanimous-cycle len=3
+b=4 n=39 c=1 UNIVERSAL fixed=103333333333221111111111033222222222212 sharp=14
+b=4 n=41 c=1 unanimous-cycle len=2
+b=4 n=43 c=1 unanimous-cycle len=3
+b=4 n=45 c=1 UNIVERSAL fixed=103333333333332211111111111103322222222222212 sharp=13
+b=4 n=47 c=1 unanimous-cycle len=2
+b=4 n=49 c=1 unanimous-cycle len=3
+b=4 n=51 c=1 UNIVERSAL fixed=103333333333333322111111111111110332222222222222212 sharp=12
+b=4 n=53 c=1 unanimous-cycle len=2
+b=4 n=55 c=1 unanimous-cycle len=3
+b=4 n=57 c=1 UNIVERSAL fixed=103333333333333333221111111111111111033222222222222222212 sharp=12
+b=4 n=59 c=1 unanimous-cycle len=2
+b=4 scanned n=2..60 all c
+b=5 n=2 c=3 unanimous-cycle len=2
+b=5 n=2 c=4 unanimous-cycle len=2
+b=5 n=3 c=0 unanimous-cycle len=2
+b=5 n=3 c=1 unanimous-cycle len=2
+b=5 n=3 c=2 unanimous-cycle len=2
+b=5 n=3 c=3 UNIVERSAL fixed=130 sharp=3
+b=5 n=4 c=0 UNIVERSAL fixed=3032 sharp=4
+b=5 n=4 c=2 unanimous-cycle len=2
+b=5 n=4 c=3 unanimous-cycle len=3
+b=5 n=5 c=0 unanimous-cycle len=4
+b=5 n=5 c=1 unanimous-cycle len=2
+b=5 n=5 c=3 UNIVERSAL fixed=20310 sharp=5
+b=5 n=6 c=0 unanimous-cycle len=5
+b=5 n=6 c=1 UNIVERSAL fixed=031432 sharp=10
+b=5 n=6 c=2 unanimous-cycle len=3
+b=5 n=6 c=3 unanimous-cycle len=4
+b=5 n=7 c=0 unanimous-cycle len=4
+b=5 n=7 c=2 unanimous-cycle len=3
+b=5 n=8 c=0 unanimous-cycle len=6
+b=5 n=8 c=1 UNIVERSAL fixed=04310322 sharp=8
+b=5 n=8 c=2 unanimous-cycle len=5
+b=5 n=8 c=3 unanimous-cycle len=5
+b=5 n=9 c=0 UNIVERSAL fixed=432043211 sharp=14
+b=5 n=10 c=0 unanimous-cycle len=4
+b=5 n=10 c=1 UNIVERSAL fixed=0432144322 sharp=8
+b=5 n=12 c=0 unanimous-cycle len=8
+b=5 n=12 c=1 UNIVERSAL fixed=104221044212 sharp=9
+b=5 n=12 c=2 unanimous-cycle len=2
+b=5 n=14 c=1 unanimous-cycle len=3
+b=5 n=15 c=1 UNIVERSAL fixed=104422110442212 sharp=12
+b=5 n=16 c=2 unanimous-cycle len=2
+b=5 n=17 c=1 unanimous-cycle len=3
+b=5 n=19 c=1 UNIVERSAL fixed=1044332211044332212 sharp=12
+b=5 n=20 c=1 unanimous-cycle len=4
+b=5 n=22 c=1 UNIVERSAL fixed=1044433221110443322212 sharp=11
+b=5 n=23 c=1 unanimous-cycle len=2
+b=5 n=26 c=1 unanimous-cycle len=7
+b=5 n=29 c=1 unanimous-cycle len=5
+b=5 n=35 c=1 unanimous-cycle len=4
+b=5 n=38 c=1 unanimous-cycle len=2
+b=5 n=44 c=1 unanimous-cycle len=4
+b=5 n=50 c=1 unanimous-cycle len=2
+b=5 n=56 c=1 unanimous-cycle len=6
+b=5 n=59 c=1 unanimous-cycle len=37
+b=5 scanned n=2..60 all c
+b=6 n=2 c=0 unanimous-cycle len=3
+b=6 n=2 c=1 unanimous-cycle len=3
+b=6 n=2 c=2 unanimous-cycle len=3
+b=6 n=3 c=0 UNIVERSAL fixed=253 sharp=4
+b=6 n=3 c=1 unanimous-cycle len=2
+b=6 n=3 c=2 UNIVERSAL fixed=014 sharp=3
+b=6 n=4 c=0 unanimous-cycle len=6
+b=6 n=4 c=2 unanimous-cycle len=3
+b=6 n=4 c=5 UNIVERSAL fixed=5130 sharp=12
+b=6 n=5 c=1 unanimous-cycle len=3
+b=6 n=5 c=2 unanimous-cycle len=2
+b=6 n=5 c=3 UNIVERSAL fixed=25304 sharp=8
+b=6 n=6 c=2 unanimous-cycle len=5
+b=6 n=7 c=0 unanimous-cycle len=2
+b=6 n=8 c=2 unanimous-cycle len=4
+b=6 n=9 c=2 unanimous-cycle len=4
+b=6 n=13 c=2 unanimous-cycle len=2
+b=6 n=14 c=2 unanimous-cycle len=4
+b=6 n=16 c=2 unanimous-cycle len=7
+b=6 n=17 c=2 unanimous-cycle len=5
+b=6 scanned n=2..60 all c
+b=7 n=2 c=5 unanimous-cycle len=3
+b=7 n=2 c=6 unanimous-cycle len=3
+b=7 n=3 c=0 unanimous-cycle len=2
+b=7 n=3 c=1 unanimous-cycle len=2
+b=7 n=3 c=2 unanimous-cycle len=2
+b=7 n=3 c=3 unanimous-cycle len=3
+b=7 n=3 c=4 UNIVERSAL fixed=140 sharp=3
+b=7 n=4 c=0 unanimous-cycle len=3
+b=7 n=4 c=2 unanimous-cycle len=3
+b=7 n=4 c=3 unanimous-cycle len=2
+b=7 n=4 c=5 unanimous-cycle len=5
+b=7 n=5 c=0 unanimous-cycle len=5
+b=7 n=5 c=1 unanimous-cycle len=3
+b=7 n=5 c=2 unanimous-cycle len=3
+b=7 n=5 c=3 unanimous-cycle len=2
+b=7 n=5 c=4 unanimous-cycle len=4
+b=7 n=5 c=5 UNIVERSAL fixed=41520 sharp=7
+b=7 n=6 c=0 unanimous-cycle len=6
+b=7 n=6 c=2 unanimous-cycle len=6
+b=7 n=6 c=4 unanimous-cycle len=5
+b=7 n=6 c=5 UNIVERSAL fixed=526406 sharp=11
+b=7 n=7 c=0 unanimous-cycle len=6
+b=7 n=7 c=2 unanimous-cycle len=12
+b=7 n=7 c=3 unanimous-cycle len=6
+b=7 n=7 c=4 unanimous-cycle len=7
+b=7 n=8 c=0 unanimous-cycle len=6
+b=7 n=8 c=2 unanimous-cycle len=3
+b=7 n=8 c=3 unanimous-cycle len=3
+b=7 n=8 c=4 unanimous-cycle len=9
+b=7 n=9 c=0 unanimous-cycle len=11
+b=7 n=9 c=4 unanimous-cycle len=6
+b=7 n=10 c=3 unanimous-cycle len=8
+b=7 n=11 c=0 UNIVERSAL fixed=65430653211 sharp=17
+b=7 n=11 c=3 unanimous-cycle len=8
+b=7 n=15 c=3 unanimous-cycle len=5
+b=7 n=18 c=0 unanimous-cycle len=2
+b=7 n=19 c=2 unanimous-cycle len=11
+b=7 n=24 c=3 unanimous-cycle len=7
+b=7 n=25 c=3 unanimous-cycle len=14
+b=7 n=29 c=3 unanimous-cycle len=10
+b=7 n=30 c=3 unanimous-cycle len=13
+b=7 n=33 c=3 unanimous-cycle len=10
+b=7 n=35 c=3 unanimous-cycle len=6
+b=7 n=36 c=3 unanimous-cycle len=7
+b=7 n=38 c=3 unanimous-cycle len=4
+b=7 n=39 c=3 unanimous-cycle len=8
+b=7 n=45 c=3 unanimous-cycle len=22
+b=7 n=52 c=3 unanimous-cycle len=2
+b=7 n=53 c=3 unanimous-cycle len=21
+b=7 scanned n=2..60 all c
+b=8 n=2 c=3 unanimous-cycle len=3
+b=8 n=3 c=0 UNIVERSAL fixed=374 sharp=5
+b=8 n=3 c=1 unanimous-cycle len=2
+b=8 n=3 c=2 unanimous-cycle len=3
+b=8 n=3 c=3 unanimous-cycle len=3
+b=8 n=3 c=4 UNIVERSAL fixed=040 sharp=3
+b=8 n=4 c=6 unanimous-cycle len=3
+b=8 n=5 c=1 unanimous-cycle len=2
+b=8 n=5 c=4 unanimous-cycle len=8
+b=8 n=7 c=2 unanimous-cycle len=7
+b=8 n=7 c=5 unanimous-cycle len=4
+b=8 n=9 c=5 UNIVERSAL fixed=530654176 sharp=17
+b=8 n=15 c=3 unanimous-cycle len=2
+b=8 n=17 c=1 unanimous-cycle len=5
+b=8 n=17 c=3 UNIVERSAL fixed=33066654320777534 sharp=19
+b=8 scanned n=2..49 all c
+b=9 n=2 c=5 unanimous-cycle len=3
+b=9 n=3 c=0 unanimous-cycle len=2
+b=9 n=3 c=1 unanimous-cycle len=2
+b=9 n=3 c=2 unanimous-cycle len=3
+b=9 n=3 c=3 UNIVERSAL fixed=026 sharp=4
+b=9 n=4 c=2 unanimous-cycle len=3
+b=9 n=5 c=1 unanimous-cycle len=5
+b=9 n=5 c=2 unanimous-cycle len=8
+b=9 n=5 c=3 unanimous-cycle len=4
+b=9 n=5 c=5 unanimous-cycle len=3
+b=9 n=5 c=6 unanimous-cycle len=2
+b=9 n=6 c=0 unanimous-cycle len=14
+b=9 n=6 c=3 UNIVERSAL fixed=184165 sharp=24
+b=9 n=6 c=5 unanimous-cycle len=7
+b=9 n=6 c=7 unanimous-cycle len=2
+b=9 n=7 c=0 unanimous-cycle len=2
+b=9 n=7 c=5 unanimous-cycle len=6
+b=9 n=8 c=2 unanimous-cycle len=5
+b=9 n=13 c=3 unanimous-cycle len=3
+b=9 n=16 c=2 unanimous-cycle len=13
+b=9 n=19 c=2 unanimous-cycle len=2
+b=9 scanned n=2..39 all c
+b=11 n=2 c=6 unanimous-cycle len=7
+b=11 n=2 c=7 unanimous-cycle len=5
+b=11 n=2 c=8 unanimous-cycle len=5
+b=11 n=2 c=9 unanimous-cycle len=5
+b=11 n=2 c=10 unanimous-cycle len=5
+b=11 n=3 c=0 unanimous-cycle len=2
+b=11 n=3 c=1 unanimous-cycle len=2
+b=11 n=3 c=2 unanimous-cycle len=3
+b=11 n=3 c=3 unanimous-cycle len=3
+b=11 n=3 c=4 unanimous-cycle len=3
+b=11 n=3 c=5 unanimous-cycle len=5
+b=11 n=3 c=6 UNIVERSAL fixed=160 sharp=5
+b=11 n=4 c=3 unanimous-cycle len=3
+b=11 n=4 c=9 unanimous-cycle len=4
+b=11 n=5 c=0 unanimous-cycle len=4
+b=11 n=5 c=1 unanimous-cycle len=7
+b=11 n=5 c=2 unanimous-cycle len=6
+b=11 n=5 c=4 unanimous-cycle len=7
+b=11 n=6 c=0 unanimous-cycle len=4
+b=11 n=8 c=3 unanimous-cycle len=8
+b=11 n=9 c=8 unanimous-cycle len=14
+b=11 n=10 c=4 unanimous-cycle len=11
+b=11 n=14 c=8 unanimous-cycle len=5
+b=11 n=15 c=0 unanimous-cycle len=12
+b=11 n=26 c=4 UNIVERSAL fixed=4430AA8777664422110A887545 sharp=51
+b=11 n=29 c=1 unanimous-cycle len=7
+b=11 scanned n=2..29 all c
+b=12 n=2 c=0 unanimous-cycle len=6
+b=12 n=2 c=1 unanimous-cycle len=6
+b=12 n=2 c=2 unanimous-cycle len=6
+b=12 n=2 c=3 unanimous-cycle len=6
+b=12 n=2 c=4 unanimous-cycle len=6
+b=12 n=3 c=0 UNIVERSAL fixed=5B6 sharp=7
+b=12 n=3 c=1 unanimous-cycle len=2
+b=12 n=3 c=2 unanimous-cycle len=3
+b=12 n=3 c=3 unanimous-cycle len=4
+b=12 n=3 c=4 UNIVERSAL fixed=038 sharp=4
+b=12 n=3 c=5 UNIVERSAL fixed=149 sharp=6
+b=12 n=4 c=3 unanimous-cycle len=3
+b=12 n=4 c=4 unanimous-cycle len=4
+b=12 n=4 c=6 unanimous-cycle len=15
+b=12 n=4 c=10 unanimous-cycle len=3
+b=12 n=5 c=1 unanimous-cycle len=7
+b=12 n=5 c=2 unanimous-cycle len=3
+b=12 n=5 c=3 UNIVERSAL fixed=09286 sharp=11
+b=12 n=5 c=6 unanimous-cycle len=6
+b=12 n=6 c=4 unanimous-cycle len=3
+b=12 n=6 c=5 unanimous-cycle len=4
+b=12 n=6 c=6 unanimous-cycle len=7
+b=12 n=6 c=7 unanimous-cycle len=7
+b=12 n=6 c=8 unanimous-cycle len=3
+b=12 n=7 c=3 unanimous-cycle len=9
+b=12 n=7 c=4 unanimous-cycle len=3
+b=12 n=7 c=6 unanimous-cycle len=7
+b=12 n=7 c=7 unanimous-cycle len=4
+b=12 n=8 c=3 unanimous-cycle len=10
+b=12 n=8 c=5 unanimous-cycle len=17
+b=12 n=8 c=9 unanimous-cycle len=3
+b=12 n=10 c=4 unanimous-cycle len=4
+b=12 n=14 c=5 unanimous-cycle len=5
+b=12 n=14 c=9 unanimous-cycle len=10
+b=12 n=15 c=5 unanimous-cycle len=43
+b=12 n=16 c=2 unanimous-cycle len=15
+b=12 n=17 c=1 unanimous-cycle len=9
+b=12 scanned n=2..27 all c
+b=13 n=2 c=9 unanimous-cycle len=6
+b=13 n=2 c=10 unanimous-cycle len=6
+b=13 n=2 c=11 unanimous-cycle len=6
+b=13 n=2 c=12 unanimous-cycle len=6
+b=13 n=3 c=0 unanimous-cycle len=2
+b=13 n=3 c=1 unanimous-cycle len=2
+b=13 n=3 c=2 unanimous-cycle len=3
+b=13 n=3 c=3 unanimous-cycle len=4
+b=13 n=3 c=4 unanimous-cycle len=2
+b=13 n=3 c=5 unanimous-cycle len=3
+b=13 n=3 c=6 unanimous-cycle len=6
+b=13 n=3 c=7 UNIVERSAL fixed=170 sharp=7
+b=13 n=4 c=4 unanimous-cycle len=7
+b=13 n=4 c=5 unanimous-cycle len=8
+b=13 n=4 c=6 unanimous-cycle len=12
+b=13 n=5 c=0 unanimous-cycle len=4
+b=13 n=5 c=1 unanimous-cycle len=4
+b=13 n=5 c=2 unanimous-cycle len=2
+b=13 n=5 c=5 unanimous-cycle len=8
+b=13 n=5 c=6 unanimous-cycle len=10
+b=13 n=5 c=7 unanimous-cycle len=5
+b=13 n=5 c=8 unanimous-cycle len=8
+b=13 n=6 c=0 UNIVERSAL fixed=951A74 sharp=20
+b=13 n=6 c=3 UNIVERSAL fixed=185CA5 sharp=24
+b=13 n=6 c=9 unanimous-cycle len=13
+b=13 n=6 c=10 unanimous-cycle len=2
+b=13 n=6 c=11 unanimous-cycle len=2
+b=13 n=7 c=3 unanimous-cycle len=13
+b=13 n=8 c=9 unanimous-cycle len=4
+b=13 n=10 c=4 unanimous-cycle len=2
+b=13 n=11 c=0 unanimous-cycle len=14
+b=13 scanned n=2..25 all c
+b=14 n=2 c=6 unanimous-cycle len=4
+b=14 n=3 c=0 UNIVERSAL fixed=6D7 sharp=8
+b=14 n=3 c=1 unanimous-cycle len=2
+b=14 n=3 c=2 unanimous-cycle len=3
+b=14 n=3 c=3 unanimous-cycle len=4
+b=14 n=3 c=4 unanimous-cycle len=3
+b=14 n=3 c=5 unanimous-cycle len=3
+b=14 n=3 c=6 unanimous-cycle len=3
+b=14 n=4 c=0 unanimous-cycle len=3
+b=14 n=4 c=3 unanimous-cycle len=3
+b=14 n=4 c=4 unanimous-cycle len=4
+b=14 n=4 c=7 unanimous-cycle len=8
+b=14 n=4 c=9 unanimous-cycle len=5
+b=14 n=5 c=1 unanimous-cycle len=7
+b=14 n=5 c=2 unanimous-cycle len=6
+b=14 n=5 c=3 unanimous-cycle len=6
+b=14 n=5 c=7 unanimous-cycle len=19
+b=14 n=6 c=2 unanimous-cycle len=7
+b=14 n=6 c=5 unanimous-cycle len=19
+b=14 n=6 c=9 unanimous-cycle len=12
+b=14 n=6 c=11 unanimous-cycle len=8
+b=14 n=7 c=0 unanimous-cycle len=8
+b=14 n=7 c=3 unanimous-cycle len=6
+b=14 n=8 c=2 unanimous-cycle len=13
+b=14 n=8 c=5 unanimous-cycle len=5
+b=14 n=8 c=10 unanimous-cycle len=15
+b=14 n=8 c=11 unanimous-cycle len=11
+b=14 n=15 c=4 unanimous-cycle len=27
+b=14 n=17 c=0 unanimous-cycle len=32
+b=14 n=17 c=1 unanimous-cycle len=17
+b=14 n=19 c=10 unanimous-cycle len=11
+b=14 scanned n=2..23 all c
+b=15 n=3 c=0 unanimous-cycle len=2
+b=15 n=3 c=1 unanimous-cycle len=2
+b=15 n=3 c=2 unanimous-cycle len=3
+b=15 n=3 c=3 unanimous-cycle len=4
+b=15 n=3 c=4 unanimous-cycle len=4
+b=15 n=3 c=5 UNIVERSAL fixed=04A sharp=6
+b=15 n=4 c=7 unanimous-cycle len=5
+b=15 n=4 c=8 unanimous-cycle len=11
+b=15 n=4 c=9 unanimous-cycle len=10
+b=15 n=4 c=10 unanimous-cycle len=5
+b=15 n=4 c=13 unanimous-cycle len=2
+b=15 n=5 c=0 UNIVERSAL fixed=A4E95 sharp=13
+b=15 n=5 c=1 unanimous-cycle len=9
+b=15 n=5 c=2 unanimous-cycle len=9
+b=15 n=5 c=4 unanimous-cycle len=4
+b=15 n=5 c=5 unanimous-cycle len=14
+b=15 n=5 c=6 unanimous-cycle len=9
+b=15 n=5 c=7 unanimous-cycle len=7
+b=15 n=5 c=9 unanimous-cycle len=8
+b=15 n=6 c=2 unanimous-cycle len=32
+b=15 n=6 c=6 unanimous-cycle len=5
+b=15 n=6 c=7 unanimous-cycle len=18
+b=15 n=6 c=8 unanimous-cycle len=5
+b=15 n=8 c=2 unanimous-cycle len=20
+b=15 n=8 c=5 unanimous-cycle len=24
+b=15 n=8 c=11 unanimous-cycle len=14
+b=15 n=10 c=6 unanimous-cycle len=36
+b=15 scanned n=2..21 all c
+b=16 n=3 c=0 UNIVERSAL fixed=7F8 sharp=9
+b=16 n=3 c=1 unanimous-cycle len=2
+b=16 n=3 c=2 unanimous-cycle len=3
+b=16 n=3 c=3 unanimous-cycle len=4
+b=16 n=3 c=4 unanimous-cycle len=5
+b=16 n=3 c=5 unanimous-cycle len=2
+b=16 n=3 c=6 unanimous-cycle len=4
+b=16 n=3 c=7 unanimous-cycle len=4
+b=16 n=3 c=8 UNIVERSAL fixed=080 sharp=4
+b=16 n=5 c=1 unanimous-cycle len=7
+b=16 n=5 c=2 unanimous-cycle len=4
+b=16 n=5 c=3 unanimous-cycle len=6
+b=16 n=6 c=11 unanimous-cycle len=9
+b=16 n=17 c=11 unanimous-cycle len=10
+b=16 n=19 c=2 unanimous-cycle len=10
+b=16 n=19 c=12 unanimous-cycle len=13
+b=16 scanned n=2..19 all c

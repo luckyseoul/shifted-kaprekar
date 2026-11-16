@@ -1,0 +1,70 @@
+n=2 c=0 fixed=0 cycles=1 cyclens=5, universal=0
+n=2 c=1 fixed=0 cycles=1 cyclens=5, universal=0
+n=2 c=2 fixed=0 cycles=1 cyclens=5, universal=0
+n=2 c=3 fixed=0 cycles=1 cyclens=5, universal=0
+n=2 c=4 fixed=1 cycles=1 fixvals=07, cyclens=5, universal=0
+n=2 c=5 fixed=1 cycles=1 fixvals=18, cyclens=3, universal=0
+n=2 c=6 fixed=1 cycles=1 fixvals=29, cyclens=2, universal=0
+n=2 c=7 fixed=0 cycles=1 cyclens=2, universal=0
+n=2 c=8 fixed=0 cycles=1 cyclens=2, universal=0
+n=2 c=9 fixed=0 cycles=1 cyclens=2, universal=0
+n=3 c=0 fixed=1 cycles=0 fixvals=495, universal=1 maxsteps=6 attained_by=001
+n=3 c=1 fixed=0 cycles=1 cyclens=2, universal=0
+n=3 c=2 fixed=0 cycles=1 cyclens=3, universal=0
+n=3 c=3 fixed=0 cycles=1 cyclens=2, universal=0
+n=3 c=4 fixed=0 cycles=1 cyclens=2, universal=0
+n=3 c=5 fixed=1 cycles=1 fixvals=050, cyclens=2, universal=0
+n=3 c=6 fixed=2 cycles=0 fixvals=260,161, universal=0
+n=3 c=7 fixed=3 cycles=0 fixvals=371,470,272, universal=0
+n=3 c=8 fixed=4 cycles=0 fixvals=680,581,482,383, universal=0
+n=3 c=9 fixed=5 cycles=0 fixvals=890,791,692,593,494, universal=0
+n=4 c=0 fixed=1 cycles=0 fixvals=6174, universal=1 maxsteps=7 attained_by=0014
+n=4 c=1 fixed=2 cycles=1 fixvals=7285,0192, cyclens=2, universal=0
+n=4 c=2 fixed=1 cycles=1 fixvals=8396, cyclens=3, universal=0
+n=4 c=3 fixed=0 cycles=1 cyclens=3, universal=0
+n=4 c=4 fixed=0 cycles=4 cyclens=6,2,2,3, universal=0
+n=4 c=5 fixed=0 cycles=4 cyclens=7,6,2,2, universal=0
+n=4 c=6 fixed=1 cycles=2 fixvals=5018, cyclens=2,4, universal=0
+n=4 c=7 fixed=1 cycles=2 fixvals=6129, cyclens=2,4, universal=0
+n=4 c=8 fixed=0 cycles=1 cyclens=8, universal=0
+n=4 c=9 fixed=0 cycles=3 cyclens=2,4,5, universal=0
+n=5 c=0 fixed=0 cycles=3 cyclens=4,2,4, universal=0
+n=5 c=1 fixed=0 cycles=1 cyclens=6, universal=0
+n=5 c=2 fixed=0 cycles=1 cyclens=3, universal=0
+n=5 c=3 fixed=0 cycles=2 cyclens=2,5, universal=0
+n=5 c=4 fixed=0 cycles=2 cyclens=2,2, universal=0
+n=5 c=5 fixed=0 cycles=2 cyclens=4,3, universal=0
+n=5 c=6 fixed=1 cycles=1 fixvals=51608, cyclens=2, universal=0
+n=5 c=7 fixed=2 cycles=1 fixvals=62719,51730, cyclens=2, universal=0
+n=5 c=8 fixed=1 cycles=2 fixvals=62841, cyclens=2,2, universal=0
+n=5 c=9 fixed=6 cycles=2 fixvals=98900,95930,96920,94940,97910,73952, cyclens=2,2, universal=0
+n=6 c=0 fixed=2 cycles=1 fixvals=631764,549945, cyclens=7, universal=0
+n=6 c=1 fixed=2 cycles=2 fixvals=081932,742875, cyclens=7,6, universal=0
+n=6 c=2 fixed=1 cycles=1 fixvals=853986, cyclens=3, universal=0
+n=6 c=3 fixed=0 cycles=2 cyclens=3,2, universal=0
+n=6 c=4 fixed=0 cycles=2 cyclens=19,4, universal=0
+n=6 c=5 fixed=1 cycles=2 fixvals=497306, cyclens=3,9, universal=0
+n=6 c=6 fixed=0 cycles=3 cyclens=8,3,2, universal=0
+n=6 c=7 fixed=0 cycles=1 cyclens=6, universal=0
+n=6 c=8 fixed=0 cycles=3 cyclens=2,2,2, universal=0
+n=6 c=9 fixed=0 cycles=4 cyclens=2,10,5,4, universal=0
+n=7 c=0 fixed=0 cycles=1 cyclens=8, universal=0
+n=7 c=1 fixed=0 cycles=3 cyclens=3,2,4, universal=0
+n=7 c=2 fixed=0 cycles=2 cyclens=6,3, universal=0
+n=7 c=3 fixed=0 cycles=1 cyclens=3, universal=0
+n=7 c=4 fixed=1 cycles=0 fixvals=3974085, universal=1 maxsteps=22 attained_by=0000001
+n=7 c=5 fixed=1 cycles=2 fixvals=4975306, cyclens=3,3, universal=0
+n=7 c=6 fixed=0 cycles=3 cyclens=2,4,3, universal=0
+n=7 c=7 fixed=0 cycles=1 cyclens=3, universal=0
+n=7 c=8 fixed=2 cycles=2 fixvals=7518520,8618509, cyclens=3,4, universal=0
+n=7 c=9 fixed=7 cycles=4 fixvals=9989000,9739520,9969200,9949400,8629631,9959300, cyclens=3,2,4,2, universal=0
+n=8 c=0 fixed=2 cycles=2 fixvals=97508421,63317664, cyclens=3,7, universal=0
+n=8 c=1 fixed=3 cycles=2 fixvals=07519642,09310822,74428775, cyclens=3,7, universal=0
+n=8 c=2 fixed=1 cycles=1 fixvals=85539886, cyclens=4, universal=0
+n=8 c=3 fixed=0 cycles=2 cyclens=28,3, universal=0
+n=8 c=4 fixed=0 cycles=3 cyclens=12,5,4, universal=0
+n=8 c=5 fixed=2 cycles=4 fixvals=49755306,50764296, cyclens=3,8,5,3, universal=0
+n=8 c=6 fixed=1 cycles=6 fixvals=63075197, cyclens=8,2,10,2,4,2, universal=0
+n=8 c=7 fixed=0 cycles=1 cyclens=5, universal=0
+n=8 c=8 fixed=1 cycles=1 fixvals=86297409, cyclens=4, universal=0
+n=8 c=9 fixed=1 cycles=4 fixvals=87508421, cyclens=2,10,5,4, universal=0

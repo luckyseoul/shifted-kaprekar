@@ -1,0 +1,252 @@
+# Open problems
+
+The classification theorem is completely proved: for every n ≥ 2 and every
+c ∈ {0,…,9}, F_{n,c} is universal exactly at (3,0), (4,0), (7,4), (13,7) and
+(22,7). Nothing below is a gap in that proof. These are the five questions the
+proof leaves open. Each one says what is already known and where the
+supporting data is.
+
+Notation follows the paper:
+- F_{n,c}(x) = (D_n(x) − A_n(x) + c·R_n) mod 10^n, with R_n = (10^n − 1)/9.
+- m = ⌊n/2⌋ and e = n mod 2.
+- z = (z_0,…,z_9) counts the paired differences.
+
+---
+
+## 1. Why exactly these three pairs
+
+**Problem.** Give a conceptual explanation for why universality occurs at
+(7,4), (13,7) and (22,7) and nowhere else for n ≥ 5. The current proof only
+locates these pairs by computation. Families exclude every large width, and
+complete quotient graphs confirm the three positives.
+
+**Known.**
+- The three attractors are 3974085, 7642097543088 and 7654332108776443220988.
+- Their sharp bounds are 22, 27 and 49 steps.
+- Exact step distributions over all 10^n − 10 non-repdigit starts:
+
+| (n,c) | mean steps | starts needing the maximum |
+|---|---:|---:|
+| (7,4) | 9.51 | 126 |
+| (13,7) | 13.19 | 30,888 |
+| (22,7) | 19.78 | 70,885,334,520 |
+
+  Data: `independent-checks/step_distributions.txt`.
+- The neighbouring widths are not universal but come close. Each of (9,4),
+  (10,4) and (17,7) has a single cycle that attracts every start (problem 4).
+- The spacing 13 → 22 does not continue: (31,7) has cycles of lengths 20, 4,
+  18, 27 and 2, plus a fixed point.
+
+**Possible routes.**
+- Compare the basin structure at (22,7) with (17,7) and (31,7).
+- Compare with bases where universality holds for infinitely many widths
+  (problem 5). A mechanism that works there and fails in base 10 beyond n = 22
+  would explain the finiteness.
+
+---
+
+## 2. Why c ≡ 1 (mod 3)
+
+**Problem.** Prove directly that for n ≥ 5 and c ∉ {1, 4, 7}, F_{n,c} always has
+two distinct non-repdigit fixed points or a nontrivial cycle. A direct proof
+would not go through the family-by-family certificate.
+
+**Known.**
+- The paper derives this restriction from its families and 73 finite
+  witnesses. It states that it has no conceptual explanation.
+- Every shift outside {1, 4, 7} has a two-fixed-point tail cutoff of 28 or less.
+- The surviving shifts have much later cutoffs:
+  - c = 1: 25 for odd widths, 8 for even widths (the seven-cycle)
+  - c = 4: 124 / 131 (even / odd)
+  - c = 7: 182 / 173 (even / odd)
+
+**One observation.** K_n(x) ≡ 0 (mod 9) and R_n ≡ n (mod 9), so every output
+of F_{n,c} is ≡ c·n (mod 9). Fixed points therefore have digit sum ≡ c·n (mod 9).
+This alone does not separate c ≡ 1 (mod 3) from the other shifts.
+
+---
+
+## 3. A proof with fewer computer-certified cases
+
+**Problem.** Shrink the machine-checked part of the proof. There are 375 finite
+witnesses:
+- 73 for c ∈ {0,2,3,5,6,8,9}
+- 11 for c = 1
+- 291 for c ∈ {4,7}
+
+The c = 4 and c = 7 tails begin only at 124 / 131 and 182 / 173 digits. Finding
+more fixed cones would lower those cutoffs and replace literal witnesses with
+families a reader can check by hand.
+
+**Known.**
+- Three cones are already proved by hand in the paper (c = 1, 4, 7), including
+  their full two-parameter ranges.
+- For n ≤ 47, every (n,c) has been enumerated exhaustively. See
+  `independent-checks/base10_landscape_n2_47.csv` for the fixed points and
+  cycle lengths per case.
+- That table is the natural place to look for new families.
+
+---
+
+## 4. Results the paper does not yet contain
+
+### 4a. No-escape lemma: proved, not yet in the paper
+
+For n ≥ 3, F_{n,c}(x) is a repdigit only when x is a repdigit. It follows that no
+non-repdigit start ever reaches a repdigit, so the escape condition in the
+definition of universal holds automatically.
+
+The full proof is in `independent-checks/README.md`. The units digit and the
+leading digit of K force K to be 55…5 or 44…45, and the second digit then
+rules both out. The lemma fails only at n = 2 with c ≥ 5. That matches the
+enumeration, which finds escapes at n = 2 for c ≥ 5 and none for 3 ≤ n ≤ 47.
+
+### 4b. Unique attracting cycles: open for n ≥ 48
+
+**Problem.** Classify the pairs (n, c) where a single cycle of length greater
+than one attracts every non-repdigit start. Such a cycle is called
+"unanimous" (Kay and Downes-Ward 2022).
+
+**Known for 5 ≤ n ≤ 47** (exhaustive enumeration):
+
+| (n,c) | cycle length |
+|---|---:|
+| (5,1) | 6 |
+| (5,2) | 3 |
+| (6,7) | 6 |
+| (7,0) | 8 (classical) |
+| (7,3) | 3 |
+| (7,7) | 3 |
+| (8,7) | 5 |
+| (9,4) | 9 |
+| (10,4) | 12 |
+| (17,7) | 3 |
+
+None occur for 18 ≤ n ≤ 47.
+
+**What a full classification needs.**
+- A width with any non-repdigit fixed point cannot have a unanimous cycle. Every
+  two-fixed-point tail is therefore already settled. That covers all
+  c ∉ {1, 4, 7} for n ≥ 48 and odd c = 1 for n ≥ 25.
+- Two parts remain:
+  - **Even c = 1 with n ≥ 48.** The paper excludes universality there using
+    only the seven-cycle, so a second attractor family is needed.
+  - **208 finite widths in 48 ≤ n < cutoff for c = 4 or 7.** The certified
+    witness at each of these is a single cycle, so each needs a second
+    attractor.
+
+**Conjecture.** The ten pairs in the table are the complete list for n ≥ 5.
+
+---
+
+## 5. Other bases
+
+The same operator works in any base b with shift c·(b^n − 1)/(b − 1) mod b^n,
+c ∈ {0,…,b−1}. A scan of bases 2–16 used `independent-checks/quotb.c`. The
+widths covered are in `independent-checks/base_scan.txt`: n ≤ 60 for b ≤ 7,
+then decreasing to n ≤ 19 at b = 16.
+
+As a check on the scanner, the c = 0 column reproduces the known base-4
+seven-digit and base-5 nine-digit Kaprekar constants (Walden 2005).
+
+Three patterns hold at every width in the scanned range, with exact
+attractors. These are conjectures; proving any of them is a self-contained
+follow-up paper.
+
+**5a. Base 2, c = 1.** Universal for every odd n ≥ 3. The attractor is
+`1^k 01 0^(k+1)` with n = 2k + 3. It is not universal for any even n.
+
+**5b. Base 3, c = 2.** Universal for every n ≥ 2. The attractor is:
+- `2^(k−1) 12 0^k` for n = 2k + 1
+- `2^(k−1) 01 0^(k−1)` for n = 2k
+
+**5c. Base 4, c = 1.** Universal for every n ≡ 3 (mod 6) with n ≥ 21, and also
+at n = 5 and n = 9. The attractor is `10 3^j 22 1^j 0 33 2^j 12` with
+j = (n − 9)/3. The sharp bounds are not monotone: 9, 11 and 10 steps at
+n = 21, 27 and 33.
+
+**Possibly a fourth family.** Base 5, c = 1 is universal at
+n = 6, 8, 10, 12, 15, 19 and 22. From n = 12 onward the attractors share a
+visible shape (`10 4^a … 0 4^a … 212`).
+
+**Sporadic large cases**, analogous to the decimal (22,7):
+
+| base | (n,c) | sharp steps |
+|---:|---|---:|
+| 11 | (26,4) | 51 |
+| 8 | (17,3) | 19 |
+| 8 | (9,5) | 17 |
+| 13 | (6,3) | 24 |
+| 9 | (6,3) | 24 |
+
+**How to prove a family conjecture.**
+1. **The fixed point.** Proving the attractor is fixed for every width is
+   routine. It uses the same affine column-and-pairing method as the decimal
+   cones.
+2. **Universality.** This is the hard part. The decimal paper only needed it
+   for three finite widths, which complete graphs could check. An infinite
+   family needs a uniform convergence argument. A decreasing potential on the
+   paired-difference counts is the natural thing to try.
+
+Every universal pair found in the scan:
+
+| base | n | c | attractor | sharp steps |
+|---:|---:|---:|---|---:|
+| 2 | 2 | 0 | `01` | 1 |
+| 2 | 3 | 0 | `011` | 1 |
+| 3 | 3 | 1 | `002` | 2 |
+| 3 | 4 | 1 | `0122` | 3 |
+| 3 | 5 | 0 | `20211` | 4 |
+| 3 | 7 | 1 | `1020212` | 4 |
+| 3 | 8 | 0 | `21022111` | 5 |
+| 3 | 8 | 1 | `10210212` | 4 |
+| 3 | 10 | 1 | `1021110212` | 4 |
+| 4 | 3 | 0 | `132` | 3 |
+| 4 | 3 | 2 | `020` | 2 |
+| 4 | 5 | 1 | `03022` | 4 |
+| 4 | 5 | 2 | `20133` | 5 |
+| 4 | 6 | 2 | `202133` | 9 |
+| 4 | 7 | 0 | `3203211` | 6 |
+| 4 | 9 | 1 | `102203312` | 6 |
+| 5 | 3 | 3 | `130` | 3 |
+| 5 | 4 | 0 | `3032` | 4 |
+| 5 | 5 | 3 | `20310` | 5 |
+| 5 | 6 | 1 | `031432` | 10 |
+| 5 | 8 | 1 | `04310322` | 8 |
+| 5 | 9 | 0 | `432043211` | 14 |
+| 5 | 10 | 1 | `0432144322` | 8 |
+| 5 | 12 | 1 | `104221044212` | 9 |
+| 5 | 15 | 1 | `104422110442212` | 12 |
+| 5 | 19 | 1 | `1044332211044332212` | 12 |
+| 5 | 22 | 1 | `1044433221110443322212` | 11 |
+| 6 | 3 | 0 | `253` | 4 |
+| 6 | 3 | 2 | `014` | 3 |
+| 6 | 4 | 5 | `5130` | 12 |
+| 6 | 5 | 3 | `25304` | 8 |
+| 7 | 3 | 4 | `140` | 3 |
+| 7 | 5 | 5 | `41520` | 7 |
+| 7 | 6 | 5 | `526406` | 11 |
+| 7 | 11 | 0 | `65430653211` | 17 |
+| 8 | 3 | 0 | `374` | 5 |
+| 8 | 3 | 4 | `040` | 3 |
+| 8 | 9 | 5 | `530654176` | 17 |
+| 8 | 17 | 3 | `33066654320777534` | 19 |
+| 9 | 3 | 3 | `026` | 4 |
+| 9 | 6 | 3 | `184165` | 24 |
+| 11 | 3 | 6 | `160` | 5 |
+| 11 | 26 | 4 | `4430AA8777664422110A887545` | 51 |
+| 12 | 3 | 0 | `5B6` | 7 |
+| 12 | 3 | 4 | `038` | 4 |
+| 12 | 3 | 5 | `149` | 6 |
+| 12 | 5 | 3 | `09286` | 11 |
+| 13 | 3 | 7 | `170` | 7 |
+| 13 | 6 | 0 | `951A74` | 20 |
+| 13 | 6 | 3 | `185CA5` | 24 |
+| 14 | 3 | 0 | `6D7` | 8 |
+| 15 | 3 | 5 | `04A` | 6 |
+| 15 | 5 | 0 | `A4E95` | 13 |
+| 16 | 3 | 0 | `7F8` | 9 |
+| 16 | 3 | 8 | `080` | 4 |
+
+The three families 5a–5c add 95 further universal pairs that are not listed
+individually.

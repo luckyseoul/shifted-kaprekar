@@ -1,0 +1,87 @@
+# Complete classification of decimal repdigit-shifted Kaprekar maps
+
+Nicholas Perry · Independent Researcher · ORCID 0009-0006-4412-4445
+
+For n-digit decimal strings with leading zeros kept and a digit c, define
+
+    F_{n,c}(x) = (D_n(x) − A_n(x) + c·R_n) mod 10^n,   R_n = (10^n − 1)/9,
+
+where D and A sort the digits into descending and ascending order. The map is
+**universal** when every non-repdigit start reaches one common non-repdigit
+fixed point.
+
+**Theorem (computer-assisted, complete).** For every n ≥ 2 and every
+c ∈ {0,…,9}, F_{n,c} is universal exactly at the pairs below.
+
+| n | c | attractor | sharp maximum steps | start attaining it |
+|---:|---:|---:|---:|---:|
+| 3 | 0 | 495 | 6 | 001 |
+| 4 | 0 | 6174 | 7 | 0014 |
+| 7 | 4 | 3974085 | 22 | 1000000 |
+| 13 | 7 | 7642097543088 | 27 | 1111110000000 |
+| 22 | 7 | 7654332108776443220988 | 49 | 7777777775000000000000 |
+
+The first two are the classical Kaprekar constants (Prichett, Ludington and
+Lapenta, 1981). The paper states the theorem for n ≥ 5 and settles n ≤ 4 by
+enumeration.
+
+## Status
+
+- **v8**, 15 November 2026, is the release candidate for Zenodo. The Zenodo DOI
+  has not been assigned yet.
+- The proof has passed five adversarial review rounds, including a from-scratch
+  independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
+- What the theorem leaves open is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
+  1. a conceptual reason for the three exceptional pairs
+  2. the c ≡ 1 (mod 3) restriction
+  3. a proof with fewer computed cases
+  4. the no-escape lemma (proved, not yet in the paper) and unique attracting cycles
+  5. families in other bases
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `paper/` | The paper (`shifted_kaprekar_structural_results.pdf`, 9 pages) and the 2-page summary |
+| `release/` | The release archive, unpacked: LaTeX source, readable proof text (`STRUCTURAL_RESULTS.md`), certificates, verifiers, SMT audit, `SHA256SUMS` |
+| `zenodo/` | Zenodo metadata, changelog, review copy with additions highlighted, and the release zip exactly as packaged |
+| `independent-checks/` | Review code and data: re-verifier, C enumerators, base-10 landscape for n ≤ 47, step distributions, other-base scan, decoded families, no-escape lemma |
+| `docs/literature_review.pdf` | Literature review prepared for v3 |
+| `OPEN_PROBLEMS.md`, `REVIEW_LOG.md` | What is left, and what was checked |
+
+## Verify
+
+Supplied verifier. It needs only the Python standard library, and assertions
+must stay enabled:
+
+    python3 -I release/standalone_results_verifier.py
+
+Independent re-verification, which shares no code with the submission:
+
+    python3 -I independent-checks/indep.py release
+    python3 -I independent-checks/fuzz_sym.py
+
+Checksums:
+
+    cd release && sha256sum -c SHA256SUMS
+
+Exhaustive enumeration:
+
+    gcc -O2 -o quot independent-checks/quot.c && ./quot 2 47 0 1 2 3 4 5 6 7 8 9
+
+## History
+
+Each tag is the package as it stood at that review round:
+
+| Tag | Contents |
+|---|---|
+| `v1` | Original upload: 2-page summary, code, certificates and history zips |
+| `v2` | First Zenodo package: 11-page paper with appendices and references |
+| `v6` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
+| `v7` | Dolan wording softened; `-O` guard added |
+| `v8` | Dolan title restored; release candidate |
+
+## License
+
+CC BY 4.0 (`LICENSE.md`), covering the paper, data and code, including
+`independent-checks/`. Citation metadata is in `CITATION.cff`.
