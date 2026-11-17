@@ -50,8 +50,17 @@ enumeration.
   1. a conceptual reason for the three exceptional pairs
   2. the c ≡ 1 (mod 3) restriction
   3. a proof with fewer computed cases
-  4. the no-escape lemma (proved, not yet in the paper) and unique attracting cycles
+  4. the no-escape lemma (proved, not yet in the paper) and unique attracting
+     cycles (now settled)
   5. families in other bases
+- **Structural analysis** of problems 1, 2 and 4b is in
+  [notes/structural-analysis.md](notes/structural-analysis.md):
+  - explicit column formulas in mirror-sum coordinates, and a complete
+    fixed-point solver;
+  - shift transfer F_{n,c+1} ≡ F_{n,c} + R_n;
+  - the boundary class J(c) = {c−1, 10−c}, which consists of multiples of 3
+    exactly when c ≡ 1 (mod 3);
+  - a proof that the ten known unanimous cycles are the only ones for n ≥ 5.
 
 ## Layout
 
@@ -61,6 +70,7 @@ enumeration.
 | `release/` | The release archive, unpacked: LaTeX source, readable proof text (`STRUCTURAL_RESULTS.md`), certificates, verifiers, SMT audit, `SHA256SUMS` |
 | `zenodo/` | Zenodo metadata, changelog, review copy with additions highlighted, and the release zip exactly as packaged |
 | `independent-checks/` | Review code and data: re-verifier, C enumerators, base-10 landscape for n ≤ 47, step distributions, other-base scan, decoded families, no-escape lemma |
+| `notes/` | Structural analysis (problems 1, 2, 4b): write-up, scripts, attractor data, unanimous-cycle certificate |
 | `docs/literature_review.pdf` | Literature review prepared for v3 |
 | `OPEN_PROBLEMS.md`, `REVIEW_LOG.md` | What is left, and what was checked |
 
@@ -83,6 +93,13 @@ Checksums:
 Exhaustive enumeration:
 
     gcc -O2 -o quot independent-checks/quot.c && ./quot 2 47 0 1 2 3 4 5 6 7 8 9
+
+Structural notes (each command prints PASS or a mismatch count of 0):
+
+    python3 -I notes/scripts/check_formulas.py 7
+    python3 -I notes/scripts/mirror_sum_check.py 9
+    python3 -I notes/scripts/fixed_point_solver.py validate
+    python3 -I notes/scripts/verify_unanimous_certificate.py
 
 ## History
 

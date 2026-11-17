@@ -6,6 +6,10 @@ c ∈ {0,…,9}, F_{n,c} is universal exactly at (3,0), (4,0), (7,4), (13,7) and
 proof leaves open. Each one says what is already known and where the
 supporting data is.
 
+**Update (16 November 2026).** [notes/structural-analysis.md](notes/structural-analysis.md)
+works on problems 1 and 2 and settles the conjecture in 4b. Each problem below
+has a "Progress" note linking to the relevant section.
+
 Notation follows the paper:
 - F_{n,c}(x) = (D_n(x) − A_n(x) + c·R_n) mod 10^n, with R_n = (10^n − 1)/9.
 - m = ⌊n/2⌋ and e = n mod 2.
@@ -37,6 +41,16 @@ complete quotient graphs confirm the three positives.
 - The spacing 13 → 22 does not continue: (31,7) has cycles of lengths 20, 4,
   18, 27 and 2, plus a fixed point.
 
+**Progress (structural notes §3, §5, §8).**
+- All three attractors are *rigid*: their digits span 0–9, so the shift
+  transfer F_{n,c+1} ≡ F_{n,c} + R_n cannot move them to another shift.
+- Their zero digits come from the boundary class J(c) = {3, 6}.
+- The new fixed-point solver confirms that each attractor is the only fixed
+  point at its width.
+- (13,7) and (22,7) do not lie on a common affine family.
+- The c·n ≡ 1 (mod 9) pattern does not separate attractor counts.
+- What remains is why every *cycle* vanishes at exactly these widths.
+
 **Possible routes.**
 - Compare the basin structure at (22,7) with (17,7) and (31,7).
 - Compare with bases where universality holds for infinitely many widths
@@ -61,8 +75,21 @@ would not go through the family-by-family certificate.
   - c = 7: 182 / 173 (even / odd)
 
 **One observation.** K_n(x) ≡ 0 (mod 9) and R_n ≡ n (mod 9), so every output
-of F_{n,c} is ≡ c·n (mod 9). Fixed points therefore have digit sum ≡ c·n (mod 9).
-This alone does not separate c ≡ 1 (mod 3) from the other shifts.
+of F_{n,c} is ≡ c·n − ε (mod 9), where ε is the dropped overflow carry. This
+alone does not separate c ≡ 1 (mod 3) from the other shifts.
+
+**Progress (structural notes §4, §5, §9).**
+- Zero digits are written only by the borrow-end column with difference c − 1
+  and the carry-start column with difference 10 − c. Together these form one
+  mirror class, J(c).
+- J(c) consists of multiples of 3 exactly when c ≡ 1 (mod 3). In the column
+  arithmetic, c mod 3 shows up here and in the sector digit sets.
+- J(4) = J(7) = {3, 6}. Shifts 4 and 7 are the only shifts with few rigid fixed
+  points: 24 and 19 for 5 ≤ n ≤ 37, against 50 to 488 for the others.
+- J(1) = {0, 9}. Every rigid state contains a 9, so shift 1 is rich in rigid
+  fixed points.
+- Still missing: a proof that J(c) = {3, 6} rules out early two-fixed-point
+  families.
 
 ---
 
@@ -77,6 +104,14 @@ witnesses:
 The c = 4 and c = 7 tails begin only at 124 / 131 and 182 / 173 digits. Finding
 more fixed cones would lower those cutoffs and replace literal witnesses with
 families a reader can check by hand.
+
+**Progress (structural notes §2, §9).**
+- A mirror-sum solver lists every fixed point at a width from C(m+4,4) vectors.
+- Its census finds rigid rays for c = 4 beyond the cone, for example
+  (1,k,1,2,1,k+2,0,k,2,1) at n = 6k + 21. Five shift-3 rays transfer to c = 4.
+- Together these give c = 4 at least two fixed points at every width
+  50 ≤ n ≤ 100. Certifying them would lower the c = 4 cutoff from 124/131 to
+  about 50.
 
 **Known.**
 - Three cones are already proved by hand in the paper (c = 1, 4, 7), including
@@ -101,7 +136,22 @@ leading digit of K force K to be 55…5 or 44…45, and the second digit then
 rules both out. The lemma fails only at n = 2 with c ≥ 5. That matches the
 enumeration, which finds escapes at n = 2 for c ≥ 5 and none for 3 ≤ n ≤ 47.
 
-### 4b. Unique attracting cycles: open for n ≥ 48
+### 4b. Unique attracting cycles: settled (16 November 2026)
+
+**Result.** The conjecture below is true. For n ≥ 5 the ten pairs in the table
+are the only unanimous cycles. Proof and certificate are in
+[notes/structural-analysis.md §7](notes/structural-analysis.md):
+- For every n ≥ 48, F_{n,c} has a non-repdigit fixed point or two distinct
+  attractors.
+- Even c = 1: the classical 6174 family plus R_n (7285, 742875, 74428775, …) is
+  fixed at every even n ≥ 4.
+- c = 4 and c = 7: `notes/data/unanimous-cycles-certificate.json` gives a
+  witness at each of the 208 widths below the cutoffs.
+  - At nine c = 7 widths (50, 52, 53, 62, 63, 70, 71, 80, 81) there is provably
+    no fixed point; two distinct cycles are given instead.
+- Check: `python3 -I notes/scripts/verify_unanimous_certificate.py` (self-contained).
+
+The original statement of the problem follows.
 
 **Problem.** Classify the pairs (n, c) where a single cycle of length greater
 than one attracts every non-repdigit start. Such a cycle is called
@@ -136,6 +186,7 @@ None occur for 18 ≤ n ≤ 47.
     attractor.
 
 **Conjecture.** The ten pairs in the table are the complete list for n ≥ 5.
+*(Proved; see the result at the top of 4b.)*
 
 ---
 
