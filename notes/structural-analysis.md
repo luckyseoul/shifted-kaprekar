@@ -26,10 +26,10 @@ lists the commands that reproduce every number.
    boundary values and, when v_max ≤ c, the count z_c. Every fixed point at a
    width can be found by searching about m⁴/24 mirror-sum vectors instead of
    about m⁹/9! states.
-2. **Shift transfer (§3).** F_{n,c+1} ≡ F_{n,c} + R_n (mod 10^n). A fixed point
-   whose digits avoid 9 is also fixed for c + 1; one whose digits avoid 0 is
-   also fixed for c − 1. A fixed point whose largest paired difference is d_0 is
-   fixed for a run of 10 − d_0 consecutive shifts (cut to 0–9). Fixed points
+2. **Shift transfer (§3).** A numeric fixed point x with no digit 9 transfers to
+   the fixed point x + R_n at shift c + 1. With no digit 0 it transfers to
+   x − R_n at shift c − 1. If its largest paired difference is d_0, its state
+   stays fixed over a run of 10 − d_0 shifts, clipped to 0–9. Fixed points
    whose digits span 0–9 are called *rigid*. Theorem 3.1 never transfers them.
    Among the rigid fixed points with 5 ≤ n ≤ 37, all but five are fixed for one
    shift only; the five exceptions are coincidences at n ≤ 11.
@@ -67,10 +67,9 @@ lists the commands that reproduce every number.
 7. **Fixed-point-free widths (§7).** For n ≥ 5, F_{n,7} has no non-repdigit
    fixed point at exactly 24 widths, the largest being 81. F_{n,4} has none at
    exactly 8 widths, the largest being 25.
-8. **Lower shift-4 cutoffs (§9).** Four rays found by the solver are certified
-   on explicit domains. With the paper's shift-4 cone and five rays transferred
-   from shift 3, they give shift 4 two certified fixed points at every even
-   n ≥ 68 and every odd n ≥ 117. The cone alone needs 124 and 131.
+8. **Sharp shift-4 cutoffs (§9).** Every even width from 32 and every odd width
+   from 45 has at least two non-repdigit fixed points. The preceding widths
+   of each parity, 30 and 43, each have exactly one.
 9. **Still open (§8, §9).**
    - Problem 2: the J(c) mechanism locates the congruence and matches the
      scarcity data. No proof yet shows that J(c) = {3, 6} rules out early
@@ -230,7 +229,8 @@ point falls into one of these groups:
 
 **Example 3.4 (the 6174 family).** The classical Kaprekar fixed points 6174,
 631764, 63317664, … have paired differences (6, 3^{m−2}, 2) and digits in
-[1, 7]. So they are also fixed for c = 1 and c = 2:
+[1, 7]. The same paired-difference states give the following shifted fixed points.
+
 - c = 1: 7285, 742875, 74428775, …
 - c = 2: 8396, 853986, 85539886, …
 
@@ -612,7 +612,7 @@ difference is in which defect configurations close up, and that is still a
 case analysis.
 
 A route that might work: the number of same-residue pairs in PD(h) equals
-s_0 + s_3. For rigid states, h is b(s) plus three explicit unit moves
+s_0 + s_3. For rigid states in regime A, h is b(s) plus three explicit unit moves
 (Theorem 2.2). Comparing the two counts residue by residue may show directly
 that closing a zero via {3, 6} forces a minimum mass.
 
@@ -632,19 +632,88 @@ proves the identity beyond its threshold, and a direct check covers the smaller
 k. At k = 0 the first two shift-4 formulas have nonnegative coordinates but are
 not fixed points.
 
-**Consequence for the shift-4 cutoff.** Count, at each width, the distinct fixed
-points that belong to a certified family: these three rays, the five rays
-transferred from shift 3 (§7, with their domains), and the paper's shift-4 cone.
-- For 48 ≤ n ≤ 140 the count is under two only at n = 48, 49, 52, 55, 61, 66,
-  67, 73, 79, 85, 97 and 115.
-- Every odd exception is ≡ 1 (mod 6), the one residue class none of these rays
-  covers.
-- So certified families give two fixed points at every even n ≥ 68 and every
-  odd n ≥ 117. The paper's cone alone reaches this only at 124 and 131.
+### Sharp cutoffs for shift 4
 
-This is computed for 48 ≤ n ≤ 140; from 124/131 on, the cone supplies two
-points by itself. Every counted fixed point was also checked numerically at its
-width.
+**Theorem 9.1.** For shift 4, every even $n\ge32$ and every odd $n\ge45$
+has at least two distinct non-repdigit numeric fixed points. These are the
+least cutoffs of their respective parities.
+
+Using only the previously certified rays and the shift-4 cone gave sufficient
+cutoffs of 68 for even widths and 117 for odd widths.
+
+*Construction.* Write $e=n\bmod2$. The first two shift-4 rays in the table
+above are slices of one two-parameter family $P_e$. The five transferred rays
+in §7 are slices of a second family $T_e$. Their parameters are integers.
+
+| Family | Domain | Count vector in order $z_0,\ldots,z_9$ | Width |
+|---|---|---|---|
+| $P_e(a,k)$ | $a,k\ge1$, $h=2a-1+e$ | $(a,k,1,h,1,k+h,0,k,h,1)$ | $14a+6k+7e$ |
+| $T_e(a,k)$ | $a\ge0$, $k\ge1$, $H=2a+e$, $k+H\ge2$ | $(a,k,0,0,H,k,0,k+H-1,1,0)$ | $10a+6k+5e$ |
+
+Both families lie in regime A. The triples $(v_{\max},v_f,v_g)$ are $(9,3,7)$
+and $(8,1,7)$, respectively. Substitution in Theorem 2.2(A) gives the following
+output histograms in digit order 0 through 9.
+
+| Family | Output digit counts |
+|---|---|
+| $P_e$ | $(1,h,k,k+h,h+2,k+h+1,k+1,h,k+h+1,k+h+1)$ |
+| $T_e$ | $(0,1,k+H-1,k,H,k,k+H,0,k+H,k+H)$ |
+
+Pairing the smallest and largest remaining digits consumes the histograms in
+the order shown below. Exponents denote multiplicities. At odd width the
+unpaired middle digit is 5 for $P_e$ and 6 for $T_e$.
+
+| Family | Successive pairs |
+|---|---|
+| $P_e$ | $(0,9),(1,9)^h,(2,9)^k,(3,8)^{k+h},(4,8),(4,7)^h,(4,6),(5,6)^k,(5,5)^a$ |
+| $T_e$ | $(1,9),(2,9)^{k+H-1},(3,8)^k,(4,8)^H,(5,6)^k,(6,6)^a$ |
+
+The pair differences reproduce the stated count vector in each case. For a
+realizer $x$ of that vector, $F(x)$ has the same state as $x$, so
+$F(F(x))=F(x)$. Distinct states therefore give distinct numeric fixed points.
+The families are disjoint because $z_9$ is 1 for $P_e$ and 0 for $T_e$.
+The output for $T_e$ has no zero, so its state also transfers to shift 3.
+
+With the parity and boundary triple fixed, both the column histogram and the
+histogram assembled from the listed pairs are affine in $a,k$. The verifier
+checks their value at a domain corner and both first differences. For
+$T_0$ it uses the two corners $(0,2)$ and $(1,1)$, whose upper quadrants
+cover the domain.
+
+*Coverage.* In each row, adding any integer $j\ge0$ to both displayed values
+of $k$ increases the width by $6j$. The states in the row with two $T_0$
+entries differ in $z_0$ at every such width.
+
+| Starting width | First state | Second state |
+|---:|---|---|
+| 32 | $P_0(1,3)$ | $T_0(2,2)$ |
+| 34 | $P_0(2,1)$ | $T_0(1,4)$ |
+| 36 | $T_0(0,6)$ | $T_0(3,1)$ |
+| 45 | $P_1(1,4)$ | $T_1(1,5)$ |
+| 47 | $P_1(2,2)$ | $T_1(0,7)$ |
+| 55 | $P_1(3,1)$ | $T_1(2,5)$ |
+
+These six residue classes cover the asserted ranges except at 49. At 49 use
+$T_1(2,4)$ and $(2,2,2,4,2,4,2,0,4,2)$, the point $a=b=2$ of the paper's
+shift-4 cone. Their $z_9$ values are 0 and 2.
+
+*Sharpness.* Complete quotient enumeration finds exactly one non-repdigit
+fixed point at width 30 and exactly one at width 43. The respective fixed
+states are $(0,5,0,0,0,5,0,4,1,0)$ and $(2,3,0,0,5,3,0,7,1,0)$.
+These are the immediately preceding widths of each parity. ∎
+
+**Corollary 9.2.** For $n\ge5$, shift 4 has exactly one non-repdigit fixed
+point precisely at widths $7,12,16,19,20,21,22,24,30,31,43$. It has none at
+the eight widths in Corollary 7.2 and at least two at every other width.
+This follows from Theorem 9.1 and enumeration through width 43. The new tails
+cover 89 of the published finite negative cases (46 even and 43 odd).
+
+Writing $m=\lfloor n/2\rfloor$, the width formulas are
+$m=7a+3k+3e$ and $m=5a+3k+2e$. Each fixes $a$ modulo 3 and then uniquely
+determines $k$. The upper limits on $a$ are $m/7+O(1)$
+for $P_e$ and $m/5+O(1)$ for $T_e$. Distinct values of $a$ give distinct
+$z_0$. These two families alone therefore supply $2n/35+O(1)$ distinct
+non-repdigit fixed points as $n$ increases.
 
 ## 10. Reproducing
 
@@ -660,6 +729,7 @@ scripts import `independent-checks/indep_core.py`, except
 | `python3 -I fixed_point_solver.py 7 50 52` | every fixed point of F_{n,7} at the given widths | seconds |
 | `python3 -I near_repdigit.py 9` | Theorem 6.1 on every defect pattern with k ≤ 9, and the fixed patterns and cycles | 35 s |
 | `python3 -I certify_rays.py` | ray domains in §7 and §9, and certified shift-4 fixed points for 48 ≤ n ≤ 140 | < 1 s |
+| `python3 -I verify_shift4_cutoffs.py` | both two-parameter families, twelve rays, width 49 and the complete counts for widths 5–43 | ~1 min |
 | `python3 -I rigid_census.py 7 5 100` | rigid census for one shift | ~10 min |
 | `python3 -I make_unanimous_certificate.py` | rebuilds the Theorem 7.1 certificate | 1 min |
 | `python3 -I verify_unanimous_certificate.py` | independent check of the certificate | < 1 s |

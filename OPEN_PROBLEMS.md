@@ -76,6 +76,10 @@ would not go through the family-by-family certificate.
   - c = 4: 124 / 131 (even / odd)
   - c = 7: 182 / 173 (even / odd)
 
+Those are the published proof's bounds. Theorem 9.1 of the
+[structural notes](notes/structural-analysis.md#sharp-cutoffs-for-shift-4)
+gives the optimal shift-4 pair, 32 / 45.
+
 **One observation.** K_n(x) ≡ 0 (mod 9) and R_n ≡ n (mod 9), so every output
 of F_{n,c} is ≡ c·n − ε (mod 9), where ε is the dropped overflow carry. This
 alone does not separate c ≡ 1 (mod 3) from the other shifts.
@@ -105,18 +109,19 @@ witnesses:
 - 11 for c = 1
 - 291 for c ∈ {4,7}
 
-The c = 4 and c = 7 tails begin only at 124 / 131 and 182 / 173 digits. Finding
-more fixed cones would lower those cutoffs and replace literal witnesses with
-families a reader can check by hand.
+In the published proof the c = 4 and c = 7 tails begin at 124 / 131 and
+182 / 173 digits, respectively.
 
 **Progress (structural notes §2, §9).**
 - A mirror-sum solver lists every fixed point at a width from C(m+4,4) vectors.
 - Its census finds rays beyond the cones. Four are certified on explicit
   domains, for example (1,k,1,2,1,k+2,0,k,2,1) at n = 6k + 21 for c = 4 and every
   k ≥ 1. Five shift-3 rays transfer to c = 4.
-- With the c = 4 cone, these give c = 4 two certified fixed points at every
-  even n ≥ 68 and every odd n ≥ 117, against 124/131 for the cone alone. The
-  remaining odd gaps are all n ≡ 1 (mod 6), the one class no ray covers.
+- Two explicit families now give sharp shift-4 cutoffs of 32 for even widths
+  and 45 for odd widths, using one additional cone point at width 49. At
+  widths 30 and 43 there is exactly one non-repdigit fixed point. The tails
+  cover 89 of the 375 published finite cases. See
+  [Theorem 9.1 and Corollary 9.2](notes/structural-analysis.md#sharp-cutoffs-for-shift-4).
 
 **Known.**
 - Three cones are already proved by hand in the paper (c = 1, 4, 7), including
