@@ -19,24 +19,31 @@ lists the commands that reproduce every number.
 
 1. **Explicit column formulas (§2).** For c ≥ 1, the output digit histogram of
    F_{n,c} is a "tent" on Z/9 built from the five mirror sums
-   s_j = z_j + z_{9−j}. At most three unit corrections are added, at the two ends
-   of the borrow chain and the start of the carry chain. As a consequence, Φ_c
-   depends only on s and four boundary values. Every fixed point at a width can
-   be found by searching about m⁴/24 mirror-sum vectors instead of about m⁹/9!
-   states.
+   s_j = z_j + z_{9−j}. In the main regime (largest paired difference above c,
+   smallest below c), at most three unit corrections are added, at the two ends
+   of the borrow chain and the start of the carry chain. The other two regimes
+   have similar explicit formulas. As a consequence, Φ_c depends only on s, four
+   boundary values and, when v_max ≤ c, the count z_c. Every fixed point at a
+   width can be found by searching about m⁴/24 mirror-sum vectors instead of
+   about m⁹/9! states.
 2. **Shift transfer (§3).** F_{n,c+1} ≡ F_{n,c} + R_n (mod 10^n). A fixed point
    whose digits avoid 9 is also fixed for c + 1; one whose digits avoid 0 is
    also fixed for c − 1. A fixed point whose largest paired difference is d_0 is
    fixed for a run of 10 − d_0 consecutive shifts (cut to 0–9). Fixed points
-   whose digits span 0–9 are called *rigid*. Theorem 3.1 never transfers them,
-   and apart from five coincidences at n ≤ 11 each is fixed for one shift only.
+   whose digits span 0–9 are called *rigid*. Theorem 3.1 never transfers them.
+   Among the rigid fixed points with 5 ≤ n ≤ 37, all but five are fixed for one
+   shift only; the five exceptions are coincidences at n ≤ 11.
    All three universal attractors are rigid and fixed for their own shift only.
-3. **Where c mod 3 enters (§4, §5).** A zero digit can only be written at the end
-   of the borrow chain, by difference c − 1, or at the start of the carry chain,
-   by difference 10 − c. These two values form one mirror class,
+3. **Where c mod 3 enters (§4, §5).** In the main regime (largest paired
+   difference above c, smallest below c), a zero digit can only be written at
+   the end of the borrow chain, by difference c − 1, or at the start of the
+   carry chain, by difference 10 − c. These two values form one mirror class,
    J(c) = {c − 1, 10 − c}. **J(c) consists of multiples of 3 exactly when
-   c ≡ 1 (mod 3).** In the column arithmetic, the residue of c mod 3 shows up
-   in two places: this one, and the digit sets of the two sectors (§4).
+   c ≡ 1 (mod 3).** The other two regimes have extra zero sources (§5), but
+   none of them helps shifts 4 and 7: every rigid fixed point of those two
+   shifts contains a difference 3 or 6. In the column arithmetic, the residue of
+   c mod 3 shows up in two places: J(c), and the digit sets of the two sectors
+   (§4).
    - J(4) = J(7) = {3, 6}.
    - J(1) = {0, 9}. Every rigid state already contains a 9, so shift 1 gets
      its zero for free.
@@ -45,10 +52,12 @@ lists the commands that reproduce every number.
    **19**, 115, 488 for c = 1, …, 9. Shift 4's other early fixed points are
    inherited from shift 3 through shift transfer (22 of its 46 for n ≤ 37).
    Shift 7 has few fixed points of either kind (27 for n ≤ 37).
-5. **Near-repdigit dynamics (§6).** States that are a repdigit plus a bounded
-   defect follow a finite, width-independent defect map. That map has fixed
-   points only for c = 5 and c = 6. The certified rays for shifts 5 and 6 are
-   among them.
+5. **Near-repdigit dynamics (§6).** States that are a repdigit plus a defect of
+   k nonzero differences follow a finite defect map. It does not depend on the
+   width once m ≥ max(k + 1, |U|, |W|), where U and W are the defect's output
+   digits above and below c; n ≥ 4k + 2 always suffices. With k ≤ 9 the map
+   has fixed patterns only for c = 5 and c = 6; larger defects were not
+   searched. The certified rays for shifts 5 and 6 are among them.
 6. **Open Problem 4b is settled (§7).** The ten unanimous cycles for
    5 ≤ n ≤ 47 are all of them. For n ≥ 48, every F_{n,c} has a non-repdigit
    fixed point or two distinct attractors. The new ingredients:
@@ -130,23 +139,34 @@ d ≥ 10 − c is present.
   h = b(s) + δ(r(c − v_max) → +1) + δ(r(c − v_f) → −1) + δ(r(c + v_g) → −1).
 - **(B) v_max ≤ c:**
   h = b(s) with z_c digits moved from 9 to 0, + δ(r(c + v_g) → −1).
-- **(C) v_min ≥ c and v_max > c (the borrow chain crosses the middle):** B1 and
-  B6 apply as in (A). If e = 1, the middle digit is c − 1. If e = 0, the first
-  high column (difference v_min) receives the borrow. The count z_{v_min}
-  matters only when e = 0 and v_min = 10 − c. In that case the mirror partner
-  c − 1 of v_min is absent, so z_{v_min} = s_{class(v_min)}. Regime C therefore
-  also depends only on s and the boundary values.
+- **(C) v_min ≥ c and v_max > c (the borrow chain crosses the middle):**
+  h = b(s) + δ(r(c − v_max) → +1), plus one of:
+  - e = 1: the middle writes c − 1, so δ(c → −1); then B6 as in (A);
+  - e = 0 and c + v_min ≤ 9: the first high column writes c + v_min − 1, so
+    δ(c + v_min → −1); then B6 as in (A);
+  - e = 0 and c + v_min = 10: the first high column writes 9 instead of 1, and
+    the carry chain starts at the next column, so δ(1 → 9) + δ(r(c + d′) → −1),
+    where d′ is the difference of that next column;
+  - e = 0 and c + v_min ≥ 11: the first high column absorbs the borrow and
+    starts the carry chain, so one digit moves from r(c + v_min) to
+    r(c + v_min) − 2.
+
+  In the third case every present difference is ≥ 10 − c, so its mirror
+  partner (≤ c − 1) is absent and z, hence d′, is determined by s. Regime C
+  therefore also depends only on s and the boundary values.
 
 *Proof.* In (A) the borrow chain runs from the units column, where B1 applies,
 through every column with d ≥ c. It ends at the first column with d < c, where B2
 applies. The remaining low columns and the middle column get no borrow. In the
 high half, d increases upward, so the columns with c + d ≥ 10 form one run
 reaching the top. It starts at v_g, where B6 applies, and its final carry is the
-overflow ε. In (B) no column borrows at all. Every other column writes its bulk
-digit. ∎
+overflow ε. In (B) no column borrows at all. In (C) every low column borrows,
+so the borrow reaches the middle column (e = 1) or the first high column
+(e = 0), and the four cases are the possible outcomes of that column. Every other
+column writes its bulk digit. ∎
 
-Check (`check_formulas.py`, all c, both parities, every state with m ≤ 7): (A)
-holds on 214,092 states and (B) on 87,354, with no exception.
+Check (`check_formulas.py 8`, all c, both parities, every state with m ≤ 8): (A)
+holds on 505,832 states, (B) on 184,574 and (C) on 97,076, with no exception.
 
 **Corollary 2.3 (mirror-sum reduction).** For c ≥ 1, Φ_c(z) depends only on s(z)
 and on (v_min, v_max, v_f, v_g, z_c·[v_max ≤ c]).
@@ -233,8 +253,8 @@ universal widths:
 - **(b) The corrections do not match.** Reflecting shift c's output by
   k ↦ 10 − k gives the bulk of shift 10 − c plus corrections of signs
   (−1, +1, +1). Shift 10 − c itself applies corrections (+1, −1, −1) at its own
-  boundary columns. So conjugate shifts agree in the bulk and disagree at every
-  boundary correction. The zero digit is the extreme case: a 0 at the bottom of
+  boundary columns. So conjugate shifts agree in the bulk, while their boundary
+  corrections have opposite signs and in general sit at different columns. The zero digit is the extreme case: a 0 at the bottom of
   the order reflects to 10, which is not a digit.
 - **(c) Conjugation and residues mod 3.** Since c + (10 − c) ≡ 1 (mod 3),
   conjugation swaps residues 0 and 1 and fixes residue 2. The residue-1 shifts
@@ -263,9 +283,33 @@ most two zeros.
 when r(c − v_f) = 1, that is, when v_f = c − 1. B6 writes 0 exactly when
 r(c + v_g) = 1, that is, when v_g = 10 − c, since 10 ≤ c + v_g ≤ 18. ∎
 
-Check: 189,890 zero digits in regime A, with no exception. In regime C two more
-zeros are possible: the middle digit when c = 1 and e = 1, and the first high
-column when e = 0 and v_min = 11 − c.
+**Proposition 5.1′ (zeros in the other regimes).**
+- **Regime B (v_max ≤ c):** zeros exactly at the z_c columns of the unborrowed
+  run d = c (B3), and at the B6 column when v_g = 10 − c.
+- **Regime C (v_min ≥ c, v_max > c):** zeros only at
+  - the carry-start column when its difference is 10 − c (when e = 0 and
+    v_min = 10 − c, the chain starts one column late);
+  - the middle column, when c = 1 and e = 1;
+  - the first high column, when e = 0 and v_min = 11 − c. This needs every
+    difference to be ≥ 11 − c ≥ c, so it happens only for c ≤ 5.
+- Whenever v_max > c (regimes A and C) an output has at most two zeros.
+
+Example: F_{6,2}(999000) = 220223. Every difference is 9 = 11 − 2, so this is
+regime C with e = 0, and the zero comes from the first high column, not from
+J(2) = {1, 8}.
+
+*Proof.* In (B) no column borrows: a low column writes c − d, which is 0 exactly
+when d = c, and the high half is as in (A). In (C) the low half lies inside the
+borrow chain and writes digits in 1–9. The middle writes c − 1, which is 0 only
+for c = 1. When e = 0 the first high column writes (c + v_min − 1) mod 10. That
+is 0 exactly when c + v_min = 11, and in that case the carry chain starts there,
+so B6 writes no second zero. When c + v_min = 10 the column writes 9 and the
+chain starts at the next column, which writes 0 exactly when its difference is
+10 − c. ∎
+
+Check (`check_formulas.py 8`): all 788,005 zero digits of all outputs with
+m ≤ 8 fall under Proposition 5.1 or 5.1′. No output with v_max > c has more
+than two zeros.
 
 **Definition.** J(c) = {c − 1, 10 − c}. Because (c − 1) + (10 − c) = 9, J(c)
 is a single mirror class, and its class index is ≡ ±(c − 1) (mod 3).
@@ -285,15 +329,33 @@ is a single mirror class, and its class index is ≡ ±(c − 1) (mod 3).
 | 9 | {8, 1} | 1 | no |
 
 Shift 9 is a special case: its rigid states lie in regime B, and their zeros come
-from the B3 run d = 9 instead.
+from the B3 run d = 9, plus B6 when the difference 1 is present.
 
-**Corollary 5.3 (zero supply of rigid states).** Let z be rigid.
-- **c = 9:** the run d = 9 writes z_9 zeros.
-- **c = 1:** 9 is the only difference ≥ 10 − c, so v_g = 9 = 10 − c. B6 writes a
-  zero in every rigid state.
-- **2 ≤ c ≤ 8:** a zero needs a difference from J(c) at the right boundary
-  position. There are at most two zeros, so z_9 ≤ 2 in every rigid fixed point.
-- **c ∈ {4, 7}:** that difference must be 3 or 6.
+**Corollary 5.3 (zero supply of rigid states).** Let z be rigid (z_9 ≥ 1).
+- **c = 9:** z lies in regime B. The run d = 9 writes z_9 zeros, and B6 adds
+  one when the difference 1 is present.
+- **1 ≤ c ≤ 8:** v_max = 9 > c, so z lies in regime A or C. Every output then
+  has at most two zeros, so z_9 ≤ 2 for every rigid fixed point.
+- **c = 1:** 9 is the only difference ≥ 10 − c, so the carry chain starts on a
+  difference 9 = 10 − c and writes a zero, in every rigid state with m ≥ 2.
+  (In regime C with e = 0 and every difference 9, it starts one column late.)
+- **2 ≤ c ≤ 8, regime A:** a zero needs a difference from J(c) at the right
+  boundary position (Proposition 5.1). In regime C it can also come from the
+  first high column, as in F_{6,2}(999000) = 220223 (Proposition 5.1′).
+- **c ∈ {4, 7}:** every rigid *fixed point* contains a difference 3 or 6.
+
+*Proof of the last item.* In regime A this is Proposition 5.1. Regime C has no
+fixed point for c = 7: when every difference is ≥ 7, every output digit is ≥ 3,
+so no output difference reaches 7.
+
+For c = 4, a regime-C zero comes either from the carry start on difference 6,
+or from the first high column when e = 0 and v_min = 7. In the second case:
+- every difference is 7, 8 or 9;
+- the low half writes digits in [4, 7];
+- the high half writes one 0, then digits in [2, 4].
+
+So for m ≥ 2 the second pair has difference at most 7 − 2 = 5 < 7, and z is not
+fixed. ∎
 
 **Observation 5.4 (rigid fixed points, 5 ≤ n ≤ 37, 33 widths).**
 
@@ -330,39 +392,77 @@ All other shifts are rich in rigid fixed points and lose universality early.
 
 ## 6. Near-repdigit dynamics
 
-**Theorem 6.1.** Let c ≥ 1. Let z have k nonzero differences
-D = (d_0 ≥ … ≥ d_{k−1} > 0) and at least two zero differences, with n ≥ 2k + 4.
-Then Φ_c(z) has the same shape, and its nonzero part D′ depends only on D and c,
-not on n.
+**Theorem 6.1 (corrected in revision 2).** Let c ≥ 1 and
+D = (d_0 ≥ … ≥ d_{k−1} > 0). Running the column rule on D alone gives 2k + 1
+digits:
+- k low-half digits;
+- k high-half digits;
+- the first zero column, which writes c − 1 if the borrow chain reaches it and c
+  otherwise.
 
-*Proof.* The borrow chain from the units column ends at or before the first zero
-column, since c − 0 − 1 ≥ 0. The zero columns and the middle column write c. The
-carry chain starts at or above the first nonzero high column. So the non-c digits
-are 2k + 1 values determined by D: k low-half digits, k high-half digits, and the
-first zero column, which writes c − 1 if the borrow reaches it.
+Let U and W be those of these digits that lie above and below c. If z has
+nonzero part D and
 
-Sorting puts every c in one middle block. Pairing matches the digits above c
-against the digits below c, and pairs the surplus with c's. The c block is long
-enough once n ≥ 2k + 4. ∎
+  m ≥ max(k + 1, |U|, |W|)  (m = ⌊n/2⌋),
 
-`near_repdigit.py` evaluates the map for every D with k ≤ 9 and checks each
-result against the real map at three widths.
-- **c = 5, fixed:** (9, 4, 2) and (9, 6^j, 5, 2, 1) for every j ≥ 0.
-  - For j ≥ 0 the image is (9,0) → 9, j × (8,2) → 6, (7,2) → 5, (6,4) → 2 and
-    (6,5) → 1. So the second pattern is a two-parameter family: j, and the
-    number of zero pairs.
-  - **c = 5, cycles:** a 3-cycle through (3, 2^j) for each j ≥ 1, a 4-cycle
-    through (5,2,2), 5-cycles through (5,5,2,1) and (7,4,3,1), and a 21-cycle
-    through (5,2).
+then the nonzero part of Φ_c(z) is D′. Here D′ pairs U (in descending order)
+with W (in ascending order) and pairs the surplus with c. It depends only on D
+and c. Since |U| + |W| ≤ 2k + 1, the condition n ≥ 4k + 2 always suffices.
+
+*Proof.* With m ≥ k + 1 there is a zero column in the low half. The borrow chain
+from the units column ends there at the latest, because c − 0 − 1 ≥ 0. The other
+zero columns and the middle column write c, and the carry chain starts at a
+nonzero high column. So every digit other than the 2k + 1 above is c.
+
+Sorting puts U at the top, W at the bottom and the c's between them. Pair i
+joins the i-th largest and the i-th smallest digit. When |U| ≤ m and |W| ≤ m,
+every digit of U lies on the top side of a pair and every digit of W on the
+bottom side. So the pairs are (U_i, W_i), then the surplus against c, then
+(c, c). ∎
+
+**The bound is needed.** Take c = 1 and D = (2, 1, 1). The column rule gives
+U = {9, 9, 9, 3, 2, 2} and W = {0}, so the theorem needs m ≥ 6.
+- At n = 10 (m = 5) one digit of U falls into the bottom half, and the image is
+  (9, 8, 8, 2).
+- From n = 12 on, the image is (9, 8, 8, 2, 1, 1).
+
+The first version of this note claimed the bound n ≥ 2k + 4; this example
+refutes it.
+
+Check (`near_repdigit.py 9`):
+- For all 48,619 patterns with k ≤ 9 and all nine shifts, the defect map agrees
+  with the real map at five widths from the threshold up. That is 2,187,855
+  comparisons, with no mismatch.
+- For 294,873 pattern–shift pairs the real image differs somewhere between
+  n = 2k + 2 and the threshold, so the bound cannot be dropped.
+
+**Fixed patterns and cycles with defect size k ≤ 9.** Larger defects were not
+searched, and nothing below is a statement about them.
+- **c = 5, fixed:** (9, 4, 2), and (9, 6^j, 5, 2, 1) for 0 ≤ j ≤ 5, which is the
+  search limit. A direct computation extends the second pattern to every j ≥ 0.
+  Its image pairs (9,0) → 9, j × (8,2) → 6, (7,2) → 5, (6,4) → 2 and
+  (6,5) → 1, with |U| = k and |W| = k − 1, so it needs only one zero pair. It is
+  a two-parameter family: j, and the number of zero pairs.
+- **c = 5, cycles:**
+  - the 3-cycle (3, 2^j) → (6, 4^j) → (9, 8^j) → (3, 2^j). The search finds it
+    for 1 ≤ j ≤ 8, and the same direct computation gives it for every j ≥ 1;
+  - a 4-cycle through (5,2,2);
+  - 5-cycles through (5,5,2,1) and (7,4,3,1);
+  - a 21-cycle through (5,2).
 - **c = 6, fixed:** (9,6,4,1), (9,7,4,3,1), (9,7,5,3,2), (9,9,5,4,3,3),
-  (9,9,6,5,4,3,2,1) and (9,9,6,6,5,4,2,2,2). There are no cycles.
-- **c ∈ {1, 2, 3, 4, 7, 8, 9}:** no fixed pattern and no cycle with k ≤ 9. Every
-  orbit leaves the near-repdigit region.
+  (9,9,6,5,4,3,2,1) and (9,9,6,6,5,4,2,2,2). No cycle with k ≤ 9.
+- **c ∈ {1, 2, 3, 4, 7, 8, 9}:** no fixed pattern and no cycle with k ≤ 9.
+  Every orbit that starts with k ≤ 9 reaches a defect larger than 9. It cannot
+  reach the repdigit, because the units column never writes c.
+
+Each listed pattern and cycle was also checked on the real map at its own
+threshold, for both parities.
 
 The paper's certified rays are (9,4,2) and (9,5,2,1), the j = 0 member, for
-shift 5, and (9,6,4,1) and (9,7,4,3,1) for shift 6. Every fixed pattern contains a J(c) difference, and that difference
-writes the 0 that pairs with the 9. In the c = 6 list, the 4 = 10 − c acts at B6
-and the 5 = c − 1 at B2. The conjugate shift 4 has no fixed pattern at all.
+shift 5, and (9,6,4,1) and (9,7,4,3,1) for shift 6. Every fixed pattern found
+contains a J(c) difference, and that difference writes the 0 that pairs with the
+9. In the c = 6 list, the 4 = 10 − c acts at B6 and the 5 = c − 1 at B2. The
+conjugate shift 4 has no fixed pattern with k ≤ 9.
 
 ## 7. Open Problem 4b settled
 
@@ -463,10 +563,14 @@ above does not address cycles.
 ## 9. Open Problem 2: status
 
 **Established.**
-- c enters F only through two things:
+- c enters the column arithmetic in two ways:
   - the tent arrangement, which is shared within each conjugate pair;
-  - three boundary corrections.
-- c mod 3 enters the corrections only through J(c).
+  - the boundary corrections at the chain ends (B1, B2, B6 in regime A; B3 and
+    B6 in regime B; the middle or first high column, plus B1 and B6, in
+    regime C).
+- The zero-producing class J(c) consists of multiples of 3 exactly when
+  c ≡ 1 (mod 3), and for shifts 4 and 7 every rigid fixed point uses it
+  (Corollary 5.3).
 - The early two-fixed-point families of the seven shifts outside {1, 4, 7} are
   rays: 60 ray states in the certificate, of which 46 are rigid. The other 14
   are shared:
@@ -481,7 +585,8 @@ above does not address cycles.
 **Missing.** A proof that J(c) = {3, 6} prevents rigid two-fixed-point families
 below some explicit width. The naive argument fails: the conjugate shifts 3 and
 6 also get their zeros from bounded defects. For example, every near-repdigit
-fixed pattern of shift 6 gets its zero from a single difference 4 or 5. The
+fixed pattern of shift 6 with k ≤ 9 gets its zero from a single difference 4 or
+5. The
 difference is in which defect configurations close up, and that is still a
 case analysis.
 
@@ -511,11 +616,11 @@ scripts import `independent-checks/indep_core.py`, except
 
 | Command | What it checks | Time |
 |---|---|---|
-| `python3 -I check_formulas.py 7` | Theorem 2.2 (A, B), Theorem 3.1, Proposition 5.1, every state with m ≤ 7 | 5 s |
+| `python3 -I check_formulas.py 8` | Theorem 2.2 (A, B, C), Theorem 3.1, Propositions 5.1 and 5.1′, every state with m ≤ 8 | 15 s |
 | `python3 -I mirror_sum_check.py 9` | Corollary 2.3, every state with m ≤ 9 | 20 s |
 | `python3 -I fixed_point_solver.py validate` | the solver against all 307 exhaustive fixed-point lists | 5 min |
 | `python3 -I fixed_point_solver.py 7 50 52` | every fixed point of F_{n,7} at the given widths | seconds |
-| `python3 -I near_repdigit.py 9` | Theorem 6.1, all defect patterns with k ≤ 9 | 10 s |
+| `python3 -I near_repdigit.py 9` | Theorem 6.1 on every defect pattern with k ≤ 9, and the fixed patterns and cycles | 35 s |
 | `python3 -I rigid_census.py 7 5 100` | rigid census for one shift | ~10 min |
 | `python3 -I make_unanimous_certificate.py` | rebuilds the Theorem 7.1 certificate | 1 min |
 | `python3 -I verify_unanimous_certificate.py` | independent check of the certificate | < 1 s |
@@ -526,3 +631,27 @@ Data files:
   every attractor, with basin size and up to 40 member states.
 - `data/rigid_census_c{4,7}_n5-100.txt`.
 - `data/unanimous-cycles-certificate.json`.
+
+## Revision history
+
+- **Commit `6d83825`** (16 November 2026): first version.
+- **Revision 2** (16 November 2026), after review of `6d83825`:
+  - **Theorem 6.1.** The width bound n ≥ 2k + 4 was false. For c = 1 and
+    D = (2, 1, 1) the image is (9,8,8,2) at n = 10 and (9,8,8,2,1,1) at
+    n = 12. The bound is now m ≥ max(k + 1, |U|, |W|), with n ≥ 4k + 2
+    sufficient, and it has a proof. `near_repdigit.py` used to check the real
+    map only on the cycle members it found; it now checks the theorem on every
+    pattern with k ≤ 9.
+  - **Corollary 5.3.** The zero-source rule was stated for all rigid states but
+    proved only in regime A; F_{6,2}(999000) = 220223 is a counterexample. The
+    revision:
+    - adds Proposition 5.1′, which gives the zero sources in regimes B and C;
+    - limits the J(c) rule to regime A;
+    - gives a separate argument that every rigid fixed point of shifts 4 and 7
+      contains a difference 3 or 6.
+
+    Theorem 2.2(C) now has an explicit formula, checked together with (A) and
+    (B).
+  - **§6 exclusions.** The statements that only shifts 5 and 6 have fixed
+    patterns, and that the other shifts have none, now carry the limit k ≤ 9,
+    which is all the search covers.

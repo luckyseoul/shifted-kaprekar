@@ -71,6 +71,31 @@ def hist_B(s, e, c, zc, vg):
         w = r(c + vg); h[w] -= 1; h[w - 1] += 1
     return h
 
+def hist_C(s, e, c, vmax, vmin, vg, z):
+    """Regime C (v_min >= c < v_max): the borrow chain crosses the middle.
+    Needs z itself only in the sub-case e = 0, v_min = 10 - c, where every present
+    difference is >= 10 - c, its mirror partner is absent, and z is fixed by s."""
+    h = bulk(s, e, c)
+    u = r(c - vmax); h[u] -= 1; h[u + 1] += 1                 # B1
+    if e == 1:
+        h[c] -= 1; h[c - 1] += 1                               # middle absorbs the borrow
+        if vg is not None:
+            w = r(c + vg); h[w] -= 1; h[w - 1] += 1            # B6
+        return h
+    t = c + vmin                                               # first high column gets c+v_min-1
+    if t <= 9:
+        h[t] -= 1; h[t - 1] += 1
+        if vg is not None:
+            w = r(c + vg); h[w] -= 1; h[w - 1] += 1
+    elif t == 10:
+        h[1] -= 1; h[9] += 1                                   # writes 9, no carry
+        nxt = vmin if z[vmin] >= 2 else next((v for v in range(vmin + 1, 10) if z[v]), None)
+        if nxt is not None:
+            w = r(c + nxt); h[w] -= 1; h[w - 1] += 1           # carry starts one column later
+    else:
+        w = r(t); h[w] -= 1; h[w - 2] += 1                     # borrow and carry start together
+    return h
+
 def is_fixed(z, c, e):
     return sum(z[1:]) > 0 and tuple(Q(F(realize(tuple(z), e), c))) == tuple(z)
 

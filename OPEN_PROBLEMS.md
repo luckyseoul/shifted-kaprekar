@@ -79,9 +79,11 @@ of F_{n,c} is ≡ c·n − ε (mod 9), where ε is the dropped overflow carry. T
 alone does not separate c ≡ 1 (mod 3) from the other shifts.
 
 **Progress (structural notes §4, §5, §9).**
-- Zero digits are written only by the borrow-end column with difference c − 1
-  and the carry-start column with difference 10 − c. Together these form one
-  mirror class, J(c).
+- When the largest paired difference exceeds c and the smallest is below c,
+  zero digits are written only by the borrow-end column (difference c − 1) and
+  the carry-start column (difference 10 − c). Together these form one mirror
+  class, J(c). The other regimes add zero sources, but every rigid fixed point
+  of shifts 4 and 7 still contains a difference 3 or 6.
 - J(c) consists of multiples of 3 exactly when c ≡ 1 (mod 3). In the column
   arithmetic, c mod 3 shows up here and in the sector digit sets.
 - J(4) = J(7) = {3, 6}. Shifts 4 and 7 are the only shifts with few rigid fixed
