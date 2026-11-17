@@ -18,6 +18,7 @@ The script
   3. lists the fixed patterns and cycles of the defect map with k <= K, and checks
      each one on the real map at its realisation threshold (both parities).
      These are statements about defect size at most K only.
+Exits with status 1 if any comparison or cycle check fails.
 Usage: near_repdigit.py [K]   (default 9)"""
 import sys, itertools
 
@@ -78,6 +79,7 @@ print("example: c=1, D=(2,1,1): threshold", threshold((2, 1, 1), 1),
 
 # 3. fixed patterns and cycles with k <= K
 S = set(patterns)
+cycle_bad = 0
 for c in range(1, 10):
     cycles = set()
     for D in patterns:
@@ -97,4 +99,8 @@ for c in range(1, 10):
         for n in (n0, n0 + 1):
             for i, D in enumerate(cyc):
                 ok &= real_image(D, c, n) == cyc[(i + 1) % len(cyc)]
+        cycle_bad += not ok
         print(f"   length {len(cyc):2d}  first {cyc[0]}  realised for n >= {n0}  real map at n0, n0+1: {'OK' if ok else 'FAIL'}")
+print(f"comparison mismatches: {agree_bad}; cycle checks failed: {cycle_bad}")
+print('RESULT:', 'PASS' if agree_bad == 0 and cycle_bad == 0 else 'FAIL')
+sys.exit(0 if agree_bad == 0 and cycle_bad == 0 else 1)

@@ -67,7 +67,11 @@ lists the commands that reproduce every number.
 7. **Fixed-point-free widths (§7).** For n ≥ 5, F_{n,7} has no non-repdigit
    fixed point at exactly 24 widths, the largest being 81. F_{n,4} has none at
    exactly 8 widths, the largest being 25.
-8. **Still open (§8, §9).**
+8. **Lower shift-4 cutoffs (§9).** Four rays found by the solver are certified
+   on explicit domains. With the paper's shift-4 cone and five rays transferred
+   from shift 3, they give shift 4 two certified fixed points at every even
+   n ≥ 68 and every odd n ≥ 117. The cone alone needs 124 and 131.
+9. **Still open (§8, §9).**
    - Problem 2: the J(c) mechanism locates the congruence and matches the
      scarcity data. No proof yet shows that J(c) = {3, 6} rules out early
      two-fixed-point families.
@@ -485,13 +489,16 @@ one rules out a unanimous cycle.
   that transfer by Theorem 3.1. The rays are listed as (z_0, …, z_9), with
   m = ⌊n/2⌋ and t = ⌊m/3⌋:
 
-  | Parity | m (mod 3) | z |
-  |---|---|---|
-  | even | 0 | (0,t,0,0,0,t,0,t−1,1,0) |
-  | even | 1 | (2,t−3,0,0,4,t−3,0,t,1,0) |
-  | even | 2 | (1,t−1,0,0,2,t−1,0,t,1,0) |
-  | odd | 1 | (1,t−2,0,0,3,t−2,0,t,1,0) |
-  | odd | 2 | (0,t,0,0,1,t,0,t,1,0) |
+  | Parity | m (mod 3) | z | Fixed for c = 4 exactly when |
+  |---|---|---|---|
+  | even | 0 | (0,t,0,0,0,t,0,t−1,1,0) | t ≥ 2 (n ≥ 12) |
+  | even | 1 | (2,t−3,0,0,4,t−3,0,t,1,0) | t ≥ 4 (n ≥ 26) |
+  | even | 2 | (1,t−1,0,0,2,t−1,0,t,1,0) | t ≥ 2 (n ≥ 16) |
+  | odd | 1 | (1,t−2,0,0,3,t−2,0,t,1,0) | t ≥ 3 (n ≥ 21) |
+  | odd | 2 | (0,t,0,0,1,t,0,t,1,0) | t ≥ 1 (n ≥ 11) |
+
+  "Exactly" counts parameters with nonnegative coordinates: each smaller such
+  t fails (`certify_rays.py`).
 
 - **c = 7, 48 ≤ n < 182 (even) / 173 (odd):** one fixed point at 120 widths.
   - 114 come from the cone. The solver supplies rigid fixed points at n = 51,
@@ -553,12 +560,26 @@ above does not address cycles.
 - No mechanism was found. Under a naive independence model, three of three
   landing in one residue class has probability about 1/81.
 
-**(13, 7) and (22, 7) do not lie on one family.**
+**(13, 7) and (22, 7) are not on one unbounded affine ray of count vectors.**
+Their count vectors are z = (0,0,1,1,1,0,1,0,1,1) at m = 6 and
+z = (1,1,0,2,1,2,1,1,1,1) at m = 11. Any ray containing both lies on the line
+
+  z(λ) = (0,0,1,1,1,0,1,0,1,1) + λ·(1,1,−1,1,0,2,0,1,0,0).
+
+On that line z_0 = λ and z_2 = 1 − λ, so a nonnegative point needs 0 ≤ λ ≤ 1.
+The direction has entries ±1, so an integer point needs integer λ. The only count
+vectors on the line are therefore the two attractors (λ = 0 and λ = 1); going
+toward larger m, z_2 turns negative at once. Hence no unbounded affine ray of
+count vectors contains both. Families with two or more parameters are not
+excluded.
+
+Two further observations, not proofs:
 - Their boundary data differ: v_min is 2 against 0, z_7 is 0 against 1, and the
   parities differ.
-- The extrapolated mirror-sum vector (3,3,1,4,5) at m = 16 gives no fixed
-  point. The solver and the enumeration agree on this for n = 32 and n = 33.
-- The only fixed point at n = 31 is the rigid state (0,2,3,1,1,2,1,3,0,2).
+- In mirror-sum coordinates the line does continue, as
+  s(λ) = (1,1,1,2,1) + λ·(1,1,0,1,2). At λ = 2 (m = 16) the solver finds no
+  fixed point with s = (3,3,1,4,5), for n = 32 or n = 33. The only fixed point at
+  n = 31 is the rigid state (0,2,3,1,1,2,1,3,0,2).
 
 ## 9. Open Problem 2: status
 
@@ -595,18 +616,35 @@ s_0 + s_3. For rigid states, h is b(s) plus three explicit unit moves
 (Theorem 2.2). Comparing the two counts residue by residue may show directly
 that closing a zero via {3, 6} forces a minimum mass.
 
-**Relevance to Problem 3.** The census finds rigid rays for shift 4 beyond the
-cone:
-- (1,k,1,2,1,k+2,0,k,2,1) at n = 6k + 21;
-- (1,k,1,1,1,k+1,0,k,1,1) at n = 6k + 14;
-- (0,k,1,0,2,k,1,k−1,1,1) at n = 6k + 11.
+**Relevance to Problem 3.** The census finds rigid rays beyond the cones. Each is
+a fixed point for every integer k in the stated domain:
 
-It also finds one for shift 7: (0,k,3,1,1,k,1,k+1,0,2) at n = 6k + 19.
+| Shift | z | Width | Domain |
+|---:|---|---|---|
+| 4 | (1,k,1,2,1,k+2,0,k,2,1) | n = 6k + 21 | k ≥ 1 |
+| 4 | (1,k,1,1,1,k+1,0,k,1,1) | n = 6k + 14 | k ≥ 1 |
+| 4 | (0,k,1,0,2,k,1,k−1,1,1) | n = 6k + 11 | k ≥ 1 |
+| 7 | (0,k,3,1,1,k,1,k+1,0,2) | n = 6k + 19 | k ≥ 0 |
 
-Combined with the transferred shift-3 rays, shift 4 has at least two fixed points
-at every width 50 ≤ n ≤ 100. The census was not extended past 100. Certifying
-these rays as affine identities and covering 101 ≤ n < 131 would lower the
-shift-4 cutoff from 124/131 to about 50.
+These domains were first certified symbolically in review of `a216bc1`.
+`certify_rays.py` confirms them independently: indep_core's symbolic evaluator
+proves the identity beyond its threshold, and a direct check covers the smaller
+k. At k = 0 the first two shift-4 formulas have nonnegative coordinates but are
+not fixed points.
+
+**Consequence for the shift-4 cutoff.** Count, at each width, the distinct fixed
+points that belong to a certified family: these three rays, the five rays
+transferred from shift 3 (§7, with their domains), and the paper's shift-4 cone.
+- For 48 ≤ n ≤ 140 the count is under two only at n = 48, 49, 52, 55, 61, 66,
+  67, 73, 79, 85, 97 and 115.
+- Every odd exception is ≡ 1 (mod 6), the one residue class none of these rays
+  covers.
+- So certified families give two fixed points at every even n ≥ 68 and every
+  odd n ≥ 117. The paper's cone alone reaches this only at 124 and 131.
+
+This is computed for 48 ≤ n ≤ 140; from 124/131 on, the cone supplies two
+points by itself. Every counted fixed point was also checked numerically at its
+width.
 
 ## 10. Reproducing
 
@@ -621,6 +659,7 @@ scripts import `independent-checks/indep_core.py`, except
 | `python3 -I fixed_point_solver.py validate` | the solver against all 307 exhaustive fixed-point lists | 5 min |
 | `python3 -I fixed_point_solver.py 7 50 52` | every fixed point of F_{n,7} at the given widths | seconds |
 | `python3 -I near_repdigit.py 9` | Theorem 6.1 on every defect pattern with k ≤ 9, and the fixed patterns and cycles | 35 s |
+| `python3 -I certify_rays.py` | ray domains in §7 and §9, and certified shift-4 fixed points for 48 ≤ n ≤ 140 | < 1 s |
 | `python3 -I rigid_census.py 7 5 100` | rigid census for one shift | ~10 min |
 | `python3 -I make_unanimous_certificate.py` | rebuilds the Theorem 7.1 certificate | 1 min |
 | `python3 -I verify_unanimous_certificate.py` | independent check of the certificate | < 1 s |
@@ -655,3 +694,15 @@ Data files:
   - **§6 exclusions.** The statements that only shifts 5 and 6 have fixed
     patterns, and that the other shifts have none, now carry the limit k ≤ 9,
     which is all the search covers.
+- **Revision 3** (17 November 2026), after review of `a216bc1`:
+  - `near_repdigit.py` printed failures but exited with status 0. It now exits 1
+    when any comparison or cycle check fails. Mutation tests confirm this: a
+    wrong expected image and a wrong cycle successor each give status 1.
+  - **Ray domains.** The four rays in §9 and the five transferred rays in §7
+    now state their parameter domains, certified by `certify_rays.py`.
+  - The §9 estimate "lower the shift-4 cutoff to about 50" was replaced by the
+    certified result: even n ≥ 68, odd n ≥ 117.
+  - **§8.** "(13,7) and (22,7) do not lie on one family" was too broad. It now
+    says what is proved: no unbounded affine ray of count vectors contains
+    both, because z_2 drops from 1 to 0 between them. Families with more
+    parameters are left open.

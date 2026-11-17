@@ -47,7 +47,9 @@ complete quotient graphs confirm the three positives.
 - Their zero digits come from the boundary class J(c) = {3, 6}.
 - The new fixed-point solver confirms that each attractor is the only fixed
   point at its width.
-- (13,7) and (22,7) do not lie on a common affine family.
+- (13,7) and (22,7) cannot lie on one unbounded affine ray of count vectors,
+  because z_2 drops from 1 to 0 between them. Families with more parameters are
+  not excluded.
 - The c·n ≡ 1 (mod 9) pattern does not separate attractor counts.
 - What remains is why every *cycle* vanishes at exactly these widths.
 
@@ -109,11 +111,12 @@ families a reader can check by hand.
 
 **Progress (structural notes §2, §9).**
 - A mirror-sum solver lists every fixed point at a width from C(m+4,4) vectors.
-- Its census finds rigid rays for c = 4 beyond the cone, for example
-  (1,k,1,2,1,k+2,0,k,2,1) at n = 6k + 21. Five shift-3 rays transfer to c = 4.
-- Together these give c = 4 at least two fixed points at every width
-  50 ≤ n ≤ 100. Certifying them would lower the c = 4 cutoff from 124/131 to
-  about 50.
+- Its census finds rays beyond the cones. Four are certified on explicit
+  domains, for example (1,k,1,2,1,k+2,0,k,2,1) at n = 6k + 21 for c = 4 and every
+  k ≥ 1. Five shift-3 rays transfer to c = 4.
+- With the c = 4 cone, these give c = 4 two certified fixed points at every
+  even n ≥ 68 and every odd n ≥ 117, against 124/131 for the cone alone. The
+  remaining odd gaps are all n ≡ 1 (mod 6), the one class no ray covers.
 
 **Known.**
 - Three cones are already proved by hand in the paper (c = 1, 4, 7), including
