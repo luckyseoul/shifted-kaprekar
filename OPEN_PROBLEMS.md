@@ -20,9 +20,9 @@ Notation follows the paper:
 ## 1. Why exactly these three pairs
 
 **Problem.** Give a conceptual explanation for why universality occurs at
-(7,4), (13,7) and (22,7) and nowhere else for n ≥ 5. The current proof only
-locates these pairs by computation. Families exclude every large width, and
-complete quotient graphs confirm the three positives.
+(7,4), (13,7) and (22,7) and nowhere else for n ≥ 5. The published proof
+excludes every large width by families and verifies the three positive quotient
+graphs. Predicting the exceptional widths directly from n and c remains open.
 
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.
@@ -51,7 +51,12 @@ complete quotient graphs confirm the three positives.
   because z_2 drops from 1 to 0 between them. Families with more parameters are
   not excluded.
 - The c·n ≡ 1 (mod 9) pattern does not separate attractor counts.
-- What remains is why every *cycle* vanishes at exactly these widths.
+- Changing parity inserts or removes one middle digit wherever the middle
+  borrow is clear. The median-interval test breaks every neighboring cycle.
+  Choosing the exceptional parity at just 8, 23 or 56 specified states forces
+  convergence even if parity varies at all other states. With the neighboring
+  rule as the default, the exact minimum numbers of changes are 4, 5 and 5.
+  [Center-column proof and certificates](notes/center-column.md)
 
 **Possible routes.**
 - Compare the basin structure at (22,7) with (17,7) and (31,7).

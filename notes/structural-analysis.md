@@ -74,8 +74,9 @@ lists the commands that reproduce every number.
    - Problem 2: the J(c) mechanism locates the congruence and matches the
      scarcity data. No proof yet shows that J(c) = {3, 6} rules out early
      two-fixed-point families.
-   - Problem 1: the fixed-point side is now fully computable. Universality also
-     needs every cycle to be absent, and nothing here controls cycles.
+   - Problem 1 asks for an arithmetic prediction of the three widths. A
+     [center-column comparison](center-column.md) identifies the transitions
+     that force global convergence at those widths.
 
 ---
 
@@ -543,9 +544,11 @@ point at its width, in agreement with the enumeration.
 
 **One fixed point is common; no cycles is rare.** Widths where shift 4 or 7 has
 exactly one fixed point occur often (Observation 5.4 and the census). In every
-such width except 7, 13 and 22 a cycle is present. The question in Problem 1 is
-therefore why every cycle vanishes at those three widths. The fixed-point theory
-above does not address cycles.
+such width except 7, 13 and 22 a cycle is present. A comparison with the
+neighbor of opposite parity identifies how the middle column breaks each old
+cycle. Prescribing that column at 8, 23 or 56 states respectively forces
+global convergence even with arbitrary parity choices elsewhere.
+[Proof and verifier](center-column.md)
 
 **The c·n ≡ 1 (mod 9) observation.**
 - Every rigid fixed point with c ≥ 1 has ε = 1, because the top column has
