@@ -60,7 +60,10 @@ enumeration.
   - shift transfer F_{n,c+1} ≡ F_{n,c} + R_n;
   - the boundary class J(c) = {c−1, 10−c}, which consists of multiples of 3
     exactly when c ≡ 1 (mod 3);
-  - a proof that the ten known unanimous cycles are the only ones for n ≥ 5.
+  - a proof that the ten known unanimous cycles are the only ones for n ≥ 5;
+  - sharp two-fixed-point cutoffs, 32/45 for shift 4 and 172/173 for shift 7;
+  - a center-column analysis of the three exceptional widths
+    ([notes/center-column.md](notes/center-column.md)).
 
 ## Layout
 
@@ -100,6 +103,9 @@ Structural notes (each command prints PASS or a mismatch count of 0):
     python3 -I notes/scripts/mirror_sum_check.py 9
     python3 -I notes/scripts/fixed_point_solver.py validate
     python3 -I notes/scripts/verify_unanimous_certificate.py
+    python3 -I notes/scripts/verify_shift4_cutoffs.py
+    python3 -I notes/scripts/verify_shift7_cutoffs.py
+    node notes/scripts/verify_center_column.js
 
 ## History
 

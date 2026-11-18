@@ -127,6 +127,10 @@ In the published proof the c = 4 and c = 7 tails begin at 124 / 131 and
   widths 30 and 43 there is exactly one non-repdigit fixed point. The tails
   cover 89 of the 375 published finite cases. See
   [Theorem 9.1 and Corollary 9.2](notes/structural-analysis.md#sharp-cutoffs-for-shift-4).
+- Shift 7: the even cutoff drops from 182 to 172, and the odd cutoff 173 was
+  already least. Between 48 and 171, 54 widths have exactly one fixed point,
+  so a shorter shift-7 certificate needs families of cycles. See
+  [Theorem 9.3 and Corollary 9.4](notes/structural-analysis.md#sharp-cutoffs-for-shift-7).
 
 **Known.**
 - Three cones are already proved by hand in the paper (c = 1, 4, 7), including

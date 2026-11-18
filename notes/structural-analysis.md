@@ -67,9 +67,13 @@ lists the commands that reproduce every number.
 7. **Fixed-point-free widths (§7).** For n ≥ 5, F_{n,7} has no non-repdigit
    fixed point at exactly 24 widths, the largest being 81. F_{n,4} has none at
    exactly 8 widths, the largest being 25.
-8. **Sharp shift-4 cutoffs (§9).** Every even width from 32 and every odd width
-   from 45 has at least two non-repdigit fixed points. The preceding widths
-   of each parity, 30 and 43, each have exactly one.
+8. **Sharp two-fixed-point cutoffs (§9).**
+   - **Shift 4:** every even width from 32 and every odd width from 45 has at
+     least two non-repdigit fixed points. Widths 30 and 43 have exactly one.
+   - **Shift 7:** the same holds from 172 (even) and 173 (odd). Widths 170 and
+     171 have exactly one. The paper's odd cutoff was already least.
+   - Below these cutoffs, 54 shift-7 widths have exactly one fixed point. A
+     shorter certificate there needs families of cycles.
 9. **Still open (§8, §9).**
    - Problem 2: the J(c) mechanism locates the congruence and matches the
      scarcity data. No proof yet shows that J(c) = {3, 6} rules out early
@@ -275,6 +279,14 @@ universal widths:
   - The first two sets differ by +1. This is why five rays of shift 3 with
     differences in {1, 5, 7} transfer to shift 4 (Theorem 3.1); they are listed
     in §7.
+
+A similar doubling governs the classical four-digit map. In every odd base
+B > 3, Chen, Ono, Schwartz and Thakur show that every nonconstant orbit enters,
+within three steps, a region on which the map is conjugate to projective
+doubling {[r],[s]} ↦ {[2r],[2s]} on residue classes mod B (J. Integer Seq. 29
+(2026), Article 26.4.7; reference [20] of the paper). Here the doubling acts on
+mirror classes mod 9, and only in the bulk; the boundary corrections of §2 break
+it.
 
 ## 5. Where zeros come from
 
@@ -718,6 +730,74 @@ for $P_e$ and $m/5+O(1)$ for $T_e$. Distinct values of $a$ give distinct
 $z_0$. These two families alone therefore supply $2n/35+O(1)$ distinct
 non-repdigit fixed points as $n$ increases.
 
+### Sharp cutoffs for shift 7
+
+**Theorem 9.3.** For shift 7, every even $n\ge172$ and every odd $n\ge173$
+has at least two distinct non-repdigit fixed points. Both cutoffs are least:
+widths 170 and 171 each have exactly one. The paper's odd cutoff, 173, was
+therefore already optimal; its even cutoff drops from 182 to 172.
+
+*Cone count.* The paper's shift-7 cone is
+$z=(a,\,b-2a+2-e,\,b,\,4,\,2a-1+e,\,b-2a+1-e,\,b,\,2,\,b,\,2)$ with
+$m=5b-a+10-e$, $a\ge1-e$ and $b\ge\max(1,2a-1+e)$. At mass $m$ its points
+are $a=a_0,a_0+5,\ldots$ with $a\le(m-5-4e)/9$. Here $a_0$ is the least
+$a\ge1-e$ with $a\equiv10-e-m\pmod 5$. So the cone has two points exactly
+when $m\ge9a_0+50+4e$.
+- Odd $n\ge173$ ($m\ge86$): $a_0\le4$, and $a_0=4$ forces $m\equiv0\pmod5$,
+  hence $m\ge90=9\cdot4+54$. There are always two points.
+- Even $n\ge172$ ($m\ge86$): the condition fails only for $a_0=5$, that is
+  $m\equiv0\pmod5$ with $m<95$. That leaves $m=90$, width 180.
+
+*Width 180.* The cone has the single point $(5,9,17,4,9,8,17,2,17,2)$ there.
+The unit-sector ray $U_7(t)$ in the table below gives a second at $t=30$. Its
+$z_9$ is 0, against 2 for every cone point.
+
+*Sharpness.* `fixcount.c` lists every fixed state at widths 170 and 171. Each
+width has one, the cone point $(5,8,16,4,9,7,16,2,16,2)$ and
+$(4,9,16,4,8,8,16,2,16,2)$ respectively. The program implements Corollary 2.4:
+- regimes A and B are solved over all mirror-sum vectors with the formulas of
+  Theorem 2.2;
+- regime C is enumerated state by state;
+- every hit is re-checked by column arithmetic.
+
+It reproduces all 307 exhaustive fixed-point lists. ∎
+
+The shift-7 rays below are certified on their stated domains with indep_core's
+symbolic evaluator; each smaller parameter with nonnegative coordinates fails.
+
+| Ray | $z$ | Width | Domain |
+|---|---|---|---|
+| $U_7$ | $(1,t-2,1,0,1,t-1,0,t-2,2,0)$ | $n=6t$ | $t\ge2$ |
+| $W$, even | $(j,2,2j+1,1,2j+2,1,2j+2,1,2j,2)$ | $n=18j+24$ | $j\ge0$ |
+| $W$, odd | $(j-1,2,2j,1,2j+1,1,2j+1,1,2j-1,2)$ | $n=18j+15$ | $j\ge1$ |
+| $7D$ | $(0,k,3,1,1,k,1,k+1,0,2)$ | $n=6k+19$ | $k\ge0$ |
+
+The two slices of $W$ form one family,
+$(a,2,b,1,b+1,1,b+1,1,b-1,2)$ at $n=9b+15$, with the parity alternating in
+$b$. For $120\le n\le181$ the solver finds 125 fixed states, and each belongs
+to the cone, $U_7$, $7D$ or $W$: 96, 11, 11 and 7 states respectively.
+
+**Corollary 9.4.** Take $n\ge5$. Shift 7 has no non-repdigit fixed point at
+exactly the 24 widths of Corollary 7.2. It has exactly one at exactly these 75
+widths:
+
+9–13, 19, 22, 25, 27–31, 36, 38, 39, 41, 43, 45–47, 51, 54, 56–59, 61, 64, 65,
+68, 72, 74–77, 82, 83, 86, 88–90, 92–95, 98–101, 104, 106, 107, 110–113, 116,
+117, 122, 124, 125, 130, 131, 134, 135, 140, 142, 143, 152, 153, 160, 161, 170
+and 171.
+
+Every other width has at least two. This follows from three sources:
+Theorem 9.3, enumeration through width 47, and `fixcount.c` for widths 48–181
+(`data/shift7_fixed_point_counts_n5-181.json`).
+
+**What this means for Problem 3.** Between 48 and 171, 54 widths have exactly
+one fixed point. At each of them, a proof of non-universality needs a second
+attractor, and it must be a cycle. So no family of fixed points can shorten the
+shift-7 machine-checked part below 172/173; going further needs families of
+cycles. At the nine widths with no fixed point at all, universality already
+fails. Certifying that absence, however, takes a complete enumeration, while a
+single cycle is a short certificate.
+
 ## 10. Reproducing
 
 All commands run from `notes/scripts/` with the Python standard library. The
@@ -733,6 +813,8 @@ scripts import `independent-checks/indep_core.py`, except
 | `python3 -I near_repdigit.py 9` | Theorem 6.1 on every defect pattern with k ≤ 9, and the fixed patterns and cycles | 35 s |
 | `python3 -I certify_rays.py` | ray domains in §7 and §9, and certified shift-4 fixed points for 48 ≤ n ≤ 140 | < 1 s |
 | `python3 -I verify_shift4_cutoffs.py` | both two-parameter families, twelve rays, width 49 and the complete counts for widths 5–43 | ~1 min |
+| `gcc -O2 -o fixcount fixcount.c && ./fixcount 7 170 171` | every non-repdigit fixed state at the given widths (complete solver in C; each hit re-checked by column arithmetic) | ~10 s per width near 170 |
+| `python3 -I verify_shift7_cutoffs.py [--full]` | Theorem 9.3 and Corollary 9.4; `--full` reruns every width 48–181 | 35 s (`--full`: ~25 min) |
 | `python3 -I rigid_census.py 7 5 100` | rigid census for one shift | ~10 min |
 | `python3 -I make_unanimous_certificate.py` | rebuilds the Theorem 7.1 certificate | 1 min |
 | `python3 -I verify_unanimous_certificate.py` | independent check of the certificate | < 1 s |
@@ -742,6 +824,9 @@ Data files:
 - `data/attractors_c1-9_n5-37.jsonl.gz` and `data/attractors_c7_n38-47.jsonl`:
   every attractor, with basin size and up to 40 member states.
 - `data/rigid_census_c{4,7}_n5-100.txt`.
+- `data/shift7_fixed_point_counts_n5-181.json` and
+  `data/shift7_fixed_states_n48-181.txt`: shift-7 fixed-point counts, and every
+  fixed state from width 48.
 - `data/unanimous-cycles-certificate.json`.
 
 ## Revision history
@@ -779,3 +864,13 @@ Data files:
     says what is proved: no unbounded affine ray of count vectors contains
     both, because z_2 drops from 1 to 0 between them. Families with more
     parameters are left open.
+- **Revision 4** (17 November 2026, commits `51e4d86` and `bfeb3d0`):
+  - Theorem 9.1 and Corollary 9.2 give the sharp shift-4 cutoffs, 32 and 45.
+    They replace the 68/117 bound.
+  - The center-column note on Problem 1 is added and linked from §8.
+- **Revision 5** (18 November 2026):
+  - Theorem 9.3 and Corollary 9.4 give the sharp shift-7 cutoffs, 172 and 173,
+    and the complete list of shift-7 widths with zero or one fixed point.
+  - New: `fixcount.c`, the certified shift-7 rays U7 and W, and
+    `verify_shift7_cutoffs.py`.
+  - §4 notes the parallel with Chen–Ono–Schwartz–Thakur's projective doubling.
