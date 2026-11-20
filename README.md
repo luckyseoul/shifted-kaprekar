@@ -65,6 +65,9 @@ enumeration.
   - a center-column analysis of the three exceptional widths
     ([notes/center-column.md](notes/center-column.md)).
 
+**Multiple shifts.** Repeating a sequence of shifts gives further constants. At five digits,
+`142563789` sends every non-repdigit start to 83951 in one pass. [Examples, proof and catalog](notes/multiple-shift-constants.md)
+
 ## Layout
 
 | Path | Contents |
