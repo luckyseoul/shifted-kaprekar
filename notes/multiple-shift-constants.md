@@ -2,6 +2,8 @@
 
 At five digits, applying shifts **1, 4, 2, 5, 6, 3, 7, 8, 9**, in that order, sends all **99,990** non-repdigit starts to **83951** in one pass. Repeating the nine steps returns to 83951 at the end of each round.
 
+With the order free, exactly 252 five-digit numbers can be forced from all non-repdigit starts. They form a single set preserved by all nine positive shifts. [Common trap and last-shift recovery](shift-recovery.md)
+
 A shift `c` sorts and subtracts anew, adds the width-`n` repdigit made up of `c`s, and keeps the last `n` digits, including leading zeros. A *round* applies each listed shift in order. A *universal round constant* is a number reached from every non-repdigit start at a round boundary and fixed by the whole round. The intermediate numbers can differ.
 
 | Width | Shifts in order | Round constant | Sharp maximum rounds |

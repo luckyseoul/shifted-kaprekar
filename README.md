@@ -65,8 +65,10 @@ enumeration.
   - a center-column analysis of the three exceptional widths
     ([notes/center-column.md](notes/center-column.md)).
 
-**Multiple shifts.** Repeating a sequence of shifts gives further constants. At five digits,
-`142563789` sends every non-repdigit start to 83951 in one pass. [Examples, proof and catalog](notes/multiple-shift-constants.md)
+**Multiple shifts.** At five digits the nine positive shifts preserve a set of 252 numbers.
+Any sequence using a shift other than 9 infinitely often brings every non-repdigit start into it.
+Choosing the order can force any member, including 83951.
+[Common trap and last-shift recovery](notes/shift-recovery.md) · [Fixed schedules and catalog](notes/multiple-shift-constants.md)
 
 ## Layout
 
