@@ -9,7 +9,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Complete classification of decimal repdigit-shifted Kaprekar maps},pdfauthor={Nicholas Perry}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\emergencystretch=3em\sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\emergencystretch=3em\sloppy\widowpenalty=10000\clubpenalty=10000
 \newcommand{\added}[1]{#1}
 \newcommand{\changed}[1]{#1}
 \newcommand{\newv}[1]{#1}
@@ -20,19 +20,21 @@
 \newcommand{\fl}[1]{\lfloor #1\rfloor}
 \title{Complete classification of decimal\\ repdigit-shifted Kaprekar maps}
 \author{Nicholas Perry\\ \small Independent Researcher \quad \added{ORCID \href{https://orcid.org/0009-0006-4412-4445}{0009-0006-4412-4445}}}
-\date{15 November 2026}
+\date{15 November 2026; revised 24 November 2026}
 \begin{document}
 \maketitle
 \begin{center}\small Computer-assisted theorem. Novelty and priority remain unconfirmed.\end{center}
 
 \begin{addedblock}
-\noindent\textbf{Abstract.} For $n$-digit decimal strings with leading zeros retained and a digit $c$, let $F_{n,c}(x)=(D_n(x)-A_n(x)+cR_n)\bmod 10^n$, where $R_n=(10^n-1)/9$. We prove, with computer assistance, that for $n\ge 5$ every non-repdigit start reaches one common non-repdigit fixed point exactly when $(n,c)$ is $(7,4)$, $(13,7)$, or $(22,7)$. The sharp maximum iteration counts are 22, 27, and 49. A width-uniform map on paired-difference multiplicities, explicit infinite fixed-point and cycle families, 375 finite witnesses, and three complete quotient graphs give the proof. A standard-library Python verifier rechecks every step.
+\noindent\textbf{Abstract.} For $n$-digit decimal strings with leading zeros retained and a digit $c$, let $F_{n,c}(x)=(D_n(x)-A_n(x)+cR_n)\bmod 10^n$, where $R_n=(10^n-1)/9$. We prove, with computer assistance, that for $n\ge 5$ every non-repdigit start reaches one common non-repdigit fixed point exactly when $(n,c)$ is $(7,4)$, $(13,7)$, or $(22,7)$. The sharp maximum iteration counts are 22, 27, and 49. A width-uniform map on paired-difference multiplicities, explicit infinite fixed-point and cycle families, 375 finite witnesses, and three complete quotient graphs give the proof. A standard-library Python verifier rechecks every step. This revision adds a worked example that follows one start through the whole method, derivations of the steps that were previously only stated, and a glossary of every term and symbol (Appendix D).
 \end{addedblock}
 
 \section*{The exact result}
 
 Retain all $n$ digits, including leading zeros. Write $M=10^n$, $R=(M-1)/9$, and $K_n(x)=D_n(x)-A_n(x)$, where $D$ and $A$ sort digits in descending and ascending order. For a digit $c\in\{0,\dots,9\}$, define
 \[ F_{n,c}(x)=(K_n(x)+cR)\bmod M. \]
+\emph{Terms.} The width $n$ is the number of digits kept: every number is written with exactly $n$ digits, so 42 at width 7 is \texttt{0000042}. A repdigit is a string whose $n$ digits are all equal, such as \texttt{4444444}; there are ten at each width. $R=R_n=11\cdots1$ ($n$ ones) is the repunit, so $cR$ is the repdigit $cc\cdots c$, and adding it adds $c$ to every column. Reduction modulo $M=10^n$ keeps the last $n$ digits and drops any carry out of the top column. We call $c$ the shift; $c=0$ is Kaprekar's original routine. A start is the number the iteration begins from. A fixed point satisfies $F(x)=x$. A cycle of length $k$ is a list of $k$ distinct numbers, each mapped by $F$ to the next and the last to the first; it is nontrivial when $k\ge2$. A fixed attractor is a fixed point that every non-repdigit start eventually reaches.
+
 Universal means every non-repdigit start reaches the same non-repdigit fixed point. This definition requires a fixed point, rather than an attracting cycle of length greater than one.
 
 \textbf{Classification theorem. For every integer $n\ge 5$ and every $c\in\{0,\dots,9\}$, $F_{n,c}$ is universal if and only if $(n,c)$ is $(7,4)$, $(13,7)$, or $(22,7)$.}
@@ -46,7 +48,7 @@ $n$ & $c$ & Fixed attractor & Sharp maximum iterations & Attaining start\\\midru
 \end{tabular}\end{center}
 
 \begin{addedblock}
-The sharp maximum is the largest, over non-repdigit starts $x$, of the least $k\ge 0$ with $F^k(x)$ equal to the attractor.
+The sharp maximum is the largest, over non-repdigit starts $x$, of the least $k\ge 0$ with $F^k(x)$ equal to the attractor. It is sharp because some start needs exactly that many steps; the table lists one such attaining start.
 
 \emph{Small widths.} We state the theorem for $n\ge 5$. The widths $n\le 4$ are settled by direct enumeration\changed{ of all $10^n$ starts for every $c$, which the shipped verifiers repeat}. For $n=1$ there are no non-repdigit starts, and $n=2$ has no universal pair. The only universal pairs are $(3,0)$, with attractor 495, and $(4,0)$, with attractor 6174. These are the classical Kaprekar constants [1,2,4,5]. Including them, the universal pairs with $n\ge 2$ are exactly $(3,0)$, $(4,0)$, $(7,4)$, $(13,7)$, and $(22,7)$. \newv{Eldridge and Sagong determined three-digit convergence in every base [15], and Hasse and Prichett the four-digit case [5]. For $n=2$, Young's complete base-10 table for the two-digit routine with an added number [11] agrees with our enumeration: adding $11=R_2$ gives the fixed point 11 and the five-cycle $(20,29,38,56,74)$, so $(2,1)$ is not universal.}
 
@@ -55,26 +57,72 @@ The sharp maximum is the largest, over non-repdigit starts $x$, of the least $k\
 
 The proof below is unbounded: infinite fixed-point and cycle families exclude every sufficiently large width, and explicit witnesses close every remaining negative case. The three positive cases are proved by complete exact quotient graphs.
 
+\emph{Plan of the paper.} The next section follows one start through every idea of the proof. The section after it states the reduction to digit-pair counts for all widths. Three families of fixed points then exclude all large widths for shifts 1, 4 and 7, Appendix A does the same for the other seven shifts, and finite witnesses close the remaining widths. Complete graphs settle the three positive cases. Appendix C derives one family's digit histogram column by column, and Appendix D is a glossary of every term and symbol.
+
+\section*{A worked example: $n=7$, $c=4$}
+
+This section follows the start $x=\texttt{1234567}$ through each step of the method.
+
+\emph{One step of the map.} The digits of $x$ in descending order give $D=7654321$ and in ascending order give $A=1234567$, so $D-A=6419754$. Adding $4R_7=4444444$ gives $10864198$, and keeping seven digits gives $F(x)=\texttt{0864198}$. The leading zero is kept, so the next step sorts the seven digits $0,8,6,4,1,9,8$. Repeating the map gives:
+\begin{center}\small
+\begin{tabular}{rlrlrl}\toprule
+Step & Number & Step & Number & Step & Number\\\midrule
+0 & \texttt{1234567} & 5 & \texttt{1974087} & 10 & \texttt{2083977}\\
+1 & \texttt{0864198} & 6 & \texttt{4174065} & 11 & \texttt{4083975}\\
+2 & \texttt{4183965} & 7 & \texttt{1954287} & 12 & \texttt{3974085}\\
+3 & \texttt{2964186} & 8 & \texttt{3074076} & & \\
+4 & \texttt{3064176} & 9 & \texttt{2174067} & & \\\bottomrule
+\end{tabular}\end{center}
+So \texttt{1234567} reaches \texttt{3974085} after 12 steps. That number is fixed: its digits give $D=9875430$ and $A=0345789$, $D-A=9529641$, adding $4444444$ gives $13974085$, and the last seven digits are \texttt{3974085} again. The theorem says that every one of the $10^7-10$ non-repdigit starts reaches \texttt{3974085}. As an independent check, a direct run over all $10^7$ seven-digit strings (the short C program \texttt{brute\_n7\_c4.c} accompanying this revision, a few seconds) finds no other cycle, a longest route of 22 steps, and 126 starts that need exactly 22, among them \texttt{1000000}.
+
+\emph{Only the digit pairs matter.} Sort the digits as $a_0\ge a_1\ge\dots\ge a_{n-1}$. Position $i$ from the left has place value $10^{n-1-i}$; it holds $a_i$ in $D$ and $a_{n-1-i}$ in $A$. Grouping each position $i$ with its mirror position $n-1-i$ gives
+\[ D-A=\sum_{i=0}^{m-1}(a_i-a_{n-1-i})\,(10^{\,n-1-i}-10^{\,i}),\qquad m=\fl{n/2}. \]
+For odd $n$ the middle digit occurs in both $D$ and $A$ at the same place and cancels. The numbers $d_i=a_i-a_{n-1-i}$ are the paired differences: the largest digit minus the smallest, the second largest minus the second smallest, and so on. For \texttt{1234567}, $m=3$ and $d_0=7-1=6$, $d_1=6-2=4$, $d_2=5-3=2$; indeed $6\cdot 999999+4\cdot 99990+2\cdot 9900=6419754$.
+
+\emph{The state.} The paired differences always decrease, so the map only needs to know how many of them take each value. Let $z_j$ be the number of paired differences equal to $j$. The vector $z=(z_0,\dots,z_9)$ is the state of $x$, and its entries add up to $m$, the mass. For \texttt{1234567} the state is $z=(0,0,1,0,1,0,1,0,0,0)$. At width 7 there are $\binom{12}{9}=220$ states, the ways to place three differences among the ten values $0,\dots,9$. The state $(3,0,\dots,0)$ belongs exactly to the ten repdigits, since all differences are zero only when all digits are equal. The other 219 states cover every non-repdigit start.
+
+\emph{The next state from the state alone.} By the formula above, column $j$ (counting the units column as column 0) receives $-d_j$ for $j<m$, the top $m$ columns receive $+d_{m-1},\dots,+d_0$, and $cR$ adds $c$ to every column. With $c=4$ and differences $6,4,2$ the column coefficients, from the units upward, are $-2,0,2,4,6,8,10$. Each column writes (coefficient + incoming carry) mod 10 and passes on $\fl{(\text{coefficient}+\text{carry})/10}$; a carry of $-1$ is a borrow.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Column & Coefficient & Carry in & Sum & Digit & Carry out\\\midrule
+0 & $-2$ & 0 & $-2$ & 8 & $-1$\\
+1 & 0 & $-1$ & $-1$ & 9 & $-1$\\
+2 & 2 & $-1$ & 1 & 1 & 0\\
+3 & 4 & 0 & 4 & 4 & 0\\
+4 & 6 & 0 & 6 & 6 & 0\\
+5 & 8 & 0 & 8 & 8 & 0\\
+6 & 10 & 0 & 10 & 0 & 1 (discarded)\\\bottomrule
+\end{tabular}\end{center}
+Read from the top column down, the digits are \texttt{0864198}, as computed directly. To get the next state, sort these digits ($9886410$) and pair the largest with the smallest: $9-0=9$, $8-1=7$, $8-4=4$. The next state is therefore $(0,0,0,0,1,0,0,1,0,1)$. This rule, which takes a state and returns the next state without ever forming the number, is the map $\Phi$ of the next section. At width 7 it agrees with the direct computation on all $\binom{16}{7}=11440$ multisets of seven digits.
+
+\emph{From states back to numbers.} The digits of \texttt{3974085}, sorted, are $9875430$, with paired differences $9,5,3$, so its state is $z^*=(0,0,0,1,0,1,0,0,0,1)$, and $\Phi(z^*)=z^*$. Conversely, applying $F$ once to any number with state $z^*$, for instance \texttt{9530000} (the differences followed by zeros), gives \texttt{3974085}. This one-step lift turns every fixed state into a fixed number, and it is how fixed states are turned into fixed points throughout the paper.
+
+\emph{The graph and the step count.} Draw the 219 non-repdigit states with an arrow from each state $z$ to $\Phi(z)$. For $(7,4)$ every path of arrows ends at $z^*$, none reaches the repdigit state, and there is no other cycle. The longest path has 21 arrows and starts at the state $(2,1,0,\dots,0)$ of \texttt{1000000}. The longest numeric route has 22 steps, one more than 21, because a number can reach the attractor's state before it is the attractor: after 21 steps \texttt{1000000} has become \texttt{4083975}, which has the same digits as \texttt{3974085} and hence the same state, and one more step gives \texttt{3974085}.
+
 \section*{Exact quotient and uniform map}
 
 Let $m=\fl{n/2}$, $e=n\bmod 2$, and sort the input digits as $a_0\ge\dots\ge a_{n-1}$. The paired differences $d_i=a_i-a_{n-1-i}$ satisfy $9\ge d_0\ge\dots\ge d_{m-1}\ge 0$, and
 \[ K_n(x)=\sum_{i=0}^{m-1} d_i\,(10^{\,n-1-i}-10^{\,i}). \]
 \added{In particular, $F_{n,c}(x)$ depends on $x$ only through its paired differences.} \newv{This reduction is classical [3,4,5,13]; Kahramanlar [18] gives a related width-uniform reduction of the unshifted map to the $\fl{n/2}$ opposite-position digit gaps.}
 
-Every such tuple is realized by the digits $d_0,\dots,d_{m-1}$ followed by $n-m$ zeros. \added{Indeed, sorted, this string has $a_i=d_i$ for $i<m$ and $a_{n-1-i}=0$, so its paired differences are exactly $d_0,\dots,d_{m-1}$.} Thus this quotient is onto; it is deliberately many to one. The nonzero difference tuples correspond exactly to non-repdigit starts\changed{; there are $\binom{m+9}{9}-1$ of them.} Let $z_j$ count the occurrences of difference $j$; then $z=(z_0,\dots,z_9)$ is equivalent to the sorted difference tuple. \added{Its entries are nonnegative integers with $z_0+\dots+z_9=m$. We call any such vector admissible, and every admissible vector is realized as above.} \changed{In these coordinates all repdigits give the single state $z=(m,0,\dots,0)$, which is not the zero vector. A start is a non-repdigit exactly when its state satisfies $\sum_{j=1}^{9}z_j>0$; we call such $z$ non-repdigit states.}
+Every such tuple is realized by the digits $d_0,\dots,d_{m-1}$ followed by $n-m$ zeros. \added{Indeed, sorted, this string has $a_i=d_i$ for $i<m$ and $a_{n-1-i}=0$, so its paired differences are exactly $d_0,\dots,d_{m-1}$.} We write $Q(x)$ for the vector of difference counts of $x$ defined below and call it the state of $x$. A realizer of a state is any number with that state; the map $Q$ is onto (every state has a realizer) and many-to-one (many numbers share a state). The nonzero difference tuples correspond exactly to non-repdigit starts\changed{; there are $\binom{m+9}{9}-1$ of them, the number of ways to place $m$ differences among the ten values $0,\dots,9$, less the one repdigit state.} Let $z_j$ count the occurrences of difference $j$; then $z=(z_0,\dots,z_9)$ is equivalent to the sorted difference tuple. \added{Its entries are nonnegative integers with $z_0+\dots+z_9=m$; we call $m$ the mass of $z$. We call any such vector admissible, and every admissible vector is realized as above.} \changed{In these coordinates all repdigits give the single state $z=(m,0,\dots,0)$, which is not the zero vector. A start is a non-repdigit exactly when its state satisfies $\sum_{j=1}^{9}z_j>0$; we call such $z$ non-repdigit states.}
 
-Compute $F$ directly by column arithmetic. From the units column upwards the signed coefficients are
+Compute $F$ directly by column arithmetic, one decimal column at a time. The displayed formula for $K_n$ puts $-d_j$ on $10^j$ and $+d_i$ on $10^{n-1-i}$, and $cR$ adds $c$ to every column, so from the units column upwards the signed coefficients are
 \[ c-d_0,\ \dots,\ c-d_{m-1},\ [\,c \text{ when } e=1\,],\ c+d_{m-1},\ \dots,\ c+d_0. \]
-Start with carry zero. Output $(\text{coefficient}+\text{carry})\bmod 10$ and replace the carry by $\fl{(\text{coefficient}+\text{carry})/10}$. Discard the last carry. The resulting digit histogram $h$ is converted to the next difference counts by pairing its smallest and largest remaining digits. This defines the width-uniform map $\Phi_{c,e}(z)$. A constant-coefficient run settles after at most two carry changes. The boundary \added{$\kappa$}${}=10$, incoming carry${}=-1$ needs both changes.
+Start with carry zero. Output $(\text{coefficient}+\text{carry})\bmod 10$ and replace the carry by $\fl{(\text{coefficient}+\text{carry})/10}$; a carry of $-1$ is a borrow. Discard the last carry. Let $h_j$ be the number of output digits equal to $j$; this is the digit histogram $h$. It is converted to the next difference counts by pairing its smallest and largest remaining digits: sort the output digits, pair the largest with the smallest, the next largest with the next smallest, and so on, and count the differences. This defines the map $\Phi_{c,e}(z)$. It is width-uniform: the same rule applies at every width of parity $e$, and the width enters only through the mass $m$. The worked example above carries out one step of $\Phi_{4,1}$. On a run of columns with one constant coefficient $\kappa$, the carry changes at most twice and then stays fixed; $\kappa=10$ with incoming carry $-1$ needs both changes.
 
 \begin{addedblock}
-Here $\kappa$ denotes the constant column coefficient. The reason: every coefficient lies in $[-9,18]$, so the carry stays in $\{-1,0,1\}$. On a run with constant coefficient $\kappa$, the update $g(k)=\fl{(\kappa+k)/10}$ is nondecreasing. The carry sequence $k, g(k), g(g(k)),\dots$ is therefore monotone in the three-element set $\{-1,0,1\}$, so it changes at most twice and is then constant. For $\kappa=10$ the sequence $-1,0,1,1,\dots$ uses both changes.
+The reason is that every coefficient lies in $[-9,18]$, so the carry stays in $\{-1,0,1\}$. On a run with constant coefficient $\kappa$, the update $g(k)=\fl{(\kappa+k)/10}$ is nondecreasing. The carry sequence $k, g(k), g(g(k)),\dots$ is therefore monotone in the three-element set $\{-1,0,1\}$, so it changes at most twice and is then constant. For $\kappa=10$ the sequence $-1,0,1,1,\dots$ uses both changes.
 \end{addedblock}
 
-If $Q$ is the difference-count quotient and $U(z)$ the numeric output from a realizer, then $F=U\circ Q$ and $Q(F(x))=\Phi(Q(x))$. A fixed \changed{non-repdigit state} $z$ lifts to the numeric fixed point $U(z)$, and distinct fixed \changed{non-repdigit states} lift to distinct numeric fixed points. \added{Indeed, if $\Phi(z)=z$ then $x=U(z)$ satisfies $F(x)=U(Q(x))=U(\Phi(z))=U(z)=x$. If $z$ and $z'$ are distinct fixed states, then $Q(U(z))=z$ and $Q(U(z'))=z'$, so $U(z)\ne U(z')$. Since $Q(U(z))=z$ \changed{satisfies $\sum_{j=1}^{9}z_j>0$}, $U(z)$ is not a repdigit.} A nontrivial quotient cycle lifts to a numeric cycle of the same length\added{, by the same argument applied to $Q(U(z))=\Phi(z)$}. Consequently two \changed{distinct fixed non-repdigit states} or one nontrivial cycle exclude a universal fixed attractor. \changed{(The repdigit state $(m,0,\dots,0)$ is always fixed, since every repdigit maps to the repdigit $cR$; it is never counted.)}
+Let $U(z)$ be $F$ applied to the realizer above ($d_0,\dots,d_{m-1}$ followed by zeros); note that $U$ already includes one step of $F$. Then $F=U\circ Q$, because $F(x)$ depends only on $Q(x)$, and $Q(F(x))=\Phi(Q(x))$, because the output digits are computed from $Q(x)$ alone and $\Phi$ pairs exactly those digits. A fixed \changed{non-repdigit state} $z$ lifts to the numeric fixed point $U(z)$, and distinct fixed \changed{non-repdigit states} lift to distinct numeric fixed points. \added{Indeed, if $\Phi(z)=z$ then $x=U(z)$ satisfies $F(x)=U(Q(x))=U(\Phi(z))=U(z)=x$. If $z$ and $z'$ are distinct fixed states, then $Q(U(z))=z$ and $Q(U(z'))=z'$, so $U(z)\ne U(z')$. Since $Q(U(z))=z$ \changed{satisfies $\sum_{j=1}^{9}z_j>0$}, $U(z)$ is not a repdigit.} A nontrivial quotient cycle lifts to a numeric cycle of the same length\added{, by the same argument applied to $Q(U(z))=\Phi(z)$}. Consequently two \changed{distinct fixed non-repdigit states} or one nontrivial cycle exclude a universal fixed attractor. \changed{(The repdigit state $(m,0,\dots,0)$ is always fixed, since every repdigit maps to the repdigit $cR$; it is never counted.)}
+
+\emph{Step counts.} If $\Phi^k(Q(x))=z^*$, the state of a fixed point $U(z^*)$, then $F^{k+1}(x)=U(Q(F^k(x)))=U(\Phi^k(Q(x)))=U(z^*)$. So a start reaches the attractor at most one step after its state does. The worked example shows that the extra step can be needed.
 
 \begin{addedblock}
-\emph{Terminology.} An affine state is a count vector whose entries are $\alpha t+\beta$ in an integer parameter $t$, with mass $m=Lt+r$; $L$ is the period in $m$ and $r$ the residue. A ray is such a family for $t\ge T$. A cone is a multi-parameter family of fixed vectors, such as those below. An affine identity is the statement $\Phi(z(t))=z(t)$, or $\Phi(z_i(t))=z_{i+1}(t)$ for a cycle, for every $t$ on a tail where each varying column run is long enough for its carry to have settled. The finitely many smaller parameter values (branch boundaries) are checked with ordinary integers. A tail cutoff is the least width from which every larger width of the given parity is covered.
+\emph{Terminology.} An affine state is a count vector whose entries are $\alpha t+\beta$ in an integer parameter $t$, with mass $m=Lt+r$; $L$ is the period in $m$ and $r$ the residue. A ray is such a family for $t\ge T$. A cone is a multi-parameter family of fixed vectors, such as those below. An affine identity is the statement $\Phi(z(t))=z(t)$, or $\Phi(z_i(t))=z_{i+1}(t)$ for a cycle, for every $t$ on a tail where each varying column run is long enough for its carry to have settled. The finitely many smaller parameter values (branch boundaries) are checked with ordinary integers. A tail cutoff is the least width from which every larger width of the given parity is covered. For example, $(t-2,2,0,0,0,0,0,2,2t-4,2)$ is an affine state of mass $3t$, so $L=3$ and $r=0$.
+
+Why one symbolic check covers every $t$: as $t$ grows, only the lengths of some runs of equal column coefficients grow. Once a run is long enough for its carry to have settled (at most two changes, as shown above), each further column in the run writes the same digit. Every output digit count is then an affine function of $t$, and so is the paired state, so the identity can be checked coefficient by coefficient in $t$. Appendix C shows this for one family.
 \end{addedblock}
 
 \section*{Three explicit fixed cones}
@@ -109,11 +157,11 @@ For $e\in\{0,1\}$, $a\ge 1$ and $1\le b\le 2a+e$, put $d=2a-b+1+e$. Then
 \[ z=(a,2,b,d,b,d,b,0,2a-1+e,2),\qquad m=7a+b+5+3e \]
 is fixed. Its output digit histogram is
 \[ h=(2,\ 2a-1+e,\ b,\ 2a+1+e,\ 2a+3+e,\ 2a+2+e,\ b,\ 2a+1+e,\ 2a+1+e,\ 2a+1+e). \]
-Pairing extremes successively gives multiplicities $z_9=2$, $z_8=2a-1+e$, \added{$z_7=0$,} $z_6=b$, $z_5=d$, $z_4=b$, $z_3=d$, $z_2=b$, $z_1=2$, $z_0=a$. All selected counts are nonnegative under the stated bounds. \added{The bound $b\le 2a+e$ (so $d\ge 1$) is needed: with $d=0$ the vector is not fixed.}
+Pairing extremes successively gives multiplicities $z_9=2$, $z_8=2a-1+e$, \added{$z_7=0$,} $z_6=b$, $z_5=d$, $z_4=b$, $z_3=d$, $z_2=b$, $z_1=2$, $z_0=a$. All selected counts are nonnegative under the stated bounds. Appendix C derives this histogram column by column. \added{The bound $b\le 2a+e$ (so $d\ge 1$) is needed: with $d=0$ the vector is not fixed.}
 
 Write $B=5+3e$. At each mass $m$, choose
 \[ a=\fl{(m-B-1)/7},\qquad b=m-7a-B, \]
-and also $(a-1,\,b+7)$. The latter has the same mass. Once both parameter pairs meet the displayed inequalities they give distinct fixed points. Residue arithmetic modulo 7 shows that this holds for every $m\ge 62$ when $e=0$ and every $m\ge 65$ when $e=1$. The corresponding width cutoffs are 124 and 131.
+and also $(a-1,\,b+7)$. The latter has the same mass. Once both parameter pairs meet the displayed inequalities they give distinct fixed points. Residue arithmetic modulo 7 shows that this holds for every $m\ge 62$ when $e=0$ and every $m\ge 65$ when $e=1$. In detail, $b$ always lies in $\{1,\dots,7\}$. The second pair needs $a-1\ge1$ and $b+7\le 2(a-1)+e$, that is $2a\ge b+9-e$; since $b\le7$ this holds for every residue once $a\ge8$, which means $m-B-1\ge56$, or $m\ge 57+B$. The first pair is then valid too. This gives $m\ge62$ for $e=0$ ($B=5$) and $m\ge65$ for $e=1$ ($B=8$); at $m=61$, $e=0$ the choice is $a=7$, $b=7$ and the second pair fails. The corresponding width cutoffs, $n=2m+e$, are 124 and 131.
 
 \subsection*{Shift 7, both parities}
 
@@ -123,19 +171,21 @@ is fixed. Write $q=b-2a+1-e$ and $v=2a-1+e$, so $b=q+v$. Its output histogram is
 \[ h=(2,\ b+2,\ b,\ b,\ b+4,\ b+2,\ b+q+1,\ v+4,\ b+q+2,\ b+2). \]
 Greedy pairing gives, in order, $z_9=2$, $z_8=b$, $z_7=2$, $z_6=b$, $z_5=q$, $z_4=v$, $z_3=4$, $z_2=b$, $z_1=q+1$, and $z_0=a$. This is exactly the prescribed $z$.
 
-At each $m$, choose $a$ in one residue modulo 5 so that $b=(m+a-10+e)/5$ is integral, then use $(a+5,\,b+1)$ as a second solution of the same mass. For $e=0$, choose $a\in\{1,\dots,5\}$; for $e=1$ choose $a\in\{0,\dots,4\}$. Applying the parameter inequalities in the five residue classes gives two distinct fixed points at every $m\ge 91$ when $e=0$ and $m\ge 86$ when $e=1$. The width cutoffs are 182 and 173.
+At each $m$, choose $a$ in one residue modulo 5 so that $b=(m+a-10+e)/5$ is integral, then use $(a+5,\,b+1)$ as a second solution of the same mass. For $e=0$, choose $a\in\{1,\dots,5\}$; for $e=1$ choose $a\in\{0,\dots,4\}$. Applying the parameter inequalities in the five residue classes gives two distinct fixed points at every $m\ge 91$ when $e=0$ and $m\ge 86$ when $e=1$. In detail, for $e=0$ the second pair $(a+5,b+1)$ needs $b+1\ge 2(a+5)-1$, that is $b\ge 2a+8$, or $m=5b-a+10\ge 9a+50$; the first pair then holds too. For $a=1,\dots,5$ this reads $m\ge 59,68,77,86,95$. The residue $a=5$ is $m\equiv0\pmod5$, so its last failure is $m=90$, and that is the largest failure over all five residues. For $e=1$ the condition is $b\ge 2a+9$, or $m=5b-a+9\ge 9a+54$, which reads $m\ge54,63,72,81,90$ for $a=0,\dots,4$; the last failure is $m=85$. The width cutoffs are 182 and 173.
 
 The machine certificate expresses these simple cones as 24 pairs of affine rays: 14 pairs modulo 7 for shift 4, and ten pairs modulo 5 for shift 7. The primary checker verifies each identity coefficient by coefficient over its full unbounded tail, with ordinary checks for any preceding boundary. The discovery's completeness is not required.
 
 \section*{Exhausting every negative case}
 
-Competing fixed families \added{(Appendix A)} exclude $c=0,2,3,5,6,8,9$ at all widths $n\ge 5$. Their two-fixed-point tail cutoffs are:
+A negative case is a pair $(n,c)$ that is not universal; the positive cases are the three universal pairs. A witness for a negative case is a nontrivial cycle or a pair of distinct fixed points, written out literally as $n$-digit strings. Competing fixed families (two families of fixed states that both exist at every large width; Appendix A) exclude $c=0,2,3,5,6,8,9$ at all widths $n\ge 5$. Their two-fixed-point tail cutoffs are:
 \begin{center}\small
 \begin{tabular}{rrr}\toprule
 $c$ & Even $n$ at least & Odd $n$ at least\\\midrule
 0 & 10 & 19\\ 2 & 20 & 21\\ 3 & 28 & 23\\ 5 & 10 & 11\\ 6 & 12 & 13\\ 8 & 22 & 19\\ 9 & 10 & 5\\\bottomrule
 \end{tabular}\end{center}
-All smaller $n\ge 5$ in these seven classes have 73 explicit negative witnesses. \added{Consequently, for every $n\ge 5$ a universal shift satisfies $c\in\{1,4,7\}$, that is, $c\equiv 1\pmod 3$. We do not have a conceptual explanation of this congruence; it follows from the families and witnesses.} Shift 1 adds ten finite odd-width cases and one even boundary case. For $c=4$ and $c=7$ the cutoffs are:
+To read these cutoffs off Appendix A: a row with mass $m=Lt+r$, valid from $t\ge T$, covers the masses $r+LT,\ r+L(T+1),\dots$, and the width is $n=2m+e$. For example, for $c=0$, $e=1$ the three rows cover $m\ge9$ with $m\equiv0$, $m\ge7$ with $m\equiv1$, and $m\ge11$ with $m\equiv2\pmod3$. The last uncovered mass is $m=8$, so every $m\ge9$, that is every odd $n\ge19$, has two fixed points.
+
+All smaller $n\ge 5$ in these seven classes have 73 explicit negative witnesses. \added{Consequently, for every $n\ge 5$ a universal shift satisfies $c\in\{1,4,7\}$, that is, $c\equiv 1\pmod 3$ ($c$ leaves remainder 1 on division by 3). We do not have a conceptual explanation of this congruence; it follows from the families and witnesses.} Shift 1 adds ten finite odd-width cases and one even boundary case. For $c=4$ and $c=7$ the cutoffs are:
 \begin{center}\small
 \begin{tabular}{rrrr}\toprule
 $c$ & Even $n$ at least & Odd $n$ at least & Period in $m$\\\midrule
@@ -155,19 +205,19 @@ In total $73+11+291=375$. The 291 witnesses for $c=4,7$ are in \texttt{remaining
 
 \section*{Positive graphs and sharp bounds}
 
-The three positive cases have 219, 5004, 167959 \changed{non-repdigit quotient states (those with $\sum_{j=1}^{9}z_j>0$)}. The verifier constructs every state, computes every edge, checks the stated fixed point, and assigns hitting depth $h(\text{root})=0$, $h(z)=1+h(\Phi(z))$. It rejects an escape to the \changed{repdigit state $z=(m,0,\dots,0)$} or any competing cycle. The maximum depths are 21, 26, 48, yielding numeric bounds of 22, 27, 49 by the quotient factorization. The explicit starts in the theorem table attain these bounds. \newv{For the unshifted map, exact maximum step counts were determined for four digits in every base by Devlin and Zeng [16] and for two digits by Yamagami [17].}
+The three positive cases have 219, 5004, 167959 \changed{non-repdigit quotient states (those with $\sum_{j=1}^{9}z_j>0$)}. The quotient graph has one node per non-repdigit state and an arrow (edge) from $z$ to $\Phi(z)$; its root is the state of the attractor. The verifier constructs every state, computes every edge, checks the stated fixed point, and assigns hitting depth $h(\text{root})=0$, $h(z)=1+h(\Phi(z))$. It rejects an escape (a path that ends at the repdigit state instead of the root) to the \changed{repdigit state $z=(m,0,\dots,0)$} or any competing cycle. The maximum depths are 21, 26, 48, yielding numeric bounds of 22, 27, 49 by the quotient factorization (see Step counts above: a number needs at most one step more than its state, and the worked example shows why the extra step occurs). The explicit starts in the theorem table attain these bounds. \newv{For the unshifted map, exact maximum step counts were determined for four digits in every base by Devlin and Zeng [16] and for two digits by Yamagami [17].}
 
-The $n=22$ case also passed an independent full graph implementation using weak compositions, column-count transitions checked against ordinary integer arithmetic on every edge, and indegree peeling. Exact input coverage is $10^n-10$, not a claim that each numeric start was separately brute-forced. The ten repdigits all map to $cR$, which is their one fixed point.
+The $n=22$ case also passed an independent full graph implementation. It lists the states as weak compositions of $m$ into ten parts (another name for the vectors $z$), checks every arrow against ordinary integer arithmetic, and finds cycles by indegree peeling: repeatedly deleting states that no arrow enters, which leaves exactly the states on cycles. Every one of the $10^n-10$ non-repdigit starts is covered through its state; this is not a claim that each numeric start was separately run. The ten repdigits all map to $cR$, which is their one fixed point.
 
 \section*{Independent audit and reproducibility}
 
-The complete standalone Python verifier embeds the readable code and all required certificates. It needs no external files, solver, or nonstandard packages. Run with assertions enabled:
+The complete standalone Python verifier embeds the readable code and all required certificates, the data files that list every family and witness so that a short program can recheck them. It needs no external files, solver, or nonstandard packages. Run it with assertions enabled, that is, without Python's \texttt{-O} flag, which would skip the checks:
 \begin{center}\texttt{python3 standalone\_results\_verifier.py}\end{center}
 It rechecks 114 unbounded fixed identities, seven unbounded cycle edges, 375 finite negative cases, and all three positive graphs\changed{, and it enumerates every start for $n\le 4$ and every $c$, confirming that the only small-width universal pairs are $(3,0)$ and $(4,0)$}. It passed from an unrelated working directory. The modular version is \texttt{verify\_complete\_classification.py}; \texttt{build\_standalone.py} rebuilds the embedded file from the human-readable sources and JSON.
 
-An optional second encoding uses cumulative digit counts $H_j=\sum_{b<j}h_b$. It computes the next difference multiplicity using index-interval intersections:
+An optional second encoding uses cumulative digit counts $H_j=\sum_{b<j}h_b$, the number of output digits smaller than $j$. It computes the next difference multiplicity using index-interval intersections:
 \[ z'_d=\sum_{a=0}^{9-d}\max\Bigl(0,\ \min(H_{a+1},\,n-H_{a+d},\,m)-\max(H_a,\,n-H_{a+d+1},\,0)\Bigr). \]
-This avoids the primary greedy pairing algorithm. All 199 unbounded counterexample queries are UNSAT under Z3 4.13.3.0. \added{They comprise 114 fixed-state queries, seven cycle-edge queries, and 78 distinctness queries.} The exact integer models are regenerated from the certificates by \texttt{audit\_complete\_smt.py}. Any small parameters preceding a settled-carry tail are checked with ordinary decimal integers. The primary checker and the independent symbolic audit agree. These are reproducible computational checks, not external peer review. \newv{Galochkin [19] \newvi{proves that Kaprekar cycle lengths are unbounded in base 12, using an explicit parametric family of cycles certified with digit-multiplicity indices and exact affine arithmetic}, a similar style of computer-assisted proof. Chen, Ono, Schwartz, and Thakur [20] describe four-digit Kaprekar dynamics in odd bases and report Lean/mathlib formalizations of their results.}
+This avoids the primary greedy pairing algorithm. Each query asks the automated solver Z3 whether some parameter value breaks one identity. All 199 unbounded counterexample queries are UNSAT (unsatisfiable, meaning no such value exists) under Z3 4.13.3.0. \added{They comprise 114 fixed-state queries, seven cycle-edge queries, and 78 distinctness queries.} The exact integer models are regenerated from the certificates by \texttt{audit\_complete\_smt.py}. Any small parameters preceding a settled-carry tail are checked with ordinary decimal integers. The primary checker and the independent symbolic audit agree. These are reproducible computational checks, not external peer review. \newv{Galochkin [19] \newvi{proves that Kaprekar cycle lengths are unbounded in base 12, using an explicit parametric family of cycles certified with digit-multiplicity indices and exact affine arithmetic}, a similar style of computer-assisted proof. Chen, Ono, Schwartz, and Thakur [20] describe four-digit Kaprekar dynamics in odd bases and report Lean/mathlib formalizations of their results.}
 
 \section*{Scope and remaining questions}
 
@@ -175,7 +225,7 @@ The all-width classification is complete for this exact decimal map and repdigit
 
 \begin{addedblock}
 \section*{References}
-\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=1pt]\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=1pt]\small\raggedright
 \item D. R. Kaprekar, Another solitaire game, \emph{Scripta Mathematica} 15 (1949), 244--245.
 \item D. R. Kaprekar, An interesting property of the number 6174, \emph{Scripta Mathematica} 21 (1955), 304.
 \item G. D. Prichett, Terminating cycles for iterated difference values of five digit integers, \emph{J. Reine Angew. Math.} 303/304 (1978), 379--388. doi:10.1515/crll.1978.303-304.379
@@ -348,16 +398,92 @@ $n$ & $c$ & Witness\\\midrule\endhead
 23 & 1 & fixed points \texttt{09666655311110866555522} and \texttt{10886654422099776553312}\\
 \bottomrule\end{longtable}}
 
-Even widths: the seven-cycle, with mass $m=t$ for every $t\ge 4$ ($n=2t\ge 8$), is
-\begin{enumerate}[nosep,label=\arabic*.]
-\item $(0,0,0,t-2,0,0,1,0,1,0)$
-\item $(0,0,0,t-2,1,0,1,0,0,0)$
-\item $(0,1,1,t-3,1,0,0,0,0,0)$
-\item $(0,0,1,t-3,0,1,0,0,1,0)$
-\item $(0,1,0,t-3,0,1,0,1,0,0)$
-\item $(0,1,0,t-3,1,0,0,0,1,0)$
-\item $(0,1,0,t-3,0,0,1,0,1,0)$
-\end{enumerate}
-At $n=6$, \texttt{081932} and \texttt{742875} are both fixed.
+Even widths: at $n=6$, \texttt{081932} and \texttt{742875} are both fixed. For every $t\ge 4$ ($n=2t\ge 8$) there is a seven-cycle with mass $m=t$:
+{\centering\small
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+1.\ $(0,0,0,t-2,0,0,1,0,1,0)$ & 5.\ $(0,1,0,t-3,0,1,0,1,0,0)$\\
+2.\ $(0,0,0,t-2,1,0,1,0,0,0)$ & 6.\ $(0,1,0,t-3,1,0,0,0,1,0)$\\
+3.\ $(0,1,1,t-3,1,0,0,0,0,0)$ & 7.\ $(0,1,0,t-3,0,0,1,0,1,0)$\\
+4.\ $(0,0,1,t-3,0,1,0,0,1,0)$ & \\
+\end{tabular}\par}
+
+\section*{Appendix C. The shift 4 histogram, column by column}
+
+This appendix derives the output histogram of the shift 4 family, to show how every family histogram in the paper is obtained. The state is $z=(a,2,b,d,b,d,b,0,2a-1+e,2)$ with $a\ge1$, $1\le b\le 2a+e$ and $d=2a-b+1+e\ge1$. Its paired differences, largest first, are two 9s, $2a-1+e$ eights, $b$ sixes, $d$ fives, $b$ fours, $d$ threes, $b$ twos, two 1s and $a$ zeros. With $c=4$ the low columns get $4-d_j$ and the high columns $4+d_i$, so from the units column upwards the columns form these runs of equal coefficient:
+\begin{center}\small
+\begin{tabular}{rlll}\toprule
+Coefficient & Columns & Carry in & Digits written\\\midrule
+$-5$ & 2 & $0$, then $-1$ & 5, then 4\\
+$-4$ & $2a-1+e$ & $-1$ & 5 each\\
+$-2$ & $b$ & $-1$ & 7 each\\
+$-1$ & $d$ & $-1$ & 8 each\\
+$0$ & $b$ & $-1$ & 9 each\\
+$1$ & $d$ & $-1$, then $0$ & 0, then $d-1$ ones\\
+$2$ & $b$ & $0$ & 2 each\\
+$3$ & 2 & $0$ & 3 each\\
+$4$ & $2a+e$ & $0$ & 4 each\\
+$5$ & 2 & $0$ & 5 each\\
+$6$ & $b$ & $0$ & 6 each\\
+$7$ & $d$ & $0$ & 7 each\\
+$8$ & $b$ & $0$ & 8 each\\
+$9$ & $d$ & $0$ & 9 each\\
+$10$ & $b$ & $0$, then $1$ & 0, then $b-1$ ones\\
+$12$ & $2a-1+e$ & $1$ & 3 each\\
+$13$ & 2 & $1$ & 4 each; last carry discarded\\\bottomrule
+\end{tabular}\end{center}
+The run with coefficient 4 joins the $a$ low zero-difference columns, the middle column when $e=1$, and the $a$ high zero-difference columns. The carry changes only in the first columns of the runs with coefficients $-5$, $1$ and $10$. Collecting the digits: 0 occurs twice; 1 occurs $(d-1)+(b-1)=2a-1+e$ times; 2 occurs $b$ times; 3 occurs $2+(2a-1+e)=2a+1+e$ times; 4 occurs $1+(2a+e)+2=2a+3+e$ times; 5 occurs $1+(2a-1+e)+2=2a+2+e$ times; 6 occurs $b$ times; and 7, 8, 9 each occur $b+d=2a+1+e$ times. This is the histogram $h$ stated in the shift 4 section, and pairing it gives back $z$. The conditions $b\ge1$ and $d\ge1$ are exactly what makes the runs with coefficients $1$ and $10$ nonempty, so that their first columns reset the carry as shown. The smallest member, $a=b=e=1$, is $z=(1,2,1,3,1,3,1,0,2,2)$ at $n=33$, and its lift is the fixed point \texttt{443309998777655444332110988875545}.
+
+\section*{Appendix D. Glossary}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}}\toprule
+Term or symbol & Meaning\\\midrule\endhead
+width $n$ & Number of digits kept, leading zeros included.\\
+repdigit & A string whose $n$ digits are all equal; ten at each width.\\
+$R_n$, $cR_n$ & The repunit $11\cdots1$ ($n$ ones) $=(10^n-1)/9$; $cR_n$ is the repdigit $cc\cdots c$.\\
+shift $c$ & The digit $c\in\{0,\dots,9\}$ whose repdigit is added at each step.\\
+$D_n(x)$, $A_n(x)$ & The digits of $x$ in descending and in ascending order, read as numbers.\\
+$K_n(x)$ & $D_n(x)-A_n(x)$, the classical Kaprekar difference.\\
+reduction modulo $10^n$ & Keep the last $n$ digits; drop any carry out of the top column.\\
+start & The number the iteration begins from.\\
+fixed point, cycle & $F(x)=x$; $k$ distinct numbers mapped round a loop, nontrivial when $k\ge2$.\\
+fixed attractor & A fixed point reached by every non-repdigit start.\\
+universal & Every non-repdigit start reaches the same non-repdigit fixed point.\\
+sharp maximum, attaining start & The most steps any start needs; an attaining start needs exactly that.\\
+$m$, $e$ & $m=\fl{n/2}$ digit pairs; $e=n\bmod2$ (1 if there is a middle digit).\\
+paired differences $d_i$ & Largest minus smallest digit, next largest minus next smallest, and so on.\\
+state $z$, $Q(x)$ & $z_j$ is the number of paired differences equal to $j$; $Q(x)$ is the state of $x$.\\
+mass & $z_0+\dots+z_9$, which equals $m$.\\
+admissible & Any vector of ten nonnegative integers summing to $m$; each is the state of some number.\\
+repdigit state & $(m,0,\dots,0)$, the state of the ten repdigits.\\
+realizer & Any number with a given state; the standard one is $d_0\cdots d_{m-1}$ followed by zeros.\\
+quotient & Passing from numbers to states. Onto: every state occurs. Many to one: many numbers share a state.\\
+$U(z)$ & $F$ applied to the standard realizer of $z$. So $F=U\circ Q$.\\
+column coefficient & What one decimal column contributes to $D-A+cR$ before carries: $c-d_j$, $c$, or $c+d_i$.\\
+carry, borrow & The amount passed to the next column, always $-1$, $0$ or $1$; $-1$ is a borrow.\\
+histogram $h$ & $h_j$ is the number of output digits equal to $j$.\\
+pairing extremes & Sort the output digits and pair largest with smallest, next with next, to get the next paired differences.\\
+$\Phi_{c,e}$ & The map from a state to the next state. Width-uniform: one rule for every width of parity $e$.\\
+run, $\kappa$ & A block of neighbouring columns with the same coefficient $\kappa$.\\
+settled carry & Within a run the carry changes at most twice and then stays constant.\\
+lift & Turning a fixed state $z$ into the fixed number $U(z)$, or a cycle of states into a cycle of numbers.\\
+affine state & A state whose entries are linear in an integer parameter $t$, with mass $m=Lt+r$.\\
+period $L$, residue $r$ & The family covers the masses $m\equiv r\pmod L$.\\
+ray, cone & A one-parameter family valid for $t\ge T$; a family with two or more parameters.\\
+affine identity & $\Phi(z(t))=z(t)$, or the next cycle member, proved symbolically on the tail.\\
+tail, branch boundaries & The range of $t$ where the identity holds symbolically; the few smaller $t$, checked with ordinary integers.\\
+tail cutoff & The least width from which every larger width of the given parity has two fixed points.\\
+competing fixed families & Two families of fixed states that coexist at every large width.\\
+negative, positive case & An $(n,c)$ that is not universal; one of the three universal pairs.\\
+witness & A literal cycle or pair of fixed points proving one negative case.\\
+quotient graph, root & One node per non-repdigit state, an arrow $z\to\Phi(z)$; the root is the attractor's state.\\
+hitting depth & Number of arrows from a state to the root.\\
+escape & A path that reaches the repdigit state.\\
+weak composition & A way to write $m$ as an ordered sum of ten nonnegative parts; the same thing as a state.\\
+indegree peeling & Repeatedly deleting nodes no arrow enters, which leaves exactly the nodes on cycles.\\
+certificate & A data file listing families and witnesses for the verifier to recheck.\\
+$H_j$ & Number of output digits smaller than $j$.\\
+SMT, Z3, UNSAT & Z3 is an automated solver; UNSAT means no parameter breaks the identity.\\\bottomrule
+\end{longtable}}
 \end{addedblock}
 \end{document}

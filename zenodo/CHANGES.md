@@ -1,6 +1,29 @@
 # Changes made to the paper and release (15 Nov 2026)
 
-## v8 (this version)
+## v9 (this version, 24 Nov 2026)
+
+A reader found the paper too terse to assess the methods. This revision makes
+it readable without changing the theorem, the numbers or the proof data.
+
+- **Terms defined where they first appear** (width, repdigit, shift, start,
+  fixed point, cycle, universal, sharp maximum, attaining start, state,
+  realizer, mass, affine state, ray, cone, tail cutoff, witness, competing
+  families, and others), with a plan of the paper.
+- **New section "A worked example: n = 7, c = 4"** follows 1234567 through the
+  map, the paired differences, the state, the column arithmetic, the pairing,
+  the lift and the step count. The new `brute_n7_c4.c` enumerates all 10^7
+  starts and confirms it (no other cycle, at most 22 steps, 126 attaining
+  starts).
+- **Derived steps that were only stated:** why the carry changes at most twice
+  on a run of equal coefficients, why one symbolic check covers every t, how a
+  start's step count relates to its state's depth, and the shift 4 and shift 7
+  width cutoffs. How to read Appendix A is explained with an example.
+- **Appendix C** derives the shift 4 family's output histogram column by column.
+- **Appendix D** is a glossary of every term and symbol.
+- Layout polished to 13 pages. SHA256SUMS regenerated; the release README now
+  says STRUCTURAL_RESULTS.md covers the proof but not the v9 additions.
+
+## v8
 
 - **Reference [12] typo corrected.** The Dolan 2011 title is restored to the
   published form "A classification of Kaprekar constants" (plural). No other

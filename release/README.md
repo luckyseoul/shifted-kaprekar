@@ -116,8 +116,12 @@ run it in a copy of this folder if you want SHA256SUMS to keep matching.
 
 - shifted_kaprekar_structural_results.pdf is the full paper, typeset with
   LaTeX from shifted_kaprekar_paper.tex (for example `tectonic
-  shifted_kaprekar_paper.tex` or `pdflatex`). STRUCTURAL_RESULTS.md is the
-  same text in plain Markdown.
+  shifted_kaprekar_paper.tex` or `pdflatex`). STRUCTURAL_RESULTS.md gives the
+  proof in plain Markdown. The worked example, the derivations and the glossary
+  added in the 24 November 2026 revision are in the paper only.
+- brute_n7_c4.c enumerates all 10^7 starts at n=7, c=4 and confirms the
+  paper's worked example: no other cycle, at most 22 steps, 126 starts that
+  need exactly 22.
 - shifted_kaprekar_summary.pdf is a two-page summary, built by build_report.py
   (needs ReportLab).
 - compact-remaining-tail-cover.json supplies 24 fixed pairs for c4/c7 tails.

@@ -40,10 +40,14 @@ enumeration.
 | `kaprekar_structural_results_v1.zip` | `93827889021e3fe3fdd8eb41ba837afd` |
 | `shifted_kaprekar_summary.pdf` | `88330e98959f8247a7fd204e97fca290` |
 
-- **v8 is not on Zenodo.** It is the current state of this repo, commit
-  `2b0111e`. Its only change from v7 restores the plural in the title of
-  reference [12], "A classification of Kaprekar constants". Publishing it would
-  need a new Zenodo version.
+- **v9 is the current paper** (revised 24 November 2026, 13 pages). It answers
+  a reader's comment that the paper was too terse: every term is defined where
+  it first appears, a new section follows the start 1234567 at n = 7, c = 4
+  through every step of the method, the column arithmetic, one family's
+  histogram and the width cutoffs are derived, and Appendix D is a glossary.
+  The theorem, the numbers and the proof data are unchanged. See
+  [zenodo/CHANGES.md](zenodo/CHANGES.md). v8 (the Dolan title fix) is folded
+  into v9.
 - **Review.** The proof passed five adversarial review rounds, including a
   from-scratch independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
 - **What the theorem leaves open** is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
@@ -74,7 +78,7 @@ Choosing the order can force any member, including 83951.
 
 | Path | Contents |
 |---|---|
-| `paper/` | The paper (`shifted_kaprekar_structural_results.pdf`, 9 pages) and the 2-page summary |
+| `paper/` | The paper (`shifted_kaprekar_structural_results.pdf`, 13 pages) and the 2-page summary |
 | `release/` | The release archive, unpacked: LaTeX source, readable proof text (`STRUCTURAL_RESULTS.md`), certificates, verifiers, SMT audit, `SHA256SUMS` |
 | `zenodo/` | Zenodo metadata, changelog, review copy with additions highlighted, and the release zip exactly as packaged |
 | `independent-checks/` | Review code and data: re-verifier, C enumerators, base-10 landscape for n ≤ 47, step distributions, other-base scan, decoded families, no-escape lemma |
@@ -122,7 +126,8 @@ Each commit is the package as it stood at that review round:
 | v2 | `7705b0f` | First Zenodo package: 11-page paper with appendices and references |
 | v6 | `0b29e2e` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
 | v7 | `f744c7d` | Dolan wording softened; `-O` guard added. **Published on Zenodo as Version 1.0** |
-| v8 | `2b0111e` | Dolan title restored (not yet on Zenodo) |
+| v8 | `2b0111e` | Dolan title restored |
+| v9 | this commit | Readability revision: definitions, worked example, derivations, glossary; 13 pages |
 
 To inspect an earlier version: `git checkout 7705b0f` (for example).
 
