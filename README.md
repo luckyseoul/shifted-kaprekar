@@ -1,6 +1,6 @@
 # Complete classification of decimal repdigit-shifted Kaprekar maps
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24251809.svg)](https://doi.org/10.5281/zenodo.24251809)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24251808.svg)](https://doi.org/10.5281/zenodo.24251808)
 
 Nicholas Perry · Independent Researcher · ORCID 0009-0006-4412-4445
 
@@ -29,18 +29,21 @@ enumeration.
 
 ## Status
 
-- **Published** on Zenodo on 15 November 2026 as Version 1.0, with DOI
-  [10.5281/zenodo.24251809](https://doi.org/10.5281/zenodo.24251809).
-- **The published files are the v7 package**, commit `f744c7d`. Their md5
+- **Published** on Zenodo. Version 1.1 (24 November 2026, the v9 paper) has
+  DOI [10.5281/zenodo.24517044](https://doi.org/10.5281/zenodo.24517044).
+  Version 1.0 (15 November 2026, the v7 package, commit `f744c7d`) has DOI
+  [10.5281/zenodo.24251809](https://doi.org/10.5281/zenodo.24251809). To cite
+  every version, use [10.5281/zenodo.24251808](https://doi.org/10.5281/zenodo.24251808).
+- **The Version 1.1 files** are the v9 package, commit `880a292`. Their md5
   checksums match the record exactly:
 
-| File on Zenodo | md5 |
+| File on Zenodo (Version 1.1) | md5 |
 |---|---|
-| `shifted_kaprekar_structural_results.pdf` | `3a777fab5c0c59a5802af63ff2aadb53` |
-| `kaprekar_structural_results_v1.zip` | `93827889021e3fe3fdd8eb41ba837afd` |
+| `shifted_kaprekar_structural_results.pdf` | `6eab78f517e805b98624c61793724dfe` |
+| `kaprekar_structural_results_v1.1.zip` | `e4f87f1501bb2e9abe69c6ceb6340dea` |
 | `shifted_kaprekar_summary.pdf` | `88330e98959f8247a7fd204e97fca290` |
 
-- **v9 is the current paper** (revised 24 November 2026, 13 pages). It answers
+- **v9 is the current paper** (revised 24 November 2026, 13 pages, Zenodo Version 1.1). It answers
   a reader's comment that the paper was too terse: every term is defined where
   it first appears, a new section follows the start 1234567 at n = 7, c = 4
   through every step of the method, the column arithmetic, one family's
@@ -127,7 +130,7 @@ Each commit is the package as it stood at that review round:
 | v6 | `0b29e2e` | Changelog entries v3–v6 (the v3–v5 packages were not kept): LaTeX, small-width verifier, related work |
 | v7 | `f744c7d` | Dolan wording softened; `-O` guard added. **Published on Zenodo as Version 1.0** |
 | v8 | `2b0111e` | Dolan title restored |
-| v9 | this commit | Readability revision: definitions, worked example, derivations, glossary; 13 pages |
+| v9 | `880a292` | Readability revision: definitions, worked example, derivations, glossary; 13 pages. **Published on Zenodo as Version 1.1** |
 
 To inspect an earlier version: `git checkout 7705b0f` (for example).
 

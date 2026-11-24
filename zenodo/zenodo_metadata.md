@@ -18,7 +18,7 @@ These three files are at the top level of this package.
 | Title | Complete classification of decimal repdigit-shifted Kaprekar maps |
 | Creator | Perry, Nicholas. Affiliation: Independent Researcher. ORCID: 0009-0006-4412-4445 |
 | Publication date | 2026-11-15 (or the upload date) |
-| Version | 1.0 |
+| Version | 1.1 (1.0 was published 15 Nov 2026) |
 | Language | English |
 | Access | Open |
 | License | **CC BY 4.0** (Creative Commons Attribution 4.0 International) for the whole record, including the code. `LICENSE.md` in the zip says so. |

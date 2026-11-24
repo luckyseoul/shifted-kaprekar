@@ -24,8 +24,8 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "publication_date": "2026-11-15",
-  "version": "1.0",
+  "publication_date": "2026-11-24",
+  "version": "1.1",
   "language": "eng",
   "notes": "Computer-assisted theorem. Reproduce with: python3 standalone_results_verifier.py (Python 3, standard library only). AI assistance was used in the research, implementation and preparation; the author is responsible for all content. The checks are reproducible verification, not external peer review.",
   "related_identifiers": [

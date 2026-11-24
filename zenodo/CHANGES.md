@@ -2,6 +2,8 @@
 
 ## v9 (this version, 24 Nov 2026)
 
+Published on Zenodo as Version 1.1, DOI 10.5281/zenodo.24517044.
+
 A reader found the paper too terse to assess the methods. This revision makes
 it readable without changing the theorem, the numbers or the proof data.
 

@@ -5,16 +5,16 @@ message: "If you use this work, please cite the preprint given under preferred-c
 # on Zenodo as a Publication / Preprint, is given under preferred-citation.
 type: software
 title: "Complete classification of decimal repdigit-shifted Kaprekar maps: verifier and proof data"
-version: "1.0"
-date-released: 2026-11-15
+version: "1.1"
+date-released: 2026-11-24
 authors:
   - family-names: Perry
     given-names: Nicholas
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0006-4412-4445"
 license: CC-BY-4.0
-doi: 10.5281/zenodo.24251809
-url: "https://doi.org/10.5281/zenodo.24251809"
+doi: 10.5281/zenodo.24517044
+url: "https://doi.org/10.5281/zenodo.24517044"
 repository-code: "https://github.com/luckyseoul/shifted-kaprekar"
 keywords:
   - Kaprekar map
@@ -44,5 +44,5 @@ preferred-citation:
   month: 11
   publisher:
     name: Zenodo
-  doi: 10.5281/zenodo.24251809
+  doi: 10.5281/zenodo.24517044
   license: CC-BY-4.0
