@@ -72,6 +72,8 @@ enumeration.
   - a center-column analysis of the three exceptional widths
     ([notes/center-column.md](notes/center-column.md)).
 
+All five constants attain the minimum digit sum of a nonzero ordinary Kaprekar output at their width. Their descending runs follow from a bound on carries. [Digit sums, runs and verifier](notes/descending-runs.md)
+
 **Multiple shifts.** At five digits the nine positive shifts preserve a set of 252 numbers.
 Any sequence using a shift other than 9 infinitely often brings every non-repdigit start into it.
 Choosing the order can force any member, including 83951.
