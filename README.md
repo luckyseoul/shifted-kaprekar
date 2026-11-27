@@ -81,6 +81,8 @@ Choosing the order can force any member, including 83951.
 
 All large-width normalized output limits of the repdigit rule are rational. With arbitrary additive offsets, two overlapping 17-digit blocks of e each give a globally attracting fixed point. [Limit theorem and experiments with π, φ, e and four other constants](notes/named-constant-shifts.md)
 
+Plotting the paired digit differences against their reversal gives exact half-width Kaprekar diagonals. At the three shifted roots, a single permutation of the root is the final predecessor for 94–99% of all starts. The five-digit map also shows where varying shifts first agree. [Structural maps and counts](notes/kaprekar-structural-maps.md) · [Three-page figure PDF](notes/figures/kaprekar-structural-maps.pdf)
+
 ## Layout
 
 | Path | Contents |
