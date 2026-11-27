@@ -79,6 +79,8 @@ Any sequence using a shift other than 9 infinitely often brings every non-repdig
 Choosing the order can force any member, including 83951.
 [Common trap and last-shift recovery](notes/shift-recovery.md) · [Fixed schedules and catalog](notes/multiple-shift-constants.md)
 
+All large-width normalized output limits of the repdigit rule are rational. With arbitrary additive offsets, two overlapping 17-digit blocks of e each give a globally attracting fixed point. [Limit theorem and experiments with π, φ, e and four other constants](notes/named-constant-shifts.md)
+
 ## Layout
 
 | Path | Contents |
