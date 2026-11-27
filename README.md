@@ -54,7 +54,7 @@ enumeration.
 - **Review.** The proof passed five adversarial review rounds, including a
   from-scratch independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
 - **What the theorem leaves open** is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
-  1. a conceptual reason for the three exceptional pairs
+  1. why global attraction forces the observed digit sum at the three exceptional pairs
   2. the c ≡ 1 (mod 3) restriction
   3. a proof with fewer computed cases
   4. the no-escape lemma (proved, not yet in the paper) and unique attracting
@@ -82,6 +82,8 @@ Choosing the order can force any member, including 83951.
 All large-width normalized output limits of the repdigit rule are rational. With arbitrary additive offsets, two overlapping 17-digit blocks of e each give a globally attracting fixed point. [Limit theorem and experiments with π, φ, e and four other constants](notes/named-constant-shifts.md)
 
 Plotting the paired digit differences against their reversal gives exact half-width Kaprekar diagonals. At the three shifted roots, a single permutation of the root is the final predecessor for 94–99% of all starts. The five-digit map also shows where varying shifts first agree. [Structural maps and counts](notes/kaprekar-structural-maps.md) · [Three-page figure PDF](notes/figures/kaprekar-structural-maps.pdf)
+
+For positive shifts at widths of at least five, the same three cases are selected by two conditions. There is exactly one non-repdigit fixed point, and that point has digit sum 9⌈n/2⌉. Counting the sorted digit pairs forces the widths and gives central blocks of one 5, one 5 and two 4s. [All-width fixed-point proof and first-return verifier](notes/balanced-fixed-points.md)
 
 ## Layout
 

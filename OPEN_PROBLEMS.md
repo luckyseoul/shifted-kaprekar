@@ -22,7 +22,7 @@ Notation follows the paper:
 **Problem.** Give a conceptual explanation for why universality occurs at
 (7,4), (13,7) and (22,7) and nowhere else for n ≥ 5. The published proof
 excludes every large width by families and verifies the three positive quotient
-graphs. Predicting the exceptional widths directly from n and c remains open.
+graphs. For positive shifts and n ≥ 5, exactly the three universal cases have a unique non-repdigit fixed point and that point has digit sum 9⌈n/2⌉. Why global attraction should force this digit sum, independently of the classification, remains open. [All-width proof and verifier](notes/balanced-fixed-points.md)
 
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.

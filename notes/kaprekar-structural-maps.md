@@ -61,7 +61,7 @@ For example, the fractional digits of $e$ leave precisely 70738 and 73708 after 
 
 For completeness, enumerate reachable subsets of the 54 possible subtractions, stopping each path at its first singleton. Every shift takes a set to the union of the individual successors. The next repdigit addition is injective modulo 100000, so a singleton subtraction gives numeric agreement one step later. Breadth-first search visits 214,931 distinct non-singleton subsets for digits 0–9 and 58,807 for digits 1–9. This certifies reachability and the shortest lengths on the figure.
 
-The shared coordinates and the heavily used predecessors explain features of the trajectories. Why the three particular shifted maps attract every non-repdigit remains a separate structural question. [Classification and open problems](../OPEN_PROBLEMS.md) · [Results for constant-derived shifts](named-constant-shifts.md)
+The paired differences also give width-independent equations for fixed points. They isolate the widths 7, 13 and 22 through their digit sums and force the number of central digits in each surviving pairing. [Fixed-point equations and convergence on returns](balanced-fixed-points.md) · [Results for constant-derived shifts](named-constant-shifts.md)
 
 ### Reproduction
 
