@@ -16,7 +16,7 @@ For a padded decimal word, let $K_n$ be descending sort minus ascending sort. Th
 1. There is exactly one non-repdigit fixed point.
 2. Its digit sum is $9\lceil n/2\rceil$.
 
-Fixed-point equations select these pairs. The convergence check below follows returns to the balanced digit sum. The published classification therefore gives an equivalence between this static condition and universality on the stated domain. A general dynamical argument forcing the balanced digit sum at a universal root remains open. [Classification and fixed-point families](../release/STRUCTURAL_RESULTS.md)
+Fixed-point equations select these pairs. The convergence check below follows returns to the balanced digit sum. The published classification therefore gives an equivalence between this static condition and universality on the stated domain. A subsequent dynamical proof establishes necessity independently. It exhibits a competing balanced starting orbit at every unbalanced sole fixed point. A case-free explanation of that escape property remains open. [Four-start obstruction](balance-obstruction.md) · [Classification and fixed-point families](../release/STRUCTURAL_RESULTS.md)
 
 ## How paired digits force a width
 
