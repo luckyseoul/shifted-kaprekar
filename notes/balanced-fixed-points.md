@@ -64,6 +64,8 @@ These 519,602 systems range over unbounded digit counts. A separate C++ implemen
 
 ## Other positive shifts
 
+The same equations, solved at all nine shifts, list every balanced fixed point at every width. Shifts 3, 6 and 9 have none for a reason that needs no computation, since a balanced fixed point always overflows and so needs $cn\equiv1\pmod9$. [Complete list and overflow lemma](overflow-residue.md)
+
 For $c=1$ at even width $2m\ge4$, the ordinary fixed word with digits $6,3^{m-2},1,7,6^{m-2},4$ has differences $6,3^{m-2},2$. A superscript indicates repeated digits. Subtracting its sorted arrangements reproduces the word. Adding 1 to each digit leaves the differences unchanged and gives a shift-1 fixed point with sum $9m+2m=11m$. Thus a unique fixed point at such a width could not be balanced. [Shift transfer and the classical family](structural-analysis.md#3-shift-transfer-and-rigidity)
 
 For odd shift-1 widths from 19 onward, and above the published separate parity cutoffs for shifts 2, 3, 5, 6, 8 and 9, two explicit fixed points exclude uniqueness. Below those cutoffs, a balanced output requires $cn\bmod9\in\{0,1\}$, because the ordinary subtraction is divisible by 9 and overflow removes either zero or one copy of $10^n$. This leaves 21 other cases. Direct fixed-point tests inspect 590,777 nonzero gap words, finding no additional case with a unique fixed point whose digit sum is balanced. The verifier also checks fixed-point uniqueness without a digit-sum filter at the three winning widths. This proves Theorem 2. [Published two-fixed-point cutoffs](../release/STRUCTURAL_RESULTS.md#exhausting-every-negative-case)

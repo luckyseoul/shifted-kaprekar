@@ -574,6 +574,10 @@ global convergence even with arbitrary parity choices elsewhere.
   rest. The residue-1 pairs (16,4), (25,4), (34,4) and (31,7) are not universal.
 - No mechanism was found. Under a naive independence model, three of three
   landing in one residue class has probability about 1/81.
+- *Update (28 November 2026).* Explained, given the necessity of balance from
+  [balance-obstruction.md](balance-obstruction.md). Every balanced fixed point
+  overflows, rigid or not, so a balanced width satisfies c·n ≡ 1 (mod 9).
+  [Proof and complete list of balanced fixed points](overflow-residue.md)
 
 **(13, 7) and (22, 7) are not on one unbounded affine ray of count vectors.**
 Their count vectors are z = (0,0,1,1,1,0,1,0,1,1) at m = 6 and
@@ -874,3 +878,7 @@ Data files:
   - New: `fixcount.c`, the certified shift-7 rays U7 and W, and
     `verify_shift7_cutoffs.py`.
   - §4 notes the parallel with Chen–Ono–Schwartz–Thakur's projective doubling.
+- **Revision 6** (28 November 2026):
+  - §8. The c·n ≡ 1 (mod 9) observation is explained, given the necessity of
+    balance: every balanced fixed point overflows. See
+    [overflow-residue.md](overflow-residue.md).

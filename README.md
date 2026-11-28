@@ -55,7 +55,7 @@ enumeration.
   from-scratch independent re-verification. See [REVIEW_LOG.md](REVIEW_LOG.md).
 - **What the theorem leaves open** is in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md):
   1. a case-free explanation of why unbalanced roots lose the balanced starting orbits
-  2. the c ≡ 1 (mod 3) restriction
+  2. the c ≡ 1 (mod 3) restriction (c ≡ 0 is now excluded by a digit-sum residue)
   3. a proof with fewer computed cases
   4. the no-escape lemma (proved, not yet in the paper) and unique attracting
      cycles (now settled)
@@ -88,6 +88,8 @@ For positive shifts at widths of at least five, the same three cases are selecte
 At shift 7 every width from 30 onward has an explicit balanced start whose first iterate is on a two-cycle. Two alternating gap vectors persist when six or ten digits are added. Width 29 has no two-cycle. [Carry identities and witness generator](notes/balanced-cycle-entry.md)
 
 The shift-7 two-cycle phases have exact 2-adic and 5-adic limits. Under canonical decimal truncation, every shift-7 orbit eventually reaches a fixed point. The limiting map admits nontrivial periodic orbits exactly at shifts 1 through 4. [10-adic limit, proof and verifier](notes/ten-adic-limit.md)
+
+Every balanced fixed point overflows past 10^n, so a balanced width satisfies c·n ≡ 1 (mod 9). With the necessity of balance, this explains the residue shared by the three universal pairs, and it excludes shifts 3, 6 and 9 by arithmetic alone. Solving the fixed-point equations at all nine shifts lists every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). In other bases universality does not force balance. [Overflow lemma, complete list and verifiers](notes/overflow-residue.md)
 
 ## Layout
 

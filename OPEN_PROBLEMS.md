@@ -26,6 +26,8 @@ graphs. For positive shifts and n ≥ 5, exactly the three universal cases have 
 
 At shift 7 a balanced start enters a two-cycle in one step at every width from 30 onward. A single two-parameter carry identity covers every width from 48 onward. Across all 102 unbalanced singleton cases, the minimum over balanced starts is at most two iterations to a competing cycle. The two-step exceptions are $(24,4)$ and $(8,8)$. [Proof and explicit starts](notes/balanced-cycle-entry.md)
 
+**Update (28 November 2026).** A balanced fixed point always overflows past 10^n, so its width satisfies c·n ≡ 1 (mod 9). This explains why the balanced shift-7 fixed points sit at 4, 13 and 22, nine apart. With the necessity of balance, it also explains the shared residue of the three universal pairs. The fixed-point equations, solved at all nine shifts, list every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). Of the next candidate widths at shift 7, 49 is a near miss: a line of fixed points through widths 33–45 runs out of gap-2 pairs one step before reaching balance there. The necessity of balance is specific to base 10, because universal maps in bases 5, 8 and 11 have widths where balance is impossible. The fates of the four balanced starts show no visible pattern in the width; at shift 7 and widths 20–69 their tails reach 107 iterations and their periods 110. [Overflow lemma, complete list, near miss and cross-base check](notes/overflow-residue.md)
+
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.
 - Their sharp bounds are 22, 27 and 49 steps.
@@ -52,7 +54,8 @@ At shift 7 a balanced start enters a two-cycle in one step at every width from 3
 - (13,7) and (22,7) cannot lie on one unbounded affine ray of count vectors,
   because z_2 drops from 1 to 0 between them. Families with more parameters are
   not excluded.
-- The c·n ≡ 1 (mod 9) pattern does not separate attractor counts.
+- The c·n ≡ 1 (mod 9) pattern does not separate attractor counts. It is now
+  explained by the overflow lemma: see the update above.
 - Changing parity inserts or removes one middle digit wherever the middle
   borrow is clear. The median-interval test breaks every neighboring cycle.
   Choosing the exceptional parity at just 8, 23 or 56 specified states forces
@@ -90,6 +93,24 @@ gives the optimal shift-4 pair, 32 / 45.
 **One observation.** K_n(x) ≡ 0 (mod 9) and R_n ≡ n (mod 9), so every output
 of F_{n,c} is ≡ c·n − ε (mod 9), where ε is the dropped overflow carry. This
 alone does not separate c ≡ 1 (mod 3) from the other shifts.
+
+**Update (28 November 2026): c ≡ 0 (mod 3) is explained.** A balanced fixed
+point always has ε = 1, because a fixed point without overflow is an ordinary
+fixed point plus c·R_n and has digit sum at least 9⌈n/2⌉ + cn. So a balanced
+fixed point needs c·n ≡ 1 (mod 9), which is impossible when 3 | c. For c ≥ 3
+every fixed point overflows, since every ordinary fixed point has a digit 7, 8
+or 9. At shifts 3, 6 and 9 every fixed point therefore has digit sum ≡ 2
+(mod 3). Universality forces a balanced fixed point by the four-start
+obstruction, which is computer-assisted but treats every shift alike. Given
+that obstruction, c ≡ 0 (mod 3) is excluded by this residue alone. The
+all-width equations settle the other shifts:
+- shift 8 has no balanced fixed point at any width;
+- shifts 2 and 5 have balanced fixed points, always beside another fixed point;
+- shift 1 has them at every width ≡ 1 (mod 9) from 10 on except 19 and 55,
+  never alone.
+
+Still missing: a hand argument for shifts 2, 5 and 8.
+[Proof and complete list](notes/overflow-residue.md)
 
 **Progress (structural notes §4, §5, §9).**
 - When the largest paired difference exceeds c and the smallest is below c,
