@@ -89,6 +89,8 @@ At shift 7 every width from 30 onward has an explicit balanced start whose first
 
 The shift-7 two-cycle phases have exact 2-adic and 5-adic limits. Under canonical decimal truncation, every shift-7 orbit eventually reaches a fixed point. The limiting map admits nontrivial periodic orbits exactly at shifts 1 through 4. [10-adic limit, proof and verifier](notes/ten-adic-limit.md)
 
+At shift 4 every width from 26 onward has a fixed point that all four prescribed balanced starts miss. From width 36 one can choose such a point whose basin reaches it in at most three steps. At shift 7 the starts $2P_n$ and $S_n$ become identical on step six at every odd width from 49 onward. [Basin proof, merger proof and verifiers](notes/finite-basin-capture.md)
+
 Every balanced fixed point overflows past 10^n, so a balanced width satisfies c·n ≡ 1 (mod 9). With the necessity of balance, this explains the residue shared by the three universal pairs, and it excludes shifts 3, 6 and 9 by arithmetic alone. Solving the fixed-point equations at all nine shifts lists every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). In other bases universality does not force balance. [Overflow lemma, complete list and verifiers](notes/overflow-residue.md)
 
 ## Layout
