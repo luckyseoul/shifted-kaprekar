@@ -86,6 +86,8 @@ These vectors differ but each has the same five complementary-gap totals $z_j+z_
 
 The proof code starts with the ordinary source gaps defining each probe. It expresses the digit counts as affine functions of $t=m-24$. At each of the four shifted steps it certifies one nested staircase that reproduces both the constant and the linear term of the output histogram. This verifies the whole ray, including $m=24$. At width 49 both walks enter a cycle of period 51 at step 21. They travel together for 15 steps after merging and before cycle entry. The theorem gives the same eventual cycle for these two probes at every indicated width. Its period can change with the width. [Merger proof and direct decimal checks](scripts/verify_probe_merger.py)
 
+From odd width 773, the common path reaches a two-parameter family at step nine. Its return every three steps and its first change of pairing are explicit functions of width. [Three-step return and terminal periods](shift7-gap-return.md)
+
 ## Reproduction
 
 From the repository root, the merger check and word classifier use the Python standard library. The all-width shift-4 proof also uses the system Integer Set Library, as in the singleton projection.

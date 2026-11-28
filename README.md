@@ -91,6 +91,8 @@ The shift-7 two-cycle phases have exact 2-adic and 5-adic limits. Under canonica
 
 At shift 4 every width from 26 onward has a fixed point that all four prescribed balanced starts miss. From width 36 one can choose such a point whose basin reaches it in at most three steps. At shift 7 the starts $2P_n$ and $S_n$ become identical on step six at every odd width from 49 onward. [Basin proof, merger proof and verifiers](notes/finite-basin-capture.md)
 
+For the shift-7 starts $2P_n$, $8P_n$ and $S_n$, a region of the gap space has an explicit entrance threshold for each parity. Inside it, successive steps put the width-dependent count at gaps 4, 1 and 2. A two-coordinate return formula predicts when this pattern ends, with real growth factor $3+\sqrt6$ and an exact factor of 3 in the gcd every six steps. Across all 1,977 odd widths from 49 to 4,001, the two merged starts reach a fixed point at 87, 119, 339 and 1,275. [Return proof and exact orbit census](notes/shift7-gap-return.md)
+
 Every balanced fixed point overflows past 10^n, so a balanced width satisfies c·n ≡ 1 (mod 9). With the necessity of balance, this explains the residue shared by the three universal pairs, and it excludes shifts 3, 6 and 9 by arithmetic alone. Solving the fixed-point equations at all nine shifts lists every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). In other bases universality does not force balance. [Overflow lemma, complete list and verifiers](notes/overflow-residue.md)
 
 ## Layout
