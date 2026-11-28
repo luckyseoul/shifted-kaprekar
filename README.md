@@ -87,6 +87,8 @@ For positive shifts at widths of at least five, the same three cases are selecte
 
 At shift 7 every width from 30 onward has an explicit balanced start whose first iterate is on a two-cycle. Two alternating gap vectors persist when six or ten digits are added. Width 29 has no two-cycle. [Carry identities and witness generator](notes/balanced-cycle-entry.md)
 
+The shift-7 two-cycle phases have exact 2-adic and 5-adic limits. Under canonical decimal truncation, every shift-7 orbit eventually reaches a fixed point. The limiting map admits nontrivial periodic orbits exactly at shifts 1 through 4. [10-adic limit, proof and verifier](notes/ten-adic-limit.md)
+
 ## Layout
 
 | Path | Contents |

@@ -77,6 +77,8 @@ The verifier enumerates every nontrivial cycle at the two exceptional pairs. For
 
 The four specified ordinary starts in the [earlier obstruction](balance-obstruction.md#four-balanced-starts) have a separate basin-selection question. At width 30 and shift 7, all four reach cycles of period 29. The balanced start displayed above reaches period two. The carry identities give explicit competing basins over an unbounded range. Predicting the fate of those four specified starts from carries alone remains open.
 
+The two numeric phases converge to $-112$ and $-122$ in both $\mathbb Z_2$ and $\mathbb Z_5$. Applying the limiting map to the canonical truncations sends them to distinct fixed points. [Exact suffix precision and 10-adic dynamics](ten-adic-limit.md)
+
 ## Reproduction
 
 Run from the repository root with Python 3.10 or later. The first command verifies the symbolic identities, finite certificates and sharp bounds. The second constructs a starting word and prints both members of its cycle.
