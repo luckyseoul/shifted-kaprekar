@@ -30,7 +30,9 @@ At shift 7 a balanced start enters a two-cycle in one step at every width from 3
 
 The entire basin of the shift-4 family $T_e(a,k)$ is determined by backward iteration. All four prescribed balanced starts miss the family root except at width 12. At shift 7, $2P_n$ and $S_n$ first coincide on step six for every odd width $n\ge49$. Predicting which cycle the four starts eventually enter at general widths remains open. [Basin and merger proofs](notes/finite-basin-capture.md)
 
-The initial shift-7 motion of $2P_n$, $8P_n$ and $S_n$ has a three-step recurrence with sharp width boundaries. Its two coordinates expand over the reals and contract 3-adically. The first change of sorted pairing is explicit. For the two merged starts the terminal periods are now computed at all odd widths through 4,001 starting at 49. Widths 1,273, 1,275 and 1,277 have the same first change at step ten and periods 2,155, 1 and 5,952. Predicting the terminal period from the width beyond this census remains open. [Recurrence, first change and census](notes/shift7-gap-return.md)
+The initial shift-7 motion of $2P_n$, $8P_n$ and $S_n$ has a three-step recurrence with sharp width boundaries. Its two coordinates expand over the reals and contract 3-adically. The first change of sorted pairing is explicit. For the two merged starts the terminal periods are now computed at all odd widths through 4,001 starting at 49. Widths 1,273, 1,275 and 1,277 have the same first change at step ten and periods 2,155, 1 and 5,952. The census records actual destinations across this finite range. [Recurrence, first change and census](notes/shift7-gap-return.md)
+
+For the two merged starts, an exact formula now determines the period and the time to entry at every odd width $n\ge49$ without tracing their orbit. A spanning-tree construction identifies the particular cycle. The second-image set has order $n^4$. A compact arithmetic characterization of the widths that land on a fixed point remains open. [Static width formula and verifier](notes/shift7-width-period.md)
 
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.

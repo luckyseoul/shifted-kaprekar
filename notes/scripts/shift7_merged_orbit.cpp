@@ -1,53 +1,10 @@
 // Exact orbit of the two merged balanced starts, using constant auxiliary memory.
-#include <algorithm>
-#include <array>
+#include "shift7_columns.hpp"
 #include <charconv>
-#include <cstdint>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
 #include <string_view>
-
-using Count = std::uint64_t;
-using Gaps = std::array<Count, 10>;
-
-// Emit decimal columns from right to left in runs, then pair the sorted digits.
-// All widths in this program are odd, so the middle column occurs once.
-Gaps next_gaps(const Gaps& gaps, int shift, Count half_width) {
-    std::array<Count, 10> digits{};
-    int carry = 0;
-    auto write_run = [&](int coefficient, Count remaining) {
-        while (remaining > 0) {
-            int value = coefficient + carry;
-            int next_carry = value < 0 ? -1 : value / 10;
-            int digit = value - 10 * next_carry;
-            if (carry == next_carry) {
-                digits[digit] += remaining;
-                return;
-            }
-            ++digits[digit];
-            --remaining;
-            carry = next_carry;
-        }
-    };
-    for (int d = 9; d >= 0; --d) write_run(shift - d, gaps[d]);
-    write_run(shift, 1);
-    for (int d = 0; d < 10; ++d) write_run(shift + d, gaps[d]);
-
-    Gaps result{};
-    int lower = 0, upper = 9;
-    Count remaining = half_width;
-    while (remaining > 0) {
-        while (digits[lower] == 0) ++lower;
-        while (digits[upper] == 0) --upper;
-        Count pairs = std::min({remaining, digits[lower], digits[upper]});
-        result[upper-lower] += pairs;
-        digits[lower] -= pairs;
-        digits[upper] -= pairs;
-        remaining -= pairs;
-    }
-    return result;
-}
 
 struct Orbit {
     Count steps_from_merger;
