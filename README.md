@@ -85,6 +85,8 @@ Plotting the paired digit differences against their reversal gives exact half-wi
 
 For positive shifts at widths of at least five, the same three cases are selected by two conditions. There is exactly one non-repdigit fixed point, and that point has digit sum 9⌈n/2⌉. Counting the sorted digit pairs forces the widths and gives central blocks of one 5, one 5 and two 4s. A separate all-width proof shows that every unbalanced sole fixed point misses at least one of four explicit balanced starts. [Fixed-point equations](notes/balanced-fixed-points.md) · [Dynamical proof and orbit witnesses](notes/balance-obstruction.md)
 
+At shift 7 every width from 30 onward has an explicit balanced start whose first iterate is on a two-cycle. Two alternating gap vectors persist when six or ten digits are added. Width 29 has no two-cycle. [Carry identities and witness generator](notes/balanced-cycle-entry.md)
+
 ## Layout
 
 | Path | Contents |

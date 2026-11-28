@@ -46,7 +46,7 @@ For example, 297530864 has sum 44. Raising its 8 to 9 gives **297530964**, with 
 
 To certify minimality, search the histogram of the fixed word in increasing edit distance. Each move transfers one occurrence between neighboring digit bins. Any such path can be realized by edits to individual positions. Any sequence of position edits induces such a path. All permutations of a resulting histogram have the same first image. The verifier tests every smaller radius, excludes repdigits as escape witnesses, and records actual padded words in the two directions. [The two edit witnesses and the cycle certificate for each root](data/balance-obstructions.csv)
 
-The proof explains necessity through competing basins accessible from a fixed family of ordinary balanced starts. Its remaining finite step is the orbit check at the 105 singleton cases. A uniform carry-rule derivation of this escape property would give a case-free explanation.
+The proof explains necessity through competing basins accessible from a fixed family of ordinary balanced starts. Its remaining finite step is the orbit check at the 105 singleton cases. A uniform carry-rule derivation of this escape property would give a case-free explanation. A [subsequent carry calculation](balanced-cycle-entry.md) constructs balanced one-step entrants into a competing two-cycle at every shift-7 width from 30 onward. The four specified starts can reach different cycles.
 
 ## Reproduction
 

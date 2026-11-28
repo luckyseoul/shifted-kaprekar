@@ -24,6 +24,8 @@ Notation follows the paper:
 excludes every large width by families and verifies the three positive quotient
 graphs. For positive shifts and n ≥ 5, exactly the three universal cases have a unique non-repdigit fixed point and that point has digit sum 9⌈n/2⌉. An independent dynamical proof now forces this digit sum. At least one of four explicit balanced starts enters a competing cycle for each of the 102 unbalanced sole fixed points. Deriving that escape directly from the carry rules, without checking the individual orbits, remains open. [Fixed-point equations](notes/balanced-fixed-points.md) · [Dynamical proof and witnesses](notes/balance-obstruction.md)
 
+At shift 7 a balanced start enters a two-cycle in one step at every width from 30 onward. A single two-parameter carry identity covers every width from 48 onward. Across all 102 unbalanced singleton cases, the minimum over balanced starts is at most two iterations to a competing cycle. The two-step exceptions are $(24,4)$ and $(8,8)$. [Proof and explicit starts](notes/balanced-cycle-entry.md)
+
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.
 - Their sharp bounds are 22, 27 and 49 steps.
