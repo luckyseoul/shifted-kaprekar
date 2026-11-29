@@ -28,6 +28,7 @@ class IntegerSets:
             "map_copy": (ptr, [ptr]), "map_union": (ptr, [ptr, ptr]),
             "map_intersect_domain": (ptr, [ptr, ptr]), "map_intersect": (ptr, [ptr, ptr]),
             "map_lexmin": (ptr, [ptr]), "map_lexmax": (ptr, [ptr]),
+            "map_is_equal": (integer, [ptr, ptr]),
             "map_wrap": (ptr, [ptr]), "map_is_empty": (integer, [ptr]),
             "set_read_from_str": (ptr, [ptr, string]), "set_flatten": (ptr, [ptr]),
             "set_is_bounded": (integer, [ptr]), "set_free": (None, [ptr]),
@@ -153,34 +154,40 @@ def relation_formula(support, chamber, rows):
             +" and exists ("+",".join(names)+" : "+" and ".join(constraints)+") }")
 
 
+def fixed_relation(isl, c, parity):
+    """Return chart counts and the full width-to-gap relation, before projection."""
+    charts = feasible = 0
+    union = None
+    for mask in range(2, 1024):
+        support = tuple(d for d in range(10) if mask & (1 << d))
+        for chamber in chambers(support, c, parity):
+            for lows, middle in restricted_stairs(support, parity):
+                charts += 1
+                rows = reduce_chart(equations(support, lows, middle, chamber, balanced=False))
+                if rows is None:
+                    continue
+                formula = relation_formula(support, chamber, rows)
+                if not formula:
+                    continue
+                relation = isl.read_map(formula)
+                empty = isl.map_is_empty(relation)
+                if empty < 0:
+                    raise ArithmeticError("failed to decide integer feasibility")
+                if empty:
+                    isl.map_free(relation)
+                    continue
+                feasible += 1
+                union = relation if union is None else isl.map_union(union, relation)
+    return charts, feasible, union
+
+
 def singleton_roots():
     """Yield shift, parity, chart counts, and unique-root gap counts with n >= 5."""
     isl = IntegerSets()
     try:
         for c in range(1, 10):
             for parity in (0, 1):
-                charts = feasible = 0
-                union = None
-                for mask in range(2, 1024):
-                    support = tuple(d for d in range(10) if mask & (1 << d))
-                    for chamber in chambers(support, c, parity):
-                        for lows, middle in restricted_stairs(support, parity):
-                            charts += 1
-                            rows = reduce_chart(equations(support, lows, middle, chamber, balanced=False))
-                            if rows is None:
-                                continue
-                            formula = relation_formula(support, chamber, rows)
-                            if not formula:
-                                continue
-                            relation = isl.read_map(formula)
-                            empty = isl.map_is_empty(relation)
-                            if empty < 0:
-                                raise ArithmeticError("failed to decide integer feasibility")
-                            if empty:
-                                isl.map_free(relation)
-                                continue
-                            feasible += 1
-                            union = relation if union is None else isl.map_union(union, relation)
+                charts, feasible, union = fixed_relation(isl, c, parity)
                 roots = [] if union is None else isl.singleton_points(union, parity)
                 yield c, parity, charts, feasible, roots
     finally:

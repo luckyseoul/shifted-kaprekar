@@ -69,7 +69,7 @@ For odd-width $2P_n,S_n$ at step nine, $a=10,b=47$, $D=732$, $G_0=196$ and $G_2=
 
 ## Where the merged starts actually land
 
-The exact census covers **every odd width from 49 through 4,001**, or 1,977 widths. All entries in the table count steps *after* the merger at step six. A period of one means a fixed point. [Full census](data/shift7-merged-orbits.csv)
+The exact census covers **every odd width from 49 through 12,001**, or 5,977 widths. All entries in the table count steps *after* the merger at step six. A period of one means a fixed point. [Full census](data/shift7-merged-orbits.csv)
 
 | Width | Further steps to cycle entry | Eventual period |
 |---:|---:|---:|
@@ -78,15 +78,16 @@ The exact census covers **every odd width from 49 through 4,001**, or 1,977 widt
 | 1,275 | 8,260 | 1 |
 | 1,277 | 1,567 | 5,952 |
 | 3,831 | 7,938 | 129,845 |
+| 8,675 | 5,752 | 367,578 |
 
-Exactly four widths in the scanned range send these two starts to fixed points. Width 87 reaches the odd $W$ ray at $j=4$. Widths 119, 339 and 1,275 reach the existing shift-7 fixed-point cone at $(a,b)=(0,10),(10,34),(7,127)$ in that cone's own parameters. The largest period in the scan is 129,845 at width 3,831. The return law predicts when the regular initial motion ends. A later width formula gives the eventual period and the full transient from a graph of one-step decimal constraints. [Exact width formula](shift7-width-period.md) [Fixed-point cone and ray definitions](structural-analysis.md#sharp-cutoffs-for-shift-7)
+Exactly four widths in the scanned range send these two starts to fixed points. Width 87 reaches the odd $W$ ray at $j=4$. Widths 119, 339 and 1,275 reach the existing shift-7 fixed-point cone at $(a,b)=(0,10),(10,34),(7,127)$ in that cone's own parameters. The largest period in the scan is 367,578 at width 8,675. The return law predicts when the regular initial motion ends. A later width formula gives the eventual period and the full transient from a graph of one-step decimal constraints. [Exact width formula](shift7-width-period.md) [Fixed-point cone and ray definitions](structural-analysis.md#sharp-cutoffs-for-shift-7)
 
-The scanner starts from the fifth gap vector $Q(x_5)$. Its numerical image is the common sixth word. Distinct gap vectors have distinct numerical images, so equality tests on this trajectory give the exact numerical period and time from the merger. The scanner uses constant auxiliary memory. An independent visited-state scan reproduced all 1,977 rows. The Python verifier also checks selected complete orbits by literal decimal subtraction, including all three neighboring widths above.
+The scanner starts from the fifth gap vector $Q(x_5)$. Its numerical image is the common sixth word. Distinct gap vectors have distinct numerical images, so equality tests on this trajectory give the exact numerical period and time from the merger. The scanner uses constant auxiliary memory. An independent visited-state scan reproduced all 5,977 rows. The Python verifier also checks selected complete orbits by literal decimal subtraction, including all three neighboring widths above.
 
 ~~~sh
 python3 -I notes/scripts/verify_shift7_return.py
 python3 -I notes/scripts/verify_shift7_return.py --width 1000000000001 --probe 2
 c++ -O3 -std=c++17 notes/scripts/shift7_merged_orbit.cpp -o /tmp/shift7_merged_orbit
 /tmp/shift7_merged_orbit 1275
-/tmp/shift7_merged_orbit 49 4001 | diff - notes/data/shift7-merged-orbits.csv
+/tmp/shift7_merged_orbit 49 12001 | diff - notes/data/shift7-merged-orbits.csv
 ~~~

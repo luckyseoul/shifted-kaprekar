@@ -30,11 +30,11 @@ def linear(constant, coefficients):
     return str(constant) + "".join(f"{v:+d}*{z}" for v, z in zip(coefficients, Z) if v)
 
 
-def carry_forms(base, free, parity):
+def carry_forms(base, free, parity, shift=4):
     """Histogram coefficients for independent increments at the free gap coordinates."""
     free = sorted(free)
     increments = [tuple(int(i == d) for i in range(10)) for d in free]
-    counts, changes = column_histogram(base,increments,4,parity)
+    counts, changes = column_histogram(base, increments, shift, parity)
     forms = []
     for digit, count in enumerate(counts):
         slope = [0]*10
@@ -72,7 +72,7 @@ def carry_domains(parity):
 
 class InverseMaps(IntegerSets):
     """Keep the sorted-pair and column maps separate to avoid a width cutoff."""
-    def __init__(self, parity):
+    def __init__(self, parity, *, shift=4, domains=carry_domains):
         super().__init__()
         ptr = ct.c_void_p
         for name, nargs, result in (
@@ -94,10 +94,10 @@ class InverseMaps(IntegerSets):
                       for j in range(10)]
             self.sort_maps.append(self.forward_map(coords, []))
         self.column_maps = []
-        for base, free in carry_domains(parity):
+        for base, free in domains(parity):
             cond = [f"{z}{'>=' if i in free else '='}{base[i]}" for i, z in enumerate(Z)]
             cond.append("+".join(Z[1:])+">=1")
-            self.column_maps.append(self.map_reverse(self.forward_map(carry_forms(base,free,parity), cond)))
+            self.column_maps.append(self.map_reverse(self.forward_map(carry_forms(base, free, parity, shift), cond)))
 
     def forward_map(self, values, conditions):
         clause = " : " + " and ".join(conditions) if conditions else ""

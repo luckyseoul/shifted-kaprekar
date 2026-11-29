@@ -89,3 +89,5 @@ c++ -O3 -std=c++17 notes/scripts/shift7_width_graph.cpp -o /tmp/shift7_width_gra
 ~~~
 
 This gives exact width-only determination for the two merged starts at every odd width $n\ge49$. The static graph grows quartically. A compact arithmetic expression in the width, or an arithmetic classification of the widths giving period one, remains open. For a single large width the direct tracer can use fewer resources. [Constant-memory tracer](scripts/shift7_merged_orbit.cpp)
+
+All possible fixed targets at these widths and the final step into each now have explicit formulas. The two starts miss the entire $7D$ family. [Fixed-point entrance theorem](shift7-fixed-entry.md)

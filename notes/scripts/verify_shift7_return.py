@@ -1,6 +1,7 @@
 """Certify the three-step shift-7 return on an unbounded region of gap counts."""
 import argparse
 import csv
+from itertools import combinations
 from math import gcd
 from pathlib import Path
 import sys
@@ -200,11 +201,12 @@ def check_census():
     data = Path(__file__).resolve().parents[1]/'data'/'shift7-merged-orbits.csv'
     with data.open() as source:
         rows = list(csv.DictReader(source))
-    require([int(r['width']) for r in rows] == list(range(49, 4002, 2)), "census widths differ")
+    require([int(r['width']) for r in rows] == list(range(49, 12002, 2)), "census widths differ")
     hits = []
     known = {87: (3, 2, 8, 1, 9, 1, 9, 1, 7, 2)}  # W, odd, j = 4
     for n, a, b in ((119, 0, 10), (339, 10, 34), (1275, 7, 127)):
         known[n] = (a, b-2*a+1, b, 4, 2*a, b-2*a, b, 2, b, 2)
+    continuations = {2*b-a for a, b in combinations(known, 2)}
     for row in rows:
         n = int(row['width'])
         tail, period = int(row['steps_from_merger']), int(row['period'])
@@ -214,7 +216,7 @@ def check_census():
             require(tuple(map(int, row['fixed_gap_counts'].split())) == known.get(n), "wrong fixed family")
         else:
             require(not row['fixed_gap_counts'], "cycle labeled fixed")
-        if n <= 181 or n in (233, 339, 773, 1273, 1275, 1277):
+        if n <= 181 or n in continuations or n in (233, 339, 773, 1273, 1275, 1277):
             merged = balanced_starts(n)[1]
             for _ in range(6):
                 merged = literal_step(merged, 7)
@@ -224,8 +226,16 @@ def check_census():
                 require(tuple(gap_counts(entry)) == tuple(map(int, row['fixed_gap_counts'].split())),
                         f"fixed point differs at width {n}")
     require(hits == list(known), "fixed-width list changed")
+    require(continuations.isdisjoint(hits), "an arithmetic continuation also hits")
+    half_hits = {n//2 for n in hits}
+
+    def fits_modulus(k):
+        return all(m in half_hits for h in half_hits for m in range(24+(h-24)%k, 6001, k))
+
+    require(next(k for k in range(1, 6001) if fits_modulus(k)) == 5958,
+            "least half-width modulus consistent with the observed cases differs")
     longest = max(rows, key=lambda row: int(row['period']))
-    require((longest['width'], longest['period']) == ('3831', '129845'), "largest period changed")
+    require((longest['width'], longest['period']) == ('8675', '367578'), "largest period changed")
 
 
 def main():
