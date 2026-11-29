@@ -59,6 +59,8 @@ In the three-step range the number of captured gap vectors grows as $\Theta(n^2)
 For uniformly chosen decimal words there is also an exponential upper bound. All captured gap vectors in this range have $z_3=0$. In particular, 3 cannot be paired with 6. When both digits are present, the ranks occupied by 3 must be disjoint from the reflection of the ranks occupied by 6 under $i\mapsto n+1-i$ (ranks start at 1). Using $N_J$ for the number of input digits in $J$, this forces either $N_{[0,3]}\le N_{[7,9]}$ or $N_{[6,9]}\le N_{[0,2]}$. Under independent uniform digits each difference is a sum of $n$ variables with probabilities $0.4,0.3,0.3$ for $+1,-1,0$. The exponential moment bound at $\exp(2t)=4/3$ gives probability at most $((3+4\sqrt3)/10)^n$ for a nonpositive sum. The cases with 3 or 6 absent contribute at most $2(9/10)^n$. Thus a uniform non-repdigit start hits the root with probability at most
 $$\frac{2((3+4\sqrt3)/10)^n+2(9/10)^n}{1-10^{1-n}}.$$
 
+Both terms in the numerator decrease with $n$, and the denominator increases. The bound is approximately $1.001494$ at width 96 and $0.994296$ at width 97, the first width where it falls below 1.
+
 ### Exhaustiveness of the backward calculation
 
 For any given gap $d$, all its copies in a sorted word have the same lower endpoint $l_d$. The intervals $[l_d,l_d+d]$ nest. Shrinking $[0,9]$ one digit at a time gives all 512 possible staircases, including all extensions across missing gaps. Each staircase gives a linear histogram in the gap counts, with one extra middle digit $l_0$ at odd width. In the opposite direction, decimal columns map incoming gaps to an output histogram. For shift 4 the carry changes determine three cases.

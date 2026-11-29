@@ -61,7 +61,7 @@ For $5\le c\le8$ this decrease is at least $2c-9>0$. At $c=9$ the borrow-free ca
 
 For $1\le c\le4$, take the one-entry lists $(5)$ and $(6)$. Both start a borrow. For a single entry $b>c$ the next gap is $11-b$, computed from the altered units digit and its neighbor. Thus $-c/9-5$ and $-c/9-6$ form an actual two-cycle. **Among decimal shifts 0 through 9, the canonical map has a nontrivial periodic orbit exactly for shifts 1 through 4.**
 
-The original finite-width question about which cycle captures each of the four specified balanced starts remains open at the level of a carry-only prediction. At shift 7 the explicit finite two-cycles disappear under canonical truncation, so their limiting phase values alone cannot supply that prediction.
+At shift 7, canonical truncation sends the two limiting phases to distinct fixed points. At finite odd widths $n\ge49$, $2P_n$ and $S_n$ merge on step six. The finite decimal carries determine their eventual cycle and the time from merger to cycle entry. A separate parity formula decides whether that cycle is a fixed point. A simple description of the capturing widths, and comparable width rules for $8P_n,9P_n$ at odd widths and for the four starts at even widths, remain open. [Finite-width cycle and entry](shift7-width-period.md) · [Capture criterion](shift7-width-parity.md)
 
 [Integer-arithmetic verifier](scripts/verify_ten_adic_limit.js)
 

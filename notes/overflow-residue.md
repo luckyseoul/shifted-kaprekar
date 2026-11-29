@@ -88,7 +88,7 @@ The 22-digit attractor ends a two-point line, since the next step would need $-1
 
 - A hand proof that shifts 2, 5 and 8 never carry a lone balanced fixed point. Together with the necessity of balance, this would complete a conceptual account of $c\equiv1\pmod3$.
 - A conceptual proof that universality forces balance in base 10. It has to use the base.
-- The four balanced starts $2P_n,8P_n,9P_n,S_n$ at shift 7 and widths 20–69 have tails of up to 107 iterations ($n=61$) and periods of up to 110 ($n=50$). Neither shows a visible pattern in $n$. A carry-only prediction of their fates looks unlikely. The explicit cycle families of the [balanced-entry note](balanced-cycle-entry.md) remain the better tool.
+- The four balanced starts $2P_n,8P_n,9P_n,S_n$ at shift 7 and widths 20–69 have tails of up to 107 iterations ($n=61$) and periods of up to 110 ($n=50$). At every odd width $n\ge49$, $2P_n$ and $S_n$ first agree on step six. The width graph built from the decimal carries determines their eventual cycle and the time from merger to cycle entry. A coefficient modulo two decides fixed-point capture. A simple arithmetic description of the capturing widths remains open, as do comparable width rules for $8P_n,9P_n$ at odd widths and for the four starts at even widths. [Period and cycle](shift7-width-period.md) · [Fixed-point capture](shift7-width-parity.md)
 
 ## Reproduction
 
