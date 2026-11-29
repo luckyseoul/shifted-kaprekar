@@ -97,6 +97,8 @@ For every odd width $n\ge49$, an integer matrix built from decimal carries deter
 
 At odd shift-7 widths from 49 onward, five mirror sums and the presence of gaps 3, 6 and 9 characterize every final step into a fixed point. The two merged starts miss the entire $7D$ family, and widths 339 and 1,275 follow the same final three gap transitions relative to their respective roots. [Fixed-point entrance theorem and verifier](notes/shift7-fixed-entry.md)
 
+The mirror sums in the three-step return prevent entry into either accessible fixed-point family. The exclusion persists across the first adjacent change of pairing and gives a finite width cutoff for any capture deadline. An independent interval proof over every odd width from 49 finds only 87 and 119 by step 53. Through width 40,001 the four eventual hits are 87, 119, 339 and 1,275. A width-only parity formula represents the complete cone and $W$ basins together at each dyadic scale. [Return obstruction, width predicate and verifiers](notes/shift7-width-parity.md)
+
 Every balanced fixed point overflows past 10^n, so a balanced width satisfies c·n ≡ 1 (mod 9). With the necessity of balance, this explains the residue shared by the three universal pairs, and it excludes shifts 3, 6 and 9 by arithmetic alone. Solving the fixed-point equations at all nine shifts lists every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). In other bases universality does not force balance. [Overflow lemma, complete list and verifiers](notes/overflow-residue.md)
 
 ## Layout
