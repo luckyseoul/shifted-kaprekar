@@ -66,7 +66,7 @@ No union of three or fewer infinite forward arithmetic progressions can give the
 | 119, 1,275 | 2,431 | 22,517 |
 | 339, 1,275 | 2,211 | 18,311 |
 
-Even allowing any subset of residues, every rule based only on $m\bmod q$ fails for $1\le q\le5{,}957$. The four successful half-widths are 43, 59, 169 and 637. For each such $q$, compare $43$ with $43+q\le6000$. When the latter is another hit ($q=16,126,594$), compare $59$ with $59+q$ instead. Modulus 5,958 first fits this finite interval, where each hit is alone in its residue class. A later formula gives an exact binary coefficient for entry into the cone or $W$ at every odd width in this domain. A simple description of the successful widths and eventual periodicity after finitely many exceptions remain open. [Uniform parity criterion](shift7-width-parity.md)
+Even allowing any subset of residues, every rule based only on $m\bmod q$ fails for $1\le q\le5{,}957$. The four successful half-widths are 43, 59, 169 and 637. For each such $q$, compare $43$ with $43+q\le6000$. When the latter is another hit ($q=16,126,594$), compare $59$ with $59+q$ instead. Modulus 5,958 first fits this finite interval, where each hit is alone in its residue class. A later formula gives an exact binary coefficient for entry into the cone or $W$ at every odd width in this domain. A simple description of the successful widths and eventual periodicity after finitely many exceptions remain open. [Uniform parity criterion](shift7-width-parity.md) The visit density near the two entrance targets accounts for the number of successful widths, though not for which widths they are. [Capture statistics](shift7-capture-statistics.md)
 
 ~~~sh
 python3 -I notes/scripts/verify_shift7_targets.py

@@ -38,6 +38,8 @@ All odd shift-7 fixed points from width 49 belong to the cone, $W$, or $7D$. Exa
 
 The mirror sums in the three return phases and their first adjacent changes exclude direct entry into either accessible fixed-point family. Exact inverse images give a delay and a finite cutoff for any prescribed capture time. A band polynomial gives the outcome at each width as a binary coefficient. Two scans at every odd width from 49 through 40,001 find the same four positives. A separate all-width proof gives exactly 87 and 119 for first arrival by step 53. The existence of a fifth width and a simple description by familiar width arithmetic remain open. [Return obstruction, parity formula and all-width early-capture proof](notes/shift7-width-parity.md)
 
+**Update (7 December 2026).** After the opening, the merged orbit passes random-mapping tests: the period is a uniform fraction of the orbit length, and the locally normalized orbit length is Rayleigh distributed. Capture needs an exact landing on a codimension-three cone target or a codimension-four $W$ target. The near-miss density around those targets predicts 3.7–4.0 captures through 12,001, where four occur, and 0.27–0.40 for 12,003–40,001, where none occur. The estimator is unbiased on 124 decoy targets. Expected captures per width fall like $m^{-1.42}$ to $m^{-1.45}$, leaving 0.31–0.38 expected beyond 40,001, half of it beyond width 186,000. No arithmetic selection rule is needed to explain the four widths; the random-mapping description remains a fit, not a theorem. [Capture statistics, decoy calibration and verifier](notes/shift7-capture-statistics.md)
+
 **Known.**
 - The three attractors are 3974085, 7642097543088 and 7654332108776443220988.
 - Their sharp bounds are 22, 27 and 49 steps.

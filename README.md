@@ -99,6 +99,8 @@ At odd shift-7 widths from 49 onward, five mirror sums and the presence of gaps 
 
 The mirror sums in the three-step return prevent entry into either accessible fixed-point family. The exclusion persists across the first adjacent change of pairing and gives a finite width cutoff for any capture deadline. An independent interval proof over every odd width from 49 finds only 87 and 119 by step 53. Through width 40,001 the four eventual hits are 87, 119, 339 and 1,275. A width-only parity formula represents the complete cone and $W$ basins together at each dyadic scale. [Return obstruction, width predicate and verifiers](notes/shift7-width-parity.md)
 
+After the opening, the merged shift-7 orbit passes random-mapping tests, and capture needs an exact landing on a cone or $W$ entrance target. The density of near misses around those targets predicts 3.7–4.0 captures through width 12,001, where four occur, and 0.27–0.40 for 12,003–40,001, where none occur. The same estimator is unbiased on 124 decoy targets. Expected captures per width decay like $m^{-1.42}$ to $m^{-1.45}$, leaving 0.31–0.38 beyond 40,001. [Capture statistics and verifier](notes/shift7-capture-statistics.md)
+
 Every balanced fixed point overflows past 10^n, so a balanced width satisfies c·n ≡ 1 (mod 9). With the necessity of balance, this explains the residue shared by the three universal pairs, and it excludes shifts 3, 6 and 9 by arithmetic alone. Solving the fixed-point equations at all nine shifts lists every balanced fixed point at every width. One is alone at its width only at (4,7), (7,4), (13,7) and (22,7). In other bases universality does not force balance. [Overflow lemma, complete list and verifiers](notes/overflow-residue.md)
 
 ## Layout
@@ -141,6 +143,7 @@ Structural notes (each command prints PASS or a mismatch count of 0):
     python3 -I notes/scripts/verify_unanimous_certificate.py
     python3 -I notes/scripts/verify_shift4_cutoffs.py
     python3 -I notes/scripts/verify_shift7_cutoffs.py
+    python3 -I notes/scripts/verify_shift7_capture_statistics.py
     node notes/scripts/verify_center_column.js
 
 ## History

@@ -111,4 +111,4 @@ c++ -O3 -std=c++17 notes/scripts/shift7_merged_orbit.cpp -o /tmp/shift7_orbit
 /tmp/shift7_orbit 49 40001 | cut -d, -f1,3 | sha256sum
 ~~~
 
-The parity rule decides capture for each width and encodes the intermediate dynamics. Whether any width above 40,001 succeeds remains open. An elementary description of the successful widths in terms of familiar arithmetic properties also remains open.
+The parity rule decides capture for each width and encodes the intermediate dynamics. Whether any width above 40,001 succeeds remains open. An elementary description of the successful widths in terms of familiar arithmetic properties also remains open. A near-miss count reproduces the number of successes through 40,001 and puts the expected number of further successes at 0.31–0.38. [Capture statistics](shift7-capture-statistics.md)
